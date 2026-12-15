@@ -1,1 +1,233 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percentage to CGPA & CGPA to Percentage Calculator (CBSE & College) - CalcDost</title>
+  <meta name="description" content="CBSE aur Indian Universities ke liye Percentage ko CGPA mein aur CGPA ko Percentage mein convert karein bilkul free. 9.5 aur 10-point grading scale calculator." />
+  <meta name="keywords" content="percentage to cgpa calculator, cgpa to percentage calculator cbse, 10 point cgpa to percentage calculator, percentage se cgpa kaise nikale, marks to cgpa converter india" />
+  <link rel="canonical" href="https://clacdost.in/percentage-to-cgpa-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "CBSE mein Percentage ko CGPA mein kaise badalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CBSE ke standard rule ke anusar, Percentage ko 9.5 se divide karne par CGPA nikalta hai (CGPA = Percentage / 9.5), aur CGPA ko 9.5 se multiply karne par approximate Percentage milta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "8.5 CGPA ka kitna percentage hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CBSE 9.5 scale par 8.5 CGPA ka matlab 80.75% (8.5 x 9.5) hota hai. Agar aapki university 10-point direct scale follow karti hai, toh 8.5 CGPA lagbhag 85% ke barabar hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .mode-btn { padding: 11px; border: 2px solid var(--border); border-radius: 10px; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.92rem; color: var(--muted); }
+    .mode-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .result-box { margin-top: 20px; padding: 20px; border-radius: 10px; background: #f1f5f9; text-align: center; }
+    .res-label { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .res-value { font-size: 2.1rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .res-grade { display: inline-block; background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; margin-top: 4px; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Percentage to CGPA & CGPA to Percentage Calculator</h1>
+    <p class="subtitle">CBSE Class 10th/12th, B.Tech, B.Sc, aur University exams ke marks ko turant CGPA ya Percentage mein badlein.</p>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-btn active" id="btnPctToCgpa" onclick="setMode('pct2cgpa')">Percentage (%) → CGPA</button>
+      <button type="button" class="mode-btn" id="btnCgpaToPct" onclick="setMode('cgpa2pct')">CGPA → Percentage (%)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="inputVal" id="inputLabel">Enter Your Percentage (%)</label>
+        <input type="number" id="inputVal" step="0.01" value="80.75" oninput="convertGrade()" />
+      </div>
+
+      <div>
+        <label for="scale">Board / University Conversion Formula</label>
+        <select id="scale" onchange="convertGrade()">
+          <option value="9.5" selected>CBSE / Standard 9.5 Multiplier (× / ÷ 9.5)</option>
+          <option value="10">10-Point Direct Scale (× / ÷ 10)</option>
+          <option value="vtu">VTU / Engineering Formula ((CGPA - 0.75) × 10)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <div class="res-label" id="resLabel">Equivalent CGPA (Out of 10)</div>
+      <div class="res-value" id="resValue">8.50</div>
+      <div class="res-grade" id="resDivision">First Division with Distinction</div>
+    </div>
+  </div>
+
+  <!-- Quick Reference Table -->
+  <div class="card">
+    <h2>CBSE CGPA to Percentage Chart (9.5 Multiplier)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>CGPA</th>
+          <th>Equivalent Percentage (CBSE)</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>10.0</td><td>95.00%</td><td>A1</td></tr>
+        <tr><td>9.5</td><td>90.25%</td><td>A1</td></tr>
+        <tr><td>9.0</td><td>85.50%</td><td>A2</td></tr>
+        <tr><td>8.5</td><td>80.75%</td><td>A2</td></tr>
+        <tr><td>8.0</td><td>76.00%</td><td>B1</td></tr>
+        <tr><td>7.5</td><td>71.25%</td><td>B1</td></tr>
+        <tr><td>7.0</td><td>66.50%</td><td>B2</td></tr>
+        <tr><td>6.5</td><td>61.75%</td><td>C1</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Percentage se CGPA Kaise Nikalte Hain?</h2>
+    <p><strong>CGPA (Cumulative Grade Point Average)</strong> aur Percentage ke beech conversion aapke board ya university ke niyam par nirbhar karta hai:</p>
+
+    <div class="formula-box">
+      • CBSE Formula: CGPA = Percentage ÷ 9.5 | Percentage = CGPA × 9.5<br>
+      • 10-Point University Scale: CGPA = Percentage ÷ 10 | Percentage = CGPA × 10<br>
+      • VTU / Engineering Formula: Percentage = (CGPA − 0.75) × 10
+    </div>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. Government job forms (SSC, UPSC, Bank) mein CGPA ko percentage mein kaise bharein?</strong><br>
+    Agar aapki marksheet ke peeche university ka official conversion formula likha hai toh wahi use karein. Agar koi formula nahi diya gaya hai, toh aam taur par CBSE/standard 9.5 multiplier ya CGPA × 10 (marksheet instructions ke anusar) bhara jaata hai.</p>
+
+    <p><strong>Q2. 75% marks ka kitna CGPA banta hai?</strong><br>
+    CBSE formula (75 ÷ 9.5) ke anusar 75% marks lagbhag <strong>7.89 CGPA</strong> ke barabar hote hain.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="ssc-age-calculator.html">SSC Exam Age Calculator</a>
+      <a href="age-calculator.html">Age Calculator</a>
+      <a href="bmi-calculator.html">BMI Calculator</a>
+      <a href="gst-calculator.html">GST Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let mode = 'pct2cgpa';
+
+  function setMode(newMode) {
+    mode = newMode;
+    document.getElementById('btnPctToCgpa').classList.toggle('active', mode === 'pct2cgpa');
+    document.getElementById('btnCgpaToPct').classList.toggle('active', mode === 'cgpa2pct');
+
+    if (mode === 'pct2cgpa') {
+      document.getElementById('inputLabel').innerText = 'Enter Your Percentage (%)';
+      document.getElementById('inputVal').value = '80.75';
+      document.getElementById('resLabel').innerText = 'Equivalent CGPA (Out of 10)';
+    } else {
+      document.getElementById('inputLabel').innerText = 'Enter Your CGPA (Out of 10)';
+      document.getElementById('inputVal').value = '8.5';
+      document.getElementById('resLabel').innerText = 'Equivalent Percentage (%)';
+    }
+    convertGrade();
+  }
+
+  function getDivision(pct) {
+    if (pct >= 75) return 'First Division with Distinction';
+    if (pct >= 60) return 'First Division (1st Class)';
+    if (pct >= 45) return 'Second Division (2nd Class)';
+    if (pct >= 33) return 'Third Division (Pass)';
+    return 'Below Pass Marks';
+  }
+
+  function convertGrade() {
+    const val = parseFloat(document.getElementById('inputVal').value) || 0;
+    const scale = document.getElementById('scale').value;
+
+    let result = 0;
+    let pctForDiv = 0;
+
+    if (mode === 'pct2cgpa') {
+      pctForDiv = val;
+      if (scale === '9.5') result = val / 9.5;
+      else if (scale === '10') result = val / 10;
+      else result = (val / 10) + 0.75;
+
+      result = Math.min(10, Math.max(0, result));
+      document.getElementById('resValue').innerText = result.toFixed(2) + ' CGPA';
+    } else {
+      if (scale === '9.5') result = val * 9.5;
+      else if (scale === '10') result = val * 10;
+      else result = (val - 0.75) * 10;
+
+      result = Math.min(100, Math.max(0, result));
+      pctForDiv = result;
+      document.getElementById('resValue').innerText = result.toFixed(2) + '%';
+    }
+
+    document.getElementById('resDivision').innerText = getDivision(pctForDiv);
+  }
+
+  convertGrade();
+</script>
+
+</body>
+</html>
