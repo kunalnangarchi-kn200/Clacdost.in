@@ -1,1 +1,239 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Calculator India Online (Add & Remove GST - Hindi & English) - CalcDost</title>
+  <meta name="description" content="India GST Calculator se 5%, 12%, 18%, 28% GST Exclusive aur Inclusive amount, CGST, SGST aur IGST turant calculate karein bilkul free." />
+  <meta name="keywords" content="gst calculator india, gst inclusive exclusive calculator, 18 percent gst calculator online, remove gst formula, cgst sgst calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/gst-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "GST Exclusive aur GST Inclusive mein kya antar hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GST Exclusive ka matlab hai base price par alag se GST jodna (Add GST). GST Inclusive ka matlab hai total bill amount mein se pehle se shamil GST ko alag karke original base price nikaalna (Remove GST)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Inclusive GST nikaalne ka formula kya hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Agar total price mein GST pehle se juda hai, toh GST Amount = Total Price - [Total Price x (100 / (100 + GST%))] hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .mode-btn { padding: 11px; border: 2px solid var(--border); border-radius: 10px; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.92rem; color: var(--muted); }
+    .mode-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .slab-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .slab-btn { flex: 1; min-width: 55px; padding: 10px 6px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .slab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 14px 10px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .stat-item small { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .split-note { margin-top: 12px; background: #fff; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>GST Calculator India (Add & Remove GST Online)</h1>
+    <p class="subtitle">3%, 5%, 12%, 18% aur 28% GST ke saath Net Price, GST Amount, CGST, SGST aur Gross Price turant nikaalein.</p>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-btn active" id="btnExclusive" onclick="setMode('exclusive')">+ Add GST (Exclusive)</button>
+      <button type="button" class="mode-btn" id="btnInclusive" onclick="setMode('inclusive')">− Remove GST (Inclusive)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="amount" id="amountLabel">Original Amount (Excluding GST) (₹)</label>
+        <input type="number" id="amount" value="10000" oninput="calculateGST()" />
+      </div>
+
+      <div>
+        <label>Select GST Rate (%)</label>
+        <div class="slab-btns">
+          <button type="button" class="slab-btn" onclick="setRate(3, this)">3%</button>
+          <button type="button" class="slab-btn" onclick="setRate(5, this)">5%</button>
+          <button type="button" class="slab-btn" onclick="setRate(12, this)">12%</button>
+          <button type="button" class="slab-btn active" onclick="setRate(18, this)">18%</button>
+          <button type="button" class="slab-btn" onclick="setRate(28, this)">28%</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <div class="stats">
+        <div class="stat-item"><span id="netOut">₹10,000.00</span><small>Net Amount (Base)</small></div>
+        <div class="stat-item"><span id="gstOut">₹1,800.00</span><small>Total GST Amount</small></div>
+        <div class="stat-item"><span id="grossOut">₹11,800.00</span><small>Total Gross Amount</small></div>
+      </div>
+
+      <div class="split-note">
+        <span id="cgstOut"><strong>CGST (9%):</strong> ₹900.00</span>
+        <span id="sgstOut"><strong>SGST (9%):</strong> ₹900.00</span>
+        <span id="igstOut"><strong>IGST (18%):</strong> ₹1,800.00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>GST Kaise Calculate Karein? (Formula & Examples)</h2>
+    <p>Bharat mein Goods and Services Tax (GST) calculate karne ke do tareeke hote hain:</p>
+
+    <div class="formula-box">
+      1. Add GST (Exclusive): GST Amount = (Original Cost × GST%) ÷ 100<br>
+      2. Remove GST (Inclusive): Original Cost = Total Price × [100 ÷ (100 + GST%)]
+    </div>
+
+    <h2>Indian GST Slabs List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>GST Slab</th>
+          <th>Common Items / Services</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>3% GST</strong></td><td>Gold, Silver, Jewellery</td></tr>
+        <tr><td><strong>5% GST</strong></td><td>Household essentials, Packaged food, Economy transport</td></tr>
+        <tr><td><strong>12% GST</strong></td><td>Processed foods, Computers, Business class tickets</td></tr>
+        <tr><td><strong>18% GST</strong></td><td>Electronics, Telecom, IT Services, Restaurants, Software</td></tr>
+        <tr><td><strong>28% GST</strong></td><td>Automobiles, Luxury items, Cement, AC</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. CGST, SGST aur IGST mein kya farq hai?</strong><br>
+    Jab bechne aur kharidne wala ek hi state (jaise Rajasthan) ke hon, toh GST do barabar hisson mein bat jaata hai—<strong>CGST (Central)</strong> aur <strong>SGST (State)</strong>. Do alag states ke beech transaction hone par poora tax <strong>IGST (Integrated GST)</strong> ke roop mein lagta hai.</p>
+
+    <p><strong>Q2. ₹11,800 ke total bill mein se 18% GST kaise hatayein?</strong><br>
+    ₹11,800 ko 1.18 se divide karne par original base price <strong>₹10,000</strong> aur GST amount <strong>₹1,800</strong> nikalta hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let currentMode = 'exclusive';
+  let currentRate = 18;
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('btnExclusive').classList.toggle('active', mode === 'exclusive');
+    document.getElementById('btnInclusive').classList.toggle('active', mode === 'inclusive');
+    document.getElementById('amountLabel').innerText = mode === 'exclusive'
+      ? 'Original Amount (Excluding GST) (₹)'
+      : 'Total Amount (Including GST) (₹)';
+    calculateGST();
+  }
+
+  function setRate(rate, btn) {
+    currentRate = rate;
+    document.querySelectorAll('.slab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calculateGST();
+  }
+
+  function fmt(num) {
+    return '₹' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calculateGST() {
+    const amt = parseFloat(document.getElementById('amount').value) || 0;
+    let net = 0, gst = 0, gross = 0;
+
+    if (currentMode === 'exclusive') {
+      net = amt;
+      gst = (amt * currentRate) / 100;
+      gross = net + gst;
+    } else {
+      gross = amt;
+      net = amt * (100 / (100 + currentRate));
+      gst = gross - net;
+    }
+
+    const halfRate = (currentRate / 2).toFixed(1).replace('.0', '');
+    const halfGst = gst / 2;
+
+    document.getElementById('netOut').innerText = fmt(net);
+    document.getElementById('gstOut').innerText = fmt(gst);
+    document.getElementById('grossOut').innerText = fmt(gross);
+
+    document.getElementById('cgstOut').innerHTML = `<strong>CGST (${halfRate}%):</strong> ${fmt(halfGst)}`;
+    document.getElementById('sgstOut').innerHTML = `<strong>SGST (${halfRate}%):</strong> ${fmt(halfGst)}`;
+    document.getElementById('igstOut').innerHTML = `<strong>IGST (${currentRate}%):</strong> ${fmt(gst)}`;
+  }
+
+  calculateGST();
+</script>
+
+</body>
+</html>
+
