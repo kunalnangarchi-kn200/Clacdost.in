@@ -1,1 +1,102 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator by Date of Birth (Years, Months, Days - Hindi & English) - CalcDost</title>
+  <meta name="description" content="Apni Date of Birth (Janm Tithi) se apni exact umar (Years, Months, Days, Total Days) aur Next Birthday countdown check karein bilkul free. Fast & accurate Age Calculator." />
+  <meta name="keywords" content="age calculator, age calculator by date of birth, umar kaise nikale, date of birth calculator in hindi, exact age calculator online" />
+  <link rel="canonical" href="https://clacdost.in/age-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Date of Birth se exact umar (Age) kaise calculate karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aapki Janm Tithi (Date of Birth) aur aaj ki tarikh (ya kisi target date) ke beech ke total saal, mahine aur din ginke exact age nikaali jaati hai. Ismein leap years (29 February) aur 30/31 din waale mahinon ka bhi dhyan rakha jaata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "10,000 din ki umar kitne saal ke barabar hoti hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "10,000 din lagbhag 27 saal, 4 mahine aur 15 din ke barabar hote hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; display: none; }
+    .age-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .age-highlight small { color: var(--muted); font-weight: 600; }
+    .age-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .bday-banner { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 12px; border-radius: 8px; text-align: center; font-weight: 700; font-size: 0.92rem; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Age Calculator by Date of Birth (Janm Tithi se Umar Nikalein)</h1>
+    <p class="subtitle">Apni Date of Birth aur Aaj ki Tarikh (ya kisi bhi custom date) ke hisab se apni exact umar aur Next Birthday check karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="dob">Date of Birth (Janm Tithi)</label>
+        <input type="date" id="dob" />
+      </div>
+
+      <div>
+
+        
