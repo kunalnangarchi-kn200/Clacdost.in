@@ -4,5 +4,44 @@
     <loc>https://clacdost.in/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://clacdost.in/ssc-age-calculator.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/income-tax-calculator.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/home-loan-emi-calculator.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/sip-calculator.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/gst-calculator.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/percentage-to-cgpa-calculator.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/bigha-to-sqft-converter.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/bmi-calculator.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/fd-calculator.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clacdost.in/age-calculator.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
-
