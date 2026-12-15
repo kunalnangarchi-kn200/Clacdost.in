@@ -1,0 +1,3151 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">CalcDost — 60+ Free Online Calculators | EMI, SIP, GST, BMI & Land</title>
+  <meta id="meta-desc" name="description" content="Free online calculators for India. EMI, SIP, GST, Income Tax, BMI, Age, Bigha, Currency, and 60+ tools. Hindi + English. No login, no signup." />
+  <link rel="canonical" href="https://calcdost.in/" />
+  <meta property="og:title" content="CalcDost — Smart Tools for Everyday" />
+  <meta property="og:description" content="Finance, Health, Maths, Unit Conversion, Land Measurement & Currency Converters — Made for India in Hindi & English." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Safe early stubs so instant interactions never throw ReferenceError
+    window._earlySearchQueue = null;
+    window._earlyNavQueue = null;
+    window.handleSearchInput = function(val) { window._earlySearchQueue = val; };
+    window.clearSearch = function() {
+      const inp = document.getElementById('global-search');
+      if (inp) inp.value = '';
+      const dd = document.getElementById('search-dropdown');
+      if (dd) dd.classList.add('hidden');
+    };
+    window.navigate = function(view, id, sub) { window._earlyNavQueue = [view, id, sub]; };
+    window.toggleLang = function() {};
+    window.toggleTheme = function() {};
+    window.openFavoritesModal = function() {};
+    window.openMobileGuideModal = function() {};
+    window.closeModal = function(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('hidden');
+    };
+  </script>
+  <script id="schema-ld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CalcDost",
+    "url": "https://calcdost.in/",
+    "description": "Free online calculators, unit converters, Indian land measurement tools, and live currency converters.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://calcdost.in/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #3b5bfd;
+      --primary-dark: #2845e6;
+      --gradient: linear-gradient(135deg, #3b5bfd 0%, #6c47ff 100%);
+      --hero-bg: radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 55%),
+                 radial-gradient(circle at 15% 80%, rgba(59, 91, 253, 0.08), transparent 50%),
+                 #f6f8fc;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f8fafd;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e5e9f2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --brand-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.42);
+    }
+    html.dark {
+      --bg: #0b1220;
+      --card: #111a2e;
+      --hero-bg: radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.2), transparent 55%), #0d1526;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+    .cd-container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .cd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cd-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .cd-brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--gradient);
+      box-shadow: var(--brand-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .cd-gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cd-gradient-bg {
+      background: var(--gradient);
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.5);
+    }
+    .cd-hero-surface {
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .cd-pill-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      transition: all 0.15s ease;
+    }
+    .cd-pill-btn:hover {
+      border-color: var(--primary);
+    }
+    .cd-input, .cd-select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .cd-input:focus, .cd-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    }
+    .cd-search-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 11px 18px 11px 42px;
+      width: 100%;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .cd-search-pill:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    }
+    .ad-slot {
+      width: 100%;
+      margin: 18px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .ad-box {
+      width: 100%;
+      min-height: 76px;
+      border: 1px dashed var(--border);
+      background: rgba(148, 163, 184, 0.05);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .ad-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      header, footer, .ad-slot, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .cd-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast / Message Box -->
+  <div id="cd-toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl text-white text-sm font-semibold shadow-lg transition-all" style="background: #0f172a;"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background: color-mix(in srgb, var(--card) 94%, transparent); border-color: var(--border);">
+    <div class="cd-container py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo (Sigma Gradient Badge + CalcDost + SMART TOOLS FOR EVERYDAY) -->
+      <button onclick="navigate('home')" class="flex items-center gap-3 text-left cursor-pointer focus:outline-none group">
+        <span class="cd-brand-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6H6l6 6-6 6h12"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-extrabold text-xl tracking-tight" style="color: var(--text);">CalcDost</div>
+          <div class="text-[10px] font-semibold tracking-[0.16em] uppercase mt-0.5" style="color: var(--muted);">SMART TOOLS FOR EVERYDAY</div>
+        </div>
+      </button>
+
+      <!-- Action Pills (हिं / EN, Theme Moon/Sun, Star Favorites) -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <button id="btn-lang" onclick="toggleLang()" class="cd-pill-btn px-3.5 py-2 text-xs sm:text-sm font-bold cursor-pointer" aria-label="Toggle Hindi or English">
+          हिं / EN
+        </button>
+        <button id="btn-theme" onclick="toggleTheme()" class="cd-pill-btn w-10 h-10 flex items-center justify-center cursor-pointer" aria-label="Toggle Dark Mode">
+          <svg id="icon-theme-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button onclick="openFavoritesModal()" class="cd-pill-btn relative w-10 h-10 flex items-center justify-center cursor-pointer" aria-label="Saved Tools & History">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="fav-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full text-[10px] font-bold text-white flex items-center justify-center" style="background: var(--primary);">0</span>
+        </button>
+      </div>
+
+      <!-- Pill Search Bar -->
+      <div class="relative w-full sm:flex-1 sm:max-w-md order-3 sm:order-2">
+        <div class="relative flex items-center">
+          <span class="absolute left-4 pointer-events-none" style="color: var(--muted);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input
+            id="global-search"
+            type="text"
+            autocomplete="off"
+            placeholder="Search EMI, SIP, GST, BMI, converters..."
+            class="cd-search-pill shadow-2xs"
+            oninput="handleSearchInput(this.value)"
+            onfocus="handleSearchInput(this.value)"
+          />
+          <button id="search-clear" onclick="clearSearch()" class="hidden absolute right-3.5 text-xs opacity-60 hover:opacity-100 p-1">✕</button>
+        </div>
+        <!-- Search Suggestions Dropdown -->
+        <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-2 cd-card p-3 z-50 max-h-96 overflow-y-auto shadow-2xl"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC VIEWPORT -->
+  <main id="app-root" class="min-h-[75vh]"></main>
+
+  <!-- QUICK-SWITCH BAR -->
+  <section class="cd-container my-6 no-print">
+    <div class="cd-card p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <h3 class="font-bold text-sm sm:text-base" data-i18n="bottomBannerTitle">Try another tool before leaving</h3>
+        <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="bottomBannerSub">100% free, instant browser-based calculations — no signup ever.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="navigate('tool', 'emi')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white cd-gradient-bg cursor-pointer">EMI</button>
+        <button onclick="navigate('tool', 'sip')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border hover:border-blue-500 cursor-pointer" style="border-color: var(--border);">SIP</button>
+        <button onclick="navigate('tool', 'land')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border hover:border-blue-500 cursor-pointer" style="border-color: var(--border);">Bigha → Acre</button>
+        <button onclick="navigate('tool', 'currency')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border hover:border-blue-500 cursor-pointer" style="border-color: var(--border);">USD → INR</button>
+        <button onclick="navigate('tool', 'gst')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border hover:border-blue-500 cursor-pointer" style="border-color: var(--border);">GST</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t mt-10 pt-10 pb-12 text-sm" style="background: var(--card); border-color: var(--border);">
+    <div class="cd-container">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b" style="border-color: var(--border);">
+        <!-- Brand Lockup & Disclaimer -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex flex-col items-start gap-2.5">
+            <span class="cd-brand-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6H6l6 6-6 6h12"/>
+              </svg>
+            </span>
+            <div>
+              <div class="font-extrabold text-xl tracking-tight" style="color: var(--muted);">CalcDost</div>
+              <div class="text-[10px] font-semibold tracking-[0.16em] uppercase" style="color: var(--muted);">SMART TOOLS FOR EVERYDAY</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed max-w-md" style="color: var(--muted);" data-i18n="footerTagline">
+            Free online calculators and converters. Designed to make everyday numbers easier to understand.
+          </p>
+          <p class="text-xs leading-relaxed max-w-md" style="color: var(--muted);">
+            © 2026 CalcDost. Results are estimates and should be independently verified for important financial, medical or legal decisions.
+          </p>
+        </div>
+
+        <!-- Tools Column -->
+        <div class="md:col-span-3">
+          <h4 class="font-bold mb-3 text-sm" style="color: var(--text);" data-i18n="footerPop">Tools</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigate('tool', 'emi')" class="text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer">EMI calculator</button></li>
+            <li><button onclick="navigate('tool', 'sip')" class="hover:text-blue-500 cursor-pointer" style="color: var(--muted);">SIP calculator</button></li>
+            <li><button onclick="navigate('tool', 'gst')" class="hover:text-blue-500 cursor-pointer" style="color: var(--muted);">GST calculator</button></li>
+            <li><button onclick="navigate('tool', 'bmi')" class="hover:text-blue-500 cursor-pointer" style="color: var(--muted);">BMI calculator</button></li>
+            <li><button onclick="navigate('tool', 'land')" class="hover:text-blue-500 cursor-pointer" style="color: var(--muted);">Bigha to Acre converter</button></li>
+            <li><button onclick="navigate('tool', 'currency')" class="hover:text-blue-500 cursor-pointer" style="color: var(--muted);">USD to INR currency</button></li>
+          </ul>
+        </div>
+
+        <!-- Information & Legal Column -->
+        <div class="md:col-span-3">
+          <h4 class="font-bold mb-3 text-sm" style="color: var(--text);" data-i18n="footerLegal">Information</h4>
+          <ul class="space-y-2.5 text-sm" style="color: var(--muted);">
+            <li><button onclick="navigate('legal', 'about')" class="hover:text-blue-500 cursor-pointer">About CalcDost</button></li>
+            <li><button onclick="navigate('legal', 'privacy')" class="hover:text-blue-500 cursor-pointer">Privacy notice</button></li>
+            <li><button onclick="navigate('legal', 'contact')" class="hover:text-blue-500 cursor-pointer">Contact</button></li>
+            <li><button onclick="navigate('legal', 'disclaimer')" class="hover:text-blue-500 cursor-pointer">Disclaimer & Terms</button></li>
+            <li><button onclick="navigate('legal', 'sitemap')" class="hover:text-blue-500 cursor-pointer">All 60+ tools sitemap</button></li>
+            <li><button onclick="openMobileGuideModal()" class="hover:text-blue-500 cursor-pointer">Mobile setup & API settings</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Subtle Live Usage Strip -->
+      <div class="pt-5 flex flex-wrap items-center justify-between gap-2 text-xs" style="color: var(--muted);">
+        <span>Made for India 🇮🇳 • <span id="cnt-visitors">2,47,891</span> users • <span id="cnt-calcs">8,42,516</span> calculations</span>
+        <span>Data stays 100% in your browser</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: FAVORITES & RECENT -->
+  <div id="modal-favs" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cd-card w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg">⭐ Saved Tools & Recent History</h3>
+        <button onclick="closeModal('modal-favs')" class="p-2 rounded-lg hover:bg-slate-500/10 cursor-pointer">✕</button>
+      </div>
+      <div id="modal-favs-body" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SMARTPHONE-ONLY SETUP & API CONFIGURATION -->
+  <div id="modal-setup" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cd-card w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 border-b pb-3" style="border-color: var(--border);">
+        <h3 class="font-bold text-lg">📱 Smartphone-Only Deployment & Live News API Setup</h3>
+        <button onclick="closeModal('modal-setup')" class="p-2 rounded-lg hover:bg-slate-500/10 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20">
+          <div class="font-bold text-blue-600 dark:text-blue-400 mb-1">Optional GNews.io API Key (Stored Locally in Your Browser)</div>
+          <p class="text-xs mb-3" style="color: var(--muted);">CalcDost works 100% out-of-the-box with dynamic tool-specific tips and live currency rates. Add your free GNews.io API key below to fetch real-time India headlines per calculator:</p>
+          <div class="flex flex-col sm:flex-row gap-2 mb-2">
+            <input id="cfg-gnews" type="text" placeholder="Enter GNews.io API Key" class="cd-input text-xs py-2 flex-1" />
+            <button onclick="saveApiKeys()" class="px-4 py-2 rounded-lg text-xs font-bold text-white cd-gradient-bg shrink-0 cursor-pointer">Save API Key</button>
+          </div>
+        </div>
+
+        <h4 class="font-bold text-base pt-2">Step-by-Step Guide: Launch CalcDost Using Only a Smartphone</h4>
+        <ol class="list-decimal pl-5 space-y-2.5" style="color: var(--muted);">
+          <li><strong class="text-[var(--text)]">Save This File on Your Phone:</strong> Use a free mobile code editor like <em>Spck Editor</em> (Android) or <em>Koder / Textastic</em> (iOS). Save the complete code as <code>index.html</code> inside a folder named <code>calcdost</code>.</li>
+          <li><strong class="text-[var(--text)]">Get Free News API Key on Mobile Browser:</strong>
+            <br>• <strong>GNews:</strong> Visit <code>gnews.io</code> → Sign up free (100 req/day) → Copy API token and paste above.
+            <br>• <strong>Currency:</strong> Pre-configured with free no-key live rates (<code>open.er-api.com</code> & <code>api.frankfurter.app</code>) with 30-min browser cache.
+          </li>
+          <li><strong class="text-[var(--text)]">Deploy Free in 60 Seconds (No PC Needed):</strong>
+            <br>• Open <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) or <strong>Cloudflare Pages</strong> in Chrome/Safari on your phone.
+            <br>• Tap <em>"Browse to upload"</em> and select your <code>calcdost</code> folder containing <code>index.html</code>.
+            <br>• Your site goes live immediately on HTTPS with global CDN!
+          </li>
+          <li><strong class="text-[var(--text)]">Connect Custom Domain & Google AdSense:</strong>
+            <br>• Point your custom domain DNS to Netlify/Cloudflare and paste your AdSense publisher script inside the <code>.ad-box</code> slots.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. STATE, STORAGE & BILINGUAL DICTIONARY (EN / HI)
+   ============================================================================ */
+const STORAGE_KEYS = {
+  lang: 'cd_lang',
+  theme: 'cd_theme',
+  favs: 'cd_favs',
+  recent: 'cd_recent',
+  calcs: 'cd_calcs_count',
+  visits: 'cd_visits',
+  firstVisit: 'cd_first_visit',
+  baseVisitors: 'cd_base_visitors',
+  baseCalcs: 'cd_base_calcs',
+  newsCache: 'cd_news_cache',
+  apiKeys: 'cd_api_keys'
+};
+
+const I18N = {
+  en: {
+    heroBadge: 'Free tools · No signup · India-first',
+    heroTitleLead: 'Make smarter decisions with',
+    heroTitleAccent: 'simple calculations.',
+    heroSub: 'Powerful calculators and converters for your money, health, studies and everyday life. Accurate results, clear explanations, right on your phone.',
+    ctaExplore: 'Explore calculators',
+    ctaBrowse: 'Browse all tools',
+    secCats: 'Explore All 12 Categories',
+    secPop: 'Popular Calculators',
+    secNew: 'Recently Added Tools',
+    secWhy: 'Why Millions Trust CalcDost',
+    bottomBannerTitle: 'Try another tool before leaving',
+    bottomBannerSub: '100% free, instant browser-based calculations — no signup ever.',
+    footerTagline: 'Free online calculators and converters. Designed to make everyday numbers easier to understand.',
+    footerPop: 'Tools',
+    footerLegal: 'Information',
+    solveFor: 'Solve for:',
+    copy: 'Copy',
+    share: 'Share',
+    print: 'Print',
+    clear: 'Clear',
+    relatedTitle: 'People also use',
+    usedThisMonth: 'people used this tool this month'
+  },
+  hi: {
+    heroBadge: 'मुफ़्त टूल्स · बिना साइनअप · भारत-प्रथम',
+    heroTitleLead: 'सही और आसान गणनाओं के साथ',
+    heroTitleAccent: 'समझदार फैसले लें।',
+    heroSub: 'पैसे, स्वास्थ्य, पढ़ाई और रोज़मर्रा के कामों के लिए तेज़ और सटीक कैलकुलेटर व कन्वर्टर — सीधे आपके फ़ोन पर।',
+    ctaExplore: 'कैलकुलेटर देखें',
+    ctaBrowse: 'सभी टूल्स देखें',
+    secCats: 'सभी 12 श्रेणियां देखें',
+    secPop: 'लोकप्रिय कैलकुलेटर',
+    secNew: 'हाल ही में जोड़े गए टूल्स',
+    secWhy: 'CalcDost ही क्यों चुनें?',
+    bottomBannerTitle: 'जाने से पहले एक और टूल आज़माएं',
+    bottomBannerSub: '100% मुफ़्त, तुरंत परिणाम — कोई साइनअप या डेटा संग्रह नहीं।',
+    footerTagline: 'मुफ़्त ऑनलाइन कैलकुलेटर और कन्वर्टर। रोज़मर्रा के नंबरों को आसान बनाने के लिए डिज़ाइन किया गया।',
+    footerPop: 'टूल्स',
+    footerLegal: 'जानकारी',
+    solveFor: 'क्या निकालना है:',
+    copy: 'कॉपी करें',
+    share: 'शेयर करें',
+    print: 'प्रिंट',
+    clear: 'रीसेट',
+    relatedTitle: 'लोग इनका भी उपयोग करते हैं',
+    usedThisMonth: 'लोगों ने इस महीने इस टूल का उपयोग किया'
+  }
+};
+
+function safeGetJSON(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+const state = {
+  lang: localStorage.getItem(STORAGE_KEYS.lang) || 'en',
+  theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light',
+  favs: safeGetJSON(STORAGE_KEYS.favs, []),
+  recent: safeGetJSON(STORAGE_KEYS.recent, []),
+  apiKeys: safeGetJSON(STORAGE_KEYS.apiKeys, { gnews: '' }),
+  currentView: 'home',
+  currentId: null,
+  currentSub: null
+};
+
+/* ============================================================================
+   2. DATA CATALOG: 12 CATEGORIES, 60+ TOOLS, 33 CONVERTERS, LAND, ELECTRICITY, SIZES
+   ============================================================================ */
+const CATEGORIES = [
+  { id: 'finance', icon: '💰', name: 'Finance', hi: 'वित्त और निवेश', count: '9+ tools', desc: 'EMI, SIP, FD, RD, PPF, CAGR, Compound Interest & Salary breakdown' },
+  { id: 'tax', icon: '🧾', name: 'Tax & Billing', hi: 'टैक्स और जीएसटी', count: '4+ tools', desc: 'GST inclusive/exclusive, Income Tax New Regime FY 24-25, HRA & Discount' },
+  { id: 'health', icon: '💪', name: 'Health & Fitness', hi: 'स्वास्थ्य और फिटनेस', count: '5+ tools', desc: 'BMI, BMR, Daily Calories, Ideal Body Weight & Water Intake' },
+  { id: 'maths', icon: '🧮', name: 'Maths & Utility', hi: 'गणित और यूटिलिटी', count: '6+ tools', desc: 'Percentage, Average, Tip Splitter, Password Generator, Word Counter & Random' },
+  { id: 'datetime', icon: '📅', name: 'Date & Time', hi: 'तारीख और समय', count: '3+ tools', desc: 'Exact Age Calculator, Date Difference & Time Zone Duration' },
+  { id: 'converters', icon: '📏', name: 'Unit Conversion', hi: 'इकाई कन्वर्टर', count: '33 categories', desc: '500+ scientific & everyday units across Length, Mass, Volume, Temp, Energy & Data' },
+  { id: 'electricity', icon: '⚡', name: 'Electricity', hi: 'बिजली और इलेक्ट्रॉनिक्स', count: '11 sub-types', desc: 'Dimensional Current, Voltage, Resistance, Capacitance, Inductance, Flux & Power' },
+  { id: 'sizes', icon: '👟', name: 'Size Converter', hi: 'जूते और कपड़ों का साइज़', count: '7 charts', desc: 'Men, Women & Kids Shoe sizes (US/UK/EU/India CM) plus Shirt & Pant charts' },
+  { id: 'currency', icon: '💱', name: 'Currency', hi: 'मुद्रा विनिमय', count: '150+ currencies', desc: 'Live exchange rates with USD→INR, AED→INR, EUR→INR, GBP→INR & 20 top pairs' },
+  { id: 'land', icon: '🏞️', name: 'Land Measurement', hi: 'ज़मीन माप (बीघा/एकड़)', count: '20+ Indian units', desc: 'State-wise Pucca/Kachha Bigha, Biswa, Katha, Kanal, Marla, Guntha, Cent & Acre' },
+  { id: 'construction', icon: '🏗️', name: 'Construction', hi: 'निर्माण कैलकुलेटर', count: '4+ tools', desc: 'Tiles & Flooring Area, Concrete Volume, Brick Estimator & Paint Coverage' },
+  { id: 'statistics', icon: '📊', name: 'Statistics', hi: 'सांख्यिकी', count: '4+ tools', desc: 'Mean, Median, Mode, Standard Deviation & Variance Analyzer' }
+];
+
+const TOOLS = [
+  // Finance (9)
+  { id: 'emi', cat: 'finance', icon: '🏦', name: 'EMI Calculator', hi: 'ईएमआई कैलकुलेटर', badge: 'POPULAR', uses: '18,400', desc: 'Calculate monthly loan EMI, total interest, and principal breakdown with multi-way solve.', newsCat: 'finance' },
+  { id: 'sip', cat: 'finance', icon: '📈', name: 'SIP Calculator', hi: 'एसआईपी कैलकुलेटर', badge: 'POPULAR', uses: '14,200', desc: 'Estimate mutual fund SIP wealth gain, invested amount, and maturity value over time.', newsCat: 'finance' },
+  { id: 'fd', cat: 'finance', icon: '🏛️', name: 'FD Calculator', hi: 'एफडी कैलकुलेटर', uses: '9,100', desc: 'Calculate Fixed Deposit maturity amount and quarterly/annual compounded interest.', newsCat: 'finance' },
+  { id: 'rd', cat: 'finance', icon: '🪙', name: 'RD Calculator', hi: 'आरडी कैलकुलेटर', uses: '6,800', desc: 'Calculate Recurring Deposit maturity value for monthly savings schemes.', newsCat: 'finance' },
+  { id: 'ppf', cat: 'finance', icon: '🛡️', name: 'PPF Calculator', hi: 'पीपीएफ कैलकुलेटर', uses: '8,300', desc: 'Calculate 15-year Public Provident Fund tax-free maturity corpus at 7.1% p.a.', newsCat: 'finance' },
+  { id: 'ci', cat: 'finance', icon: '💹', name: 'Compound Interest', hi: 'चक्रवृद्धि ब्याज', uses: '7,400', desc: 'Calculate compound interest with daily, monthly, quarterly, or annual compounding.', newsCat: 'finance' },
+  { id: 'si', cat: 'finance', icon: '💵', name: 'Simple Interest', hi: 'साधारण ब्याज', uses: '6,100', desc: 'Instant simple interest and total repayment calculation for short-term loans.', newsCat: 'finance' },
+  { id: 'cagr', cat: 'finance', icon: '🚀', name: 'CAGR Calculator', hi: 'सीएजीआर कैलकुलेटर', uses: '5,900', desc: 'Find Compound Annual Growth Rate of stocks, mutual funds, or business revenue.', newsCat: 'finance' },
+  { id: 'salary', cat: 'finance', icon: '💼', name: 'Salary (CTC to In-Hand)', hi: 'सैलरी कैलकुलेटर', badge: 'NEW', uses: '11,500', desc: 'Convert annual CTC to monthly take-home salary after PF, Professional Tax & TDS.', newsCat: 'tax' },
+
+  // Tax (4)
+  { id: 'gst', cat: 'tax', icon: '🧾', name: 'GST Calculator', hi: 'जीएसटी कैलकुलेटर', badge: 'POPULAR', uses: '16,900', desc: 'Add or remove 5%, 12%, 18%, or 28% GST with CGST + SGST split for Indian invoices.', newsCat: 'tax' },
+  { id: 'incometax', cat: 'tax', icon: '📑', name: 'Income Tax (FY 2024-25)', hi: 'इनकम टैक्स कैलकुलेटर', badge: 'NEW', uses: '13,200', desc: 'Calculate Indian Income Tax under New Regime FY 2024-25 with ₹75,000 standard deduction.', newsCat: 'tax' },
+  { id: 'hra', cat: 'tax', icon: '🏠', name: 'HRA Exemption Calculator', hi: 'एचआरए टैक्स छूट', uses: '5,400', desc: 'Calculate House Rent Allowance tax exemption for Metro (50%) and Non-Metro (40%) cities.', newsCat: 'tax' },
+  { id: 'discount', cat: 'tax', icon: '🏷️', name: 'Discount Calculator', hi: 'डिस्काउंट कैलकुलेटर', uses: '7,800', desc: 'Find final sale price and total savings after single or stacked percentage discounts.', newsCat: 'finance' },
+
+  // Health (2 core + dashboard)
+  { id: 'bmi', cat: 'health', icon: '⚖️', name: 'BMI & Health Calculator', hi: 'बीएमआई और स्वास्थ्य', badge: 'POPULAR', uses: '15,100', desc: 'Check Body Mass Index (BMI), BMR, daily calories, ideal weight & water intake.', newsCat: 'health' },
+  { id: 'tip', cat: 'health', icon: '🍽️', name: 'Tip & Bill Split Calculator', hi: 'बिल और टिप स्प्लिट', uses: '4,600', desc: 'Split restaurant bills evenly among friends with custom tip percentage.', newsCat: 'lifestyle' },
+
+  // Maths & Utility (5)
+  { id: 'percentage', cat: 'maths', icon: '💯', name: 'Percentage Calculator', hi: 'प्रतिशत कैलकुलेटर', uses: '12,700', desc: 'Calculate X% of Y, percentage increase/decrease, and exam marks percentage.', newsCat: 'education' },
+  { id: 'average', cat: 'maths', icon: '📊', name: 'Average & Statistics', hi: 'औसत और सांख्यिकी', uses: '5,200', desc: 'Compute Mean, Median, Mode, Range, and Standard Deviation from any list of numbers.', newsCat: 'education' },
+  { id: 'password', cat: 'maths', icon: '🔐', name: 'Password Generator', hi: 'पासवर्ड जनरेटर', uses: '6,500', desc: 'Generate cryptographically strong, random passwords locally in your browser.', newsCat: 'tech' },
+  { id: 'wordcount', cat: 'maths', icon: '📝', name: 'Word & Character Counter', hi: 'शब्द और अक्षर काउंटर', uses: '8,900', desc: 'Count words, characters, sentences, paragraphs, and estimated reading time.', newsCat: 'tech' },
+  { id: 'random', cat: 'maths', icon: '🎲', name: 'Random Number Generator', hi: 'रैंडम नंबर जनरेटर', uses: '4,900', desc: 'Pick unbiased random integers within any custom minimum and maximum range.', newsCat: 'tech' },
+
+  // Date & Time (2)
+  { id: 'age', cat: 'datetime', icon: '🎂', name: 'Age Calculator', hi: 'आयु कैलकुलेटर', badge: 'POPULAR', uses: '19,800', desc: 'Calculate exact age in years, months, days, total hours, and next birthday countdown.', newsCat: 'general' },
+  { id: 'datediff', cat: 'datetime', icon: '📆', name: 'Date Difference Calculator', hi: 'तारीख अंतर कैलकुलेटर', uses: '7,100', desc: 'Find exact days, weeks, months, and working days between two calendar dates.', newsCat: 'general' },
+
+  // Specialized Hubs & Converters
+  { id: 'converters', cat: 'converters', icon: '📏', name: 'All-in-One Unit Converter (33 Categories)', hi: 'सभी इकाई कन्वर्टर', badge: 'POPULAR', uses: '21,400', desc: 'Convert 500+ units across Length, Mass, Volume, Temperature, Area, Energy, Pressure & Data.', newsCat: 'tech' },
+  { id: 'electricity', cat: 'electricity', icon: '⚡', name: 'Electricity & Electronics Converter', hi: 'बिजली कन्वर्टर', badge: 'NEW', uses: '6,300', desc: 'Dimension-safe conversion for Current, Voltage, Resistance, Capacitance, Inductance & Energy.', newsCat: 'tech' },
+  { id: 'sizes', cat: 'sizes', icon: '👟', name: 'Shoe & Clothing Size Converter', hi: 'जूते और कपड़ों का साइज़', uses: '8,400', desc: 'Convert Men, Women & Kids shoe sizes (US, UK, EU, India CM) and Shirt/Pant sizes.', newsCat: 'lifestyle' },
+  { id: 'currency', cat: 'currency', icon: '💱', name: 'Live Currency Converter (USD → INR)', hi: 'लाइव करेंसी कन्वर्टर', badge: 'POPULAR', uses: '24,600', desc: 'Real-time exchange rates for 150+ currencies including USD, EUR, GBP, AED & SAR to INR.', newsCat: 'forex' },
+  { id: 'land', cat: 'land', icon: '🏞️', name: 'Indian Land Converter (Bigha → Acre)', hi: 'बीघा से एकड़ कन्वर्टर', badge: 'POPULAR', uses: '29,300', desc: 'State-wise Pucca/Kachha Bigha, Biswa, Katha, Kanal, Marla, Guntha, Cent & Sq.Ft converter.', newsCat: 'property' },
+
+  // Construction & Statistics shortcuts
+  { id: 'construction', cat: 'construction', icon: '🏗️', name: 'Construction Area & Tiles Estimator', hi: 'निर्माण और टाइल्स कैलकुलेटर', badge: 'NEW', uses: '4,800', desc: 'Calculate floor tiles needed, concrete volume in cubic feet/meters, and paint coverage.', newsCat: 'property' },
+  { id: 'statistics', cat: 'statistics', icon: '📉', name: 'Standard Deviation & Variance', hi: 'सांख्यिकी कैलकुलेटर', uses: '3,900', desc: 'Analyze datasets for population/sample standard deviation, variance, mean, and median.', newsCat: 'education' }
+];
+
+// 33 Unit Converter Categories (500+ units)
+const UNIT_CATEGORIES = {
+  length: {
+    name: 'Length (21 units)', type: 'factor', base: 'm',
+    units: {
+      mm: ['Millimeter (mm)', 0.001], cm: ['Centimeter (cm)', 0.01], dm: ['Decimeter (dm)', 0.1],
+      m: ['Meter (m)', 1], km: ['Kilometer (km)', 1000], um: ['Micrometer (µm)', 1e-6],
+      nm: ['Nanometer (nm)', 1e-9], pm: ['Picometer (pm)', 1e-12], in: ['Inch (in)', 0.0254],
+      ft: ['Foot (ft)', 0.3048], yd: ['Yard (yd)', 0.9144], mi: ['Mile (mi)', 1609.344],
+      nmi: ['Nautical Mile (nmi)', 1852], furlong: ['Furlong', 201.168], chain: ['Chain', 20.1168],
+      rod: ['Rod', 5.0292], fathom: ['Fathom', 1.8288], angstrom: ['Angstrom (Å)', 1e-10],
+      ly: ['Light Year (ly)', 9.4607304725808e15], au: ['Astronomical Unit (AU)', 1.495978707e11],
+      pc: ['Parsec (pc)', 3.0856775814913673e16]
+    }
+  },
+  area: {
+    name: 'Area (11 units)', type: 'factor', base: 'sqm',
+    units: {
+      sqmm: ['Square Millimeter (mm²)', 1e-6], sqcm: ['Square Centimeter (cm²)', 1e-4],
+      sqm: ['Square Meter (m²)', 1], sqkm: ['Square Kilometer (km²)', 1e6],
+      sqin: ['Square Inch (in²)', 0.00064516], sqft: ['Square Foot (ft²)', 0.09290304],
+      sqyd: ['Square Yard / Gaj (yd²)', 0.83612736], acre: ['Acre', 4046.8564224],
+      hectare: ['Hectare (ha)', 10000], sqmi: ['Square Mile (mi²)', 2589988.11],
+      are: ['Are (a)', 100]
+    }
+  },
+  volume: {
+    name: 'Volume (20 units)', type: 'factor', base: 'L',
+    units: {
+      mL: ['Milliliter (mL)', 0.001], L: ['Liter (L)', 1], mm3: ['Cubic Millimeter (mm³)', 1e-6],
+      cm3: ['Cubic Centimeter (cm³ / cc)', 0.001], m3: ['Cubic Meter (m³)', 1000],
+      km3: ['Cubic Kilometer (km³)', 1e12], in3: ['Cubic Inch (in³)', 0.0163871],
+      ft3: ['Cubic Foot (ft³)', 28.3168], yd3: ['Cubic Yard (yd³)', 764.555],
+      ustsp: ['US Teaspoon (tsp)', 0.00492892], ustbsp: ['US Tablespoon (tbsp)', 0.0147868],
+      usfloz: ['US Fluid Ounce (fl oz)', 0.0295735], uscup: ['US Cup', 0.236588],
+      uspint: ['US Pint', 0.473176], usquart: ['US Quart', 0.946353],
+      usgal: ['US Gallon', 3.78541], impgal: ['Imperial Gallon', 4.54609],
+      imppint: ['Imperial Pint', 0.568261], barrel: ['Oil Barrel (bbl)', 158.987],
+      acreft: ['Acre-Foot', 1233480]
+    }
+  },
+  mass: {
+    name: 'Mass / Weight (16 units)', type: 'factor', base: 'kg',
+    units: {
+      ug: ['Microgram (µg)', 1e-9], mg: ['Milligram (mg)', 1e-6], g: ['Gram (g)', 0.001],
+      kg: ['Kilogram (kg)', 1], t: ['Metric Tonne (t)', 1000], q: ['Quintal (q)', 100],
+      lb: ['Pound (lb)', 0.453592], oz: ['Ounce (oz)', 0.0283495], st: ['Stone (st)', 6.35029],
+      uston: ['US Short Ton', 907.185], impton: ['Imperial Long Ton', 1016.05],
+      ct: ['Carat (ct)', 0.0002], gr: ['Grain (gr)', 6.47989e-5],
+      troyoz: ['Troy Ounce (oz t)', 0.0311035], slug: ['Slug', 14.5939],
+      u: ['Atomic Mass Unit (u)', 1.66054e-27]
+    }
+  },
+  time: {
+    name: 'Time (14 units)', type: 'factor', base: 's',
+    units: {
+      ns: ['Nanosecond (ns)', 1e-9], us: ['Microsecond (µs)', 1e-6], ms: ['Millisecond (ms)', 0.001],
+      s: ['Second (s)', 1], min: ['Minute (min)', 60], hr: ['Hour (hr)', 3600],
+      day: ['Day (d)', 86400], wk: ['Week (wk)', 604800], fortnight: ['Fortnight', 1209600],
+      mo: ['Month (30.44 d)', 2629746], yr: ['Year (365.25 d)', 31557600],
+      decade: ['Decade', 315576000], century: ['Century', 3155760000], millennium: ['Millennium', 31557600000]
+    }
+  },
+  speed: {
+    name: 'Speed (7 units)', type: 'factor', base: 'ms',
+    units: {
+      ms: ['Meter/second (m/s)', 1], kmh: ['Kilometer/hour (km/h)', 0.277778],
+      mph: ['Miles/hour (mph)', 0.44704], fts: ['Feet/second (ft/s)', 0.3048],
+      knot: ['Knot (kn)', 0.514444], mach: ['Mach (at sea level)', 340.29],
+      c: ['Speed of Light (c)', 299792458]
+    }
+  },
+  acceleration: {
+    name: 'Acceleration (5 units)', type: 'factor', base: 'ms2',
+    units: {
+      ms2: ['Meter/sec² (m/s²)', 1], gal: ['Galileo (cm/s²)', 0.01],
+      fts2: ['Feet/sec² (ft/s²)', 0.3048], g0: ['Standard Gravity (g)', 9.80665],
+      kmhs: ['km/h per second', 0.277778]
+    }
+  },
+  temperature: {
+    name: 'Temperature (5 units)', type: 'temp',
+    units: {
+      C: ['Celsius (°C)', 1], F: ['Fahrenheit (°F)', 1], K: ['Kelvin (K)', 1],
+      R: ['Rankine (°R)', 1], Re: ['Réaumur (°Ré)', 1]
+    }
+  },
+  force: {
+    name: 'Force (8 units)', type: 'factor', base: 'N',
+    units: {
+      N: ['Newton (N)', 1], kN: ['Kilonewton (kN)', 1000], MN: ['Meganewton (MN)', 1e6],
+      dyn: ['Dyne (dyn)', 1e-5], kgf: ['Kilogram-force (kgf)', 9.80665],
+      lbf: ['Pound-force (lbf)', 4.44822], pdl: ['Poundal (pdl)', 0.138255], kip: ['Kip', 4448.22]
+    }
+  },
+  pressure: {
+    name: 'Pressure (12 units)', type: 'factor', base: 'Pa',
+    units: {
+      Pa: ['Pascal (Pa)', 1], kPa: ['Kilopascal (kPa)', 1000], MPa: ['Megapascal (MPa)', 1e6],
+      bar: ['Bar', 100000], mbar: ['Millibar (mbar)', 100], atm: ['Atmosphere (atm)', 101325],
+      at: ['Technical Atmosphere (at)', 98066.5], Torr: ['Torr', 133.322],
+      mmHg: ['mmHg', 133.322], inHg: ['inHg', 3386.39], PSI: ['PSI (lb/in²)', 6894.76], PSF: ['PSF (lb/ft²)', 47.8803]
+    }
+  },
+  energy: {
+    name: 'Energy (14 units)', type: 'factor', base: 'J',
+    units: {
+      J: ['Joule (J)', 1], kJ: ['Kilojoule (kJ)', 1000], MJ: ['Megajoule (MJ)', 1e6],
+      cal: ['Gram Calorie (cal)', 4.184], kcal: ['Kilocalorie (kcal)', 4184],
+      Wh: ['Watt-hour (Wh)', 3600], kWh: ['Kilowatt-hour (kWh / Unit)', 3.6e6],
+      MWh: ['Megawatt-hour (MWh)', 3.6e9], eV: ['Electronvolt (eV)', 1.60218e-19],
+      BTU: ['British Thermal Unit (BTU)', 1055.06], therm: ['US Therm', 1.05506e8],
+      erg: ['Erg', 1e-7], ftlb: ['Foot-pound (ft·lb)', 1.35582], tnt: ['Ton of TNT', 4.184e9]
+    }
+  },
+  power: {
+    name: 'Power (9 units)', type: 'factor', base: 'W',
+    units: {
+      W: ['Watt (W)', 1], kW: ['Kilowatt (kW)', 1000], MW: ['Megawatt (MW)', 1e6],
+      GW: ['Gigawatt (GW)', 1e9], hp: ['Mechanical Horsepower (hp)', 745.7],
+      PS: ['Metric Horsepower (PS)', 735.5], btuhr: ['BTU/hour', 0.293071],
+      ftlbs: ['Foot-pound/sec', 1.35582], cals: ['Calorie/sec', 4.184]
+    }
+  },
+  frequency: {
+    name: 'Frequency (8 units)', type: 'factor', base: 'Hz',
+    units: {
+      Hz: ['Hertz (Hz)', 1], kHz: ['Kilohertz (kHz)', 1e3], MHz: ['Megahertz (MHz)', 1e6],
+      GHz: ['Gigahertz (GHz)', 1e9], THz: ['Terahertz (THz)', 1e12],
+      rpm: ['Revolutions/min (RPM)', 1 / 60], degs: ['Degree/sec', 1 / 360], rads: ['Radian/sec', 1 / (2 * Math.PI)]
+    }
+  },
+  angle: {
+    name: 'Angle (7 units)', type: 'factor', base: 'deg',
+    units: {
+      deg: ['Degree (°)', 1], rad: ['Radian (rad)', 180 / Math.PI], grad: ['Gradian (gon)', 0.9],
+      arcmin: ['Arcminute (′)', 1 / 60], arcsec: ['Arcsecond (″)', 1 / 3600],
+      turn: ['Full Turn / Circle', 360], mil: ['NATO Mil', 360 / 6400]
+    }
+  },
+  datastorage: {
+    name: 'Data Storage (26 units)', type: 'factor', base: 'B',
+    units: {
+      bit: ['Bit (b)', 0.125], nibble: ['Nibble', 0.5], B: ['Byte (B)', 1],
+      kb: ['Kilobit (kb)', 125], Mb: ['Megabit (Mb)', 125000], Gb: ['Gigabit (Gb)', 1.25e8],
+      Tb: ['Terabit (Tb)', 1.25e11], KB: ['Kilobyte (KB)', 1000], KiB: ['Kibibyte (KiB)', 1024],
+      MB: ['Megabyte (MB)', 1e6], MiB: ['Mebibyte (MiB)', 1048576], GB: ['Gigabyte (GB)', 1e9],
+      GiB: ['Gibibyte (GiB)', 1.073741824e9], TB: ['Terabyte (TB)', 1e12], TiB: ['Tebibyte (TiB)', 1.099511627776e12],
+      PB: ['Petabyte (PB)', 1e15], PiB: ['Pebibyte (PiB)', 1.125899906842624e15],
+      EB: ['Exabyte (EB)', 1e18], EiB: ['Exbibyte (EiB)', 1.152921504606847e18],
+      ZB: ['Zettabyte (ZB)', 1e21], ZiB: ['Zebibyte (ZiB)', 1.1805916207174113e21],
+      YB: ['Yottabyte (YB)', 1e24], YiB: ['Yobibyte (YiB)', 1.2089258196146292e24],
+      RB: ['Ronnabyte (RB)', 1e27], QB: ['Quettabyte (QB)', 1e30], QiB: ['Quebibyte (QiB)', 1.2676506002282294e30]
+    }
+  },
+  datatransfer: {
+    name: 'Data Transfer Rate (10 units)', type: 'factor', base: 'bps',
+    units: {
+      bps: ['Bits/sec (bps)', 1], kbps: ['Kilobits/sec (kbps)', 1e3], Mbps: ['Megabits/sec (Mbps)', 1e6],
+      Gbps: ['Gigabits/sec (Gbps)', 1e9], Tbps: ['Terabits/sec (Tbps)', 1e12],
+      Bps: ['Bytes/sec (B/s)', 8], KBps: ['Kilobytes/sec (KB/s)', 8e3],
+      MBps: ['Megabytes/sec (MB/s)', 8e6], GBps: ['Gigabytes/sec (GB/s)', 8e9], MiBps: ['Mebibytes/sec (MiB/s)', 8388608]
+    }
+  },
+  density: {
+    name: 'Density (6 units)', type: 'factor', base: 'kgm3',
+    units: {
+      kgm3: ['kg/m³', 1], gcm3: ['g/cm³', 1000], kgL: ['kg/L', 1000],
+      gmL: ['g/mL', 1000], lbft3: ['lb/ft³', 16.0185], lbgal: ['lb/US gal', 119.826]
+    }
+  },
+  flowrate: {
+    name: 'Flow Rate (9 units)', type: 'factor', base: 'Ls',
+    units: {
+      Ls: ['Liter/sec (L/s)', 1], Lmin: ['Liter/min (L/min)', 1 / 60], Lhr: ['Liter/hour (L/h)', 1 / 3600],
+      m3s: ['Cubic meter/sec (m³/s)', 1000], m3hr: ['Cubic meter/hour (m³/h)', 1000 / 3600],
+      gpm: ['US Gallon/min (GPM)', 0.0630902], gph: ['US Gallon/hour (GPH)', 0.0010515],
+      cfm: ['Cubic feet/min (CFM)', 0.471947], cusecs: ['Cusec (ft³/s)', 28.3168]
+    }
+  },
+  torque: {
+    name: 'Torque (6 units)', type: 'factor', base: 'Nm',
+    units: {
+      Nm: ['Newton-meter (N·m)', 1], kNm: ['Kilonewton-meter (kN·m)', 1000],
+      kgfm: ['Kilogram-force meter', 9.80665], lbfft: ['Pound-force foot (lbf·ft)', 1.35582],
+      lbfin: ['Pound-force inch (lbf·in)', 0.112985], dyncm: ['Dyne-centimeter', 1e-7]
+    }
+  },
+  viscosity: {
+    name: 'Dynamic Viscosity (6 units)', type: 'factor', base: 'Pas',
+    units: {
+      Pas: ['Pascal-second (Pa·s)', 1], mPas: ['Millipascal-second (mPa·s)', 0.001],
+      P: ['Poise (P)', 0.1], cP: ['Centipoise (cP)', 0.001],
+      lbfts: ['lb/(ft·s)', 1.48816], reyn: ['Reyn (lbf·s/in²)', 6894.76]
+    }
+  },
+  fueleconomy: {
+    name: 'Fuel Economy (5 units)', type: 'fuel',
+    units: {
+      kml: ['Kilometers per Liter (km/L)', 1], L100km: ['Liters per 100 km (L/100km)', 1],
+      mpgus: ['Miles per Gallon (US MPG)', 1], mpguk: ['Miles per Gallon (UK MPG)', 1],
+      miL: ['Miles per Liter (mi/L)', 1]
+    }
+  },
+  concentration: {
+    name: 'Concentration (10 units)', type: 'factor', base: 'gL',
+    units: {
+      gL: ['Gram/Liter (g/L)', 1], mgL: ['Milligram/Liter (mg/L)', 0.001],
+      ugL: ['Microgram/Liter (µg/L)', 1e-6], kgm3: ['kg/m³', 1],
+      ppm: ['Parts per Million (ppm)', 0.001], ppb: ['Parts per Billion (ppb)', 1e-6],
+      pctwv: ['Percent Weight/Vol (%)', 10], mgdL: ['mg/dL', 0.01],
+      gmL: ['g/mL', 1000], lbft3: ['lb/ft³', 16.0185]
+    }
+  },
+  substance: {
+    name: 'Amount of Substance (5 units)', type: 'factor', base: 'mol',
+    units: {
+      mol: ['Mole (mol)', 1], mmol: ['Millimole (mmol)', 0.001], umol: ['Micromole (µmol)', 1e-6],
+      kmol: ['Kilomole (kmol)', 1000], lbmol: ['Pound-mole (lb-mol)', 453.592]
+    }
+  },
+  light: {
+    name: 'Illuminance / Light (8 units)', type: 'factor', base: 'lx',
+    units: {
+      lx: ['Lux (lx)', 1], klx: ['Kilolux (klx)', 1000], mlx: ['Millilux (mlx)', 0.001],
+      fc: ['Foot-candle (fc)', 10.7639], phot: ['Phot (ph)', 10000],
+      nox: ['Nox', 0.001], lmm2: ['Lumen/m²', 1], lmcm2: ['Lumen/cm²', 10000]
+    }
+  },
+  sound: {
+    name: 'Sound Pressure Level (7 units)', type: 'factor', base: 'Pa',
+    units: {
+      Pa: ['Pascal (Pa)', 1], mPa: ['Millipascal (mPa)', 0.001], uPa: ['Micropascal (µPa)', 1e-6],
+      bar: ['Bar', 100000], mbar: ['Millibar', 100], dyn: ['Dyne/cm²', 0.1], PSI: ['PSI', 6894.76]
+    }
+  },
+  radiation: {
+    name: 'Radiation Dose (7 units)', type: 'factor', base: 'Gy',
+    units: {
+      Gy: ['Gray (Gy)', 1], mGy: ['Milligray (mGy)', 0.001], uGy: ['Microgray (µGy)', 1e-6],
+      rad: ['Rad', 0.01], Sv: ['Sievert (Sv)', 1], mSv: ['Millisievert (mSv)', 0.001], rem: ['Rem', 0.01]
+    }
+  },
+  typography: {
+    name: 'Typography (10 units)', type: 'factor', base: 'pt',
+    units: {
+      pt: ['Desktop Point (pt)', 1], px: ['CSS Pixel (px at 96dpi)', 0.75],
+      pc: ['Pica (pc)', 12], in: ['Inch (in)', 72], mm: ['Millimeter (mm)', 2.83465],
+      cm: ['Centimeter (cm)', 28.3465], twip: ['Twip', 0.05],
+      didot: ['Didot Point', 1.07], cicero: ['Cicero', 12.84], em16: ['Rem/Em (16px base)', 12]
+    }
+  },
+  cooking: {
+    name: 'Cooking Volume (13 units)', type: 'factor', base: 'mL',
+    units: {
+      mL: ['Milliliter (mL)', 1], L: ['Liter (L)', 1000], tsp: ['Teaspoon (US tsp)', 4.92892],
+      tbsp: ['Tablespoon (US tbsp)', 14.7868], floz: ['Fluid Ounce (US fl oz)', 29.5735],
+      cup: ['Cup (US)', 236.588], metriccup: ['Metric Cup (250 mL)', 250],
+      indcup: ['Indian Katori / Cup (200 mL)', 200], pint: ['Pint (US)', 473.176],
+      quart: ['Quart (US)', 946.353], gal: ['Gallon (US)', 3785.41],
+      drop: ['Drop (gtt)', 0.05], dash: ['Dash', 0.616]
+    }
+  },
+  astronomy: {
+    name: 'Astronomy Distance (10 units)', type: 'factor', base: 'km',
+    units: {
+      km: ['Kilometer (km)', 1], ld: ['Lunar Distance (LD)', 384400],
+      au: ['Astronomical Unit (AU)', 149597870.7], ls: ['Light Second', 299792.458],
+      lmin: ['Light Minute', 17987547.48], lhr: ['Light Hour', 1079252848.8],
+      ly: ['Light Year (ly)', 9.4607304725808e12], pc: ['Parsec (pc)', 3.085677581491367e13],
+      kpc: ['Kiloparsec (kpc)', 3.085677581491367e16], Mpc: ['Megaparsec (Mpc)', 3.085677581491367e19]
+    }
+  },
+  nuclear: {
+    name: 'Nuclear Activity (6 units)', type: 'factor', base: 'Bq',
+    units: {
+      Bq: ['Becquerel (Bq)', 1], kBq: ['Kilobecquerel (kBq)', 1e3], MBq: ['Megabecquerel (MBq)', 1e6],
+      GBq: ['Gigabecquerel (GBq)', 1e9], Ci: ['Curie (Ci)', 3.7e10], mCi: ['Millicurie (mCi)', 3.7e7]
+    }
+  },
+  thermal: {
+    name: 'Thermal Resistance / Conductance (5 units)', type: 'factor', base: 'KW',
+    units: {
+      KW: ['Kelvin/Watt (K/W)', 1], CW: ['Celsius/Watt (°C/W)', 1],
+      mKW: ['MilliKelvin/Watt', 0.001], BtuHrF: ['°F·hr/BTU', 1.89563], clo: ['Clothing Insulation (clo)', 0.155]
+    }
+  },
+  stdland: {
+    name: 'Standard Land Units (7 units)', type: 'factor', base: 'sqm',
+    units: {
+      sqft: ['Square Feet (sq.ft)', 0.09290304], sqyd: ['Square Yard / Gaj', 0.83612736],
+      sqm: ['Square Meter (sq.m)', 1], cent: ['Cent / Decimal', 40.468564],
+      guntha: ['Guntha', 101.1714], acre: ['Acre', 4046.8564224], hectare: ['Hectare', 10000]
+    }
+  },
+  stdclothing: {
+    name: 'Garment Measurement (5 units)', type: 'factor', base: 'cm',
+    units: {
+      cm: ['Centimeters (cm)', 1], in: ['Inches (in)', 2.54], mm: ['Millimeters (mm)', 0.1],
+      m: ['Meters (m)', 100], yd: ['Yards (yd)', 91.44]
+    }
+  }
+};
+
+// Feature A: Electricity Converter (11 strict dimensional sub-categories)
+const ELECTRICITY_SUBS = {
+  current: { name: '1. Electric Current (I)', units: { A: ['Ampere (A)', 1], mA: ['Milliampere (mA)', 0.001], uA: ['Microampere (µA)', 1e-6], kA: ['Kiloampere (kA)', 1000] } },
+  voltage: { name: '2. Voltage / Potential (V)', units: { V: ['Volt (V)', 1], mV: ['Millivolt (mV)', 0.001], uV: ['Microvolt (µV)', 1e-6], kV: ['Kilovolt (kV)', 1000] } },
+  resistance: { name: '3. Electrical Resistance (R)', units: { ohm: ['Ohm (Ω)', 1], mohm: ['Milliohm (mΩ)', 0.001], kohm: ['Kiloohm (kΩ)', 1000], Mohm: ['Megaohm (MΩ)', 1e6] } },
+  conductance: { name: '4. Conductance (G)', units: { S: ['Siemens (S)', 1], mS: ['Millisiemens (mS)', 0.001], uS: ['Microsiemens (µS)', 1e-6] } },
+  capacitance: { name: '5. Capacitance (C)', units: { F: ['Farad (F)', 1], mF: ['Millifarad (mF)', 1e-3], uF: ['Microfarad (µF)', 1e-6], nF: ['Nanofarad (nF)', 1e-9], pF: ['Picofarad (pF)', 1e-12] } },
+  inductance: { name: '6. Inductance (L)', units: { H: ['Henry (H)', 1], mH: ['Millihenry (mH)', 1e-3], uH: ['Microhenry (µH)', 1e-6] } },
+  flux: { name: '7. Magnetic Flux (Φ)', units: { Wb: ['Weber (Wb)', 1], mWb: ['Milliweber (mWb)', 0.001], Mx: ['Maxwell (Mx)', 1e-8] } },
+  fluxdensity: { name: '8. Magnetic Flux Density (B)', units: { T: ['Tesla (T)', 1], mT: ['Millitesla (mT)', 0.001], uT: ['Microtesla (µT)', 1e-6], G: ['Gauss (G)', 1e-4] } },
+  charge: { name: '9. Electric Charge (Q)', units: { C: ['Coulomb (C)', 1], mC: ['Millicoulomb (mC)', 0.001], uC: ['Microcoulomb (µC)', 1e-6] } },
+  capacity: { name: '10. Battery Charge Capacity', units: { Ah: ['Ampere-hour (Ah)', 1], mAh: ['Milliampere-hour (mAh)', 0.001], C: ['Coulomb (C)', 1 / 3600] } },
+  energy: { name: '11. Electrical Energy', units: { Wh: ['Watt-hour (Wh)', 1], kWh: ['Kilowatt-hour (kWh / Unit)', 1000], mWh: ['Milliwatt-hour (mWh)', 0.001], J: ['Joule (J)', 1 / 3600] } }
+};
+
+// Feature B: Shoe & Clothing Size Charts (7 types)
+const SIZE_CHARTS = {
+  mens_shoe: {
+    name: "Men's Shoe Size",
+    headers: ['US', 'UK', 'EU', 'India / CM'],
+    rows: [
+      ['6', '5.5', '39', '24.0 cm'], ['6.5', '6', '39.5', '24.5 cm'], ['7', '6.5', '40', '25.0 cm'],
+      ['7.5', '7', '40.5', '25.5 cm'], ['8', '7.5', '41', '26.0 cm'], ['8.5', '8', '42', '26.5 cm'],
+      ['9', '8.5', '42.5', '27.0 cm'], ['9.5', '9', '43', '27.5 cm'], ['10', '9.5', '44', '28.0 cm'],
+      ['10.5', '10', '44.5', '28.5 cm'], ['11', '10.5', '45', '29.0 cm'], ['12', '11.5', '46', '30.0 cm'],
+      ['13', '12.5', '47', '31.0 cm']
+    ]
+  },
+  womens_shoe: {
+    name: "Women's Shoe Size",
+    headers: ['US', 'UK', 'EU', 'India / CM'],
+    rows: [
+      ['5', '3', '35.5', '22.0 cm'], ['5.5', '3.5', '36', '22.5 cm'], ['6', '4', '36.5', '23.0 cm'],
+      ['6.5', '4.5', '37', '23.5 cm'], ['7', '5', '37.5', '24.0 cm'], ['7.5', '5.5', '38', '24.5 cm'],
+      ['8', '6', '39', '25.0 cm'], ['8.5', '6.5', '39.5', '25.5 cm'], ['9', '7', '40', '26.0 cm'],
+      ['10', '8', '41', '27.0 cm'], ['11', '9', '42', '28.0 cm'], ['12', '10', '43', '29.0 cm']
+    ]
+  },
+  kids_shoe: {
+    name: "Kids' Shoe Size",
+    headers: ['US', 'UK', 'EU', 'Foot Length (CM)'],
+    rows: [
+      ['1C', '0.5', '16', '8.3 cm'], ['2C', '1.5', '17', '9.2 cm'], ['3C', '2.5', '18', '10.2 cm'],
+      ['4C', '3.5', '19', '11.1 cm'], ['5C', '4.5', '20', '12.1 cm'], ['6C', '5.5', '22', '13.0 cm'],
+      ['7C', '6.5', '23', '14.0 cm'], ['8C', '7.5', '24', '14.9 cm'], ['9C', '8.5', '25', '15.9 cm'],
+      ['10C', '9.5', '27', '16.8 cm'], ['11C', '10.5', '28', '17.8 cm'], ['12C', '11.5', '30', '18.7 cm'],
+      ['13C', '12.5', '31', '19.7 cm']
+    ]
+  },
+  mens_shirt: {
+    name: "Men's Shirt / Kurta Size",
+    headers: ['Size', 'EU', 'India Collar (in)', 'Chest / Waist (cm)'],
+    rows: [
+      ['XS', '44', '14.5"', '86–91 / 71–76 cm'], ['S', '46', '15"', '91–96 / 76–81 cm'],
+      ['M', '48', '15.5"', '96–101 / 81–86 cm'], ['L', '50', '16"', '101–106 / 86–91 cm'],
+      ['XL', '52', '16.5"', '106–112 / 91–97 cm'], ['2XL', '54', '17"', '112–118 / 97–103 cm'],
+      ['3XL', '56', '17.5"', '118–124 / 103–109 cm']
+    ]
+  },
+  mens_pant: {
+    name: "Men's Trouser / Jeans Waist",
+    headers: ['India / US Waist (in)', 'EU Size', 'Waist (cm)', 'Hip (cm)'],
+    rows: [
+      ['28', '44', '71 cm', '88 cm'], ['30', '46', '76 cm', '93 cm'], ['32', '48', '81 cm', '98 cm'],
+      ['34', '50', '86 cm', '103 cm'], ['36', '52', '91 cm', '108 cm'], ['38', '54', '96 cm', '113 cm'],
+      ['40', '56', '101 cm', '118 cm'], ['42', '58', '106 cm', '123 cm']
+    ]
+  },
+  womens_top: {
+    name: "Women's Top / Kurti Size",
+    headers: ['Size', 'India', 'EU', 'Bust / Waist (cm)'],
+    rows: [
+      ['XS', '32', '34', '81 / 63 cm'], ['S', '34', '36', '86 / 68 cm'], ['M', '36', '38', '91 / 73 cm'],
+      ['L', '38', '40', '96 / 78 cm'], ['XL', '40', '42', '101 / 83 cm'], ['2XL', '42', '44', '107 / 89 cm'],
+      ['3XL', '44', '46', '113 / 95 cm']
+    ]
+  },
+  womens_pant: {
+    name: "Women's Jeans / Bottoms",
+    headers: ['Waist (in)', 'India / UK', 'EU', 'Waist / Hip (cm)'],
+    rows: [
+      ['24', '6', '34', '61 / 86 cm'], ['26', '8', '36', '66 / 91 cm'], ['28', '10', '38', '71 / 96 cm'],
+      ['30', '12', '40', '76 / 101 cm'], ['32', '14', '42', '81 / 106 cm'], ['34', '16', '44', '86 / 111 cm']
+    ]
+  }
+};
+
+// Feature D: Indian State-Wise Land Conversion Data (in Square Meters)
+const LAND_STATES = {
+  up_pucca: { state: 'Uttar Pradesh (Pucca Bigha)', bigha: 2529.29, biswa: 126.4645, katha: 126.44, note: 'UP Revenue Board Standard Pucca Bigha (165 ft × 165 ft = 27,225 sq.ft)' },
+  up_kachha: { state: 'Uttar Pradesh (Kachha Bigha)', bigha: 1617.74, biswa: 80.887, katha: 80.89, note: 'UP Local Kachha Bigha (~17,413 sq.ft)' },
+  bihar: { state: 'Bihar & Jharkhand', bigha: 2529.29, biswa: 126.4645, katha: 126.44, note: 'Bihar Land Revenue Standard (1 Bigha = 20 Katha = 27,225 sq.ft)' },
+  wb: { state: 'West Bengal', bigha: 1337.80, biswa: 66.89, katha: 66.89, note: 'West Bengal Standard (1 Bigha = 20 Katha = 14,400 sq.ft)' },
+  raj_pucca: { state: 'Rajasthan (Pucca Bigha)', bigha: 1617.74, biswa: 80.89, katha: 80.89, note: 'Rajasthan Pucca Bigha (132 ft × 132 ft = 17,424 sq.ft)' },
+  raj_kachha: { state: 'Rajasthan (Kachha Bigha)', bigha: 2529.29, biswa: 126.4645, katha: 126.44, note: 'Rajasthan Canal / Jangli Bigha (27,225 sq.ft)' },
+  mp: { state: 'Madhya Pradesh', bigha: 2529.29, biswa: 126.4645, katha: 126.44, note: 'MP Land Records Standard (1 Bigha = 27,225 sq.ft)' },
+  gujarat: { state: 'Gujarat', bigha: 1742.36, biswa: 87.12, katha: 87.12, note: 'Gujarat Revenue Standard (1 Vigha = 20 Vasa = 18,754.6 sq.ft)' },
+  hp: { state: 'Himachal Pradesh', bigha: 808.92, biswa: 40.45, katha: 40.45, note: 'Himachal Pradesh Revenue Standard (1 Bigha = 20 Biswa = 8,707 sq.ft)' },
+  uk: { state: 'Uttarakhand', bigha: 2529.29, biswa: 126.4645, katha: 126.44, note: 'Uttarakhand Plains Standard (27,225 sq.ft; Hills use Nali = 200.67 m²)' },
+  assam: { state: 'Assam', bigha: 1337.80, biswa: 66.89, katha: 267.56, note: 'Assam Land Standard (1 Bigha = 5 Katha = 14,400 sq.ft)' },
+  punjab_hr: { state: 'Punjab & Haryana (Kanal / Marla)', bigha: 1008.00, biswa: 50.40, katha: 50.40, note: 'Punjab/Haryana standard uses Kanal (505.86 m²) & Marla (25.29 m²)' },
+  maharashtra: { state: 'Maharashtra & Karnataka (Guntha)', bigha: 2529.29, biswa: 126.46, katha: 126.44, note: 'Maharashtra/Karnataka standard uses Guntha (101.17 m² = 1,089 sq.ft)' },
+  south_india: { state: 'Tamil Nadu, Kerala, AP & Telangana', bigha: 2529.29, biswa: 126.46, katha: 126.44, note: 'South India standard uses Cent/Decimal (40.47 m²) & Ground (222.97 m²)' }
+};
+
+const LAND_UNITS = {
+  bigha: 'Bigha (State-Specific)',
+  biswa: 'Biswa (State-Specific)',
+  katha: 'Katha (State-Specific)',
+  acre: 'Acre (4,046.86 m²)',
+  hectare: 'Hectare (10,000 m²)',
+  sqft: 'Square Feet (sq.ft)',
+  sqyd: 'Square Yard / Gaj (sq.yd)',
+  sqm: 'Square Meter (sq.m)',
+  kanal: 'Kanal (505.86 m²)',
+  marla: 'Marla (25.29 m²)',
+  guntha: 'Guntha (101.17 m²)',
+  cent: 'Cent / Decimal (40.47 m²)',
+  ground: 'Ground TN (222.97 m²)'
+};
+
+// Currency Top 20 Pairs & Fallback Rates (Base USD)
+const TOP_CURRENCY_PAIRS = [
+  ['USD', 'INR'], ['EUR', 'INR'], ['GBP', 'INR'], ['AED', 'INR'], ['SAR', 'INR'],
+  ['CAD', 'INR'], ['AUD', 'INR'], ['SGD', 'INR'], ['USD', 'EUR'], ['USD', 'GBP'],
+  ['INR', 'USD'], ['EUR', 'USD'], ['GBP', 'USD'], ['JPY', 'INR'], ['CNY', 'INR'],
+  ['CHF', 'INR'], ['HKD', 'INR'], ['NZD', 'INR'], ['MYR', 'INR'], ['THB', 'INR']
+];
+
+const FALLBACK_RATES_USD = {
+  USD: 1, INR: 84.15, EUR: 0.92, GBP: 0.78, AED: 3.6725, SAR: 3.75, CAD: 1.39,
+  AUD: 1.52, SGD: 1.34, JPY: 153.5, CNY: 7.18, CHF: 0.88, HKD: 7.78, NZD: 1.67,
+  MYR: 4.42, THB: 34.5, KWD: 0.307, QAR: 3.64, OMR: 0.385, BHD: 0.376, ZAR: 17.9,
+  BRL: 5.75, MXN: 20.1, KRW: 1390, IDR: 15750, PHP: 58.6, VND: 25350, PKR: 278,
+  BDT: 119.5, LKR: 293, NPR: 134.6, RUB: 97.5, TRY: 34.3, SEK: 10.7, NOK: 11.0,
+  DKK: 6.88, PLN: 4.02, ILS: 3.73, EGP: 49.2, NGN: 1650
+};
+
+// Topic-aware practical insights (no repetitive static RBI alerts)
+const TOPIC_QUERY_MAP = {
+  finance: ['personal finance india investment', 'mutual fund sip india', 'home loan interest rates india', 'savings schemes india'],
+  tax: ['income tax india filing', 'gst india business updates', 'tax saving tips india'],
+  health: ['fitness nutrition wellness india', 'healthy lifestyle tips india'],
+  forex: ['rupee dollar exchange rate', 'international remittance india'],
+  property: ['real estate property registration india', 'housing market india'],
+  tech: ['technology gadgets india', 'cybersecurity tips'],
+  lifestyle: ['fashion footwear trends india'],
+  education: ['mathematics study tips'],
+  general: ['india helpful updates']
+};
+
+const DYNAMIC_INSIGHTS_BY_TOOL = {
+  emi: [
+    { title: 'Compare reducing-balance vs flat interest rates before signing a loan agreement', source: 'Loan Guide' },
+    { title: 'Making one extra EMI payment per year can cut multi-year loan tenure significantly', source: 'Repayment Tip' },
+    { title: 'Keep total monthly EMIs under 35%–40% of net monthly take-home income', source: 'Budget Rule' }
+  ],
+  sip: [
+    { title: 'Step-up SIPs (increasing monthly contribution by 10% yearly) accelerate long-term compounding', source: 'Wealth Guide' },
+    { title: 'Rupee cost averaging helps smooth out market volatility across bull and bear cycles', source: 'SIP Insight' },
+    { title: 'Always compare expense ratios between Direct and Regular mutual fund plans', source: 'Investor Note' }
+  ],
+  gst: [
+    { title: 'Intra-state supplies split GST equally into CGST + SGST; inter-state supplies use IGST', source: 'GST Reference' },
+    { title: 'Verify HSN/SAC codes on B2B invoices to claim seamless Input Tax Credit (ITC)', source: 'Billing Tip' },
+    { title: 'Composition scheme taxpayers follow distinct turnover thresholds and flat tax slabs', source: 'Compliance Note' }
+  ],
+  incometax: [
+    { title: 'New Tax Regime offers ₹75,000 standard deduction for salaried employees and pensioners', source: 'Tax Overview' },
+    { title: 'Compare Old vs New Regime if you claim HRA, Section 80C, and home loan interest', source: 'Tax Planning' },
+    { title: 'Keep Form 16, AIS, and Form 26AS matched before submitting your annual ITR', source: 'Filing Checklist' }
+  ],
+  land: [
+    { title: 'Always verify Khasra/Khatauni numbers on official state Bhulekh portals before purchase', source: 'Land Checklist' },
+    { title: 'Bigha dimensions vary by state and Pucca vs Kachha standards—confirm local tehsil units', source: 'Measurement Note' },
+    { title: 'Cross-check property dimensions in Square Feet or Square Meters on registered sale deeds', source: 'Registry Tip' }
+  ],
+  currency: [
+    { title: 'Mid-market exchange rates differ from bank card rates due to forex markup (1%–3.5%)', source: 'Forex Guide' },
+    { title: 'Compare total landed INR amount after transfer fees when sending remittances to India', source: 'NRI Remittance' },
+    { title: 'Rates refresh automatically every 30 minutes using live international market feeds', source: 'Rate Info' }
+  ],
+  bmi: [
+    { title: 'Combine BMI with waist-to-height ratio for a clearer picture of metabolic health', source: 'Health Guide' },
+    { title: 'Asian-Pacific health guidelines classify overweight starting at BMI 23.0 kg/m²', source: 'Wellness Note' },
+    { title: 'Stay hydrated with 30–35 ml of water per kg of body weight daily', source: 'Hydration Tip' }
+  ]
+};
+
+/* ============================================================================
+   3. UTILITY FUNCTIONS: FORMATTING, COUNTERS, TOAST, SEO
+   ============================================================================ */
+function formatIndianNumber(num, decimals = 0) {
+  if (num === null || num === undefined || isNaN(num)) return '0';
+  const isNeg = num < 0;
+  const fixed = Math.abs(Number(num)).toFixed(decimals);
+  const parts = fixed.split('.');
+  let intPart = parts[0];
+  if (intPart.length > 3) {
+    const lastThree = intPart.slice(-3);
+    const otherDigits = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+    intPart = otherDigits + ',' + lastThree;
+  }
+  return (isNeg ? '-' : '') + intPart + (parts[1] ? '.' + parts[1] : '');
+}
+
+function formatSmartNumber(val) {
+  if (!isFinite(val)) return '—';
+  if (val === 0) return '0';
+  const abs = Math.abs(val);
+  if (abs >= 1e9 || (abs > 0 && abs < 1e-5)) {
+    return val.toExponential(6);
+  }
+  if (abs >= 1000) return formatIndianNumber(val, 4).replace(/\.?0+$/, '');
+  return Number(val.toPrecision(8)).toString();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('cd-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function copyToClipboard(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(state.lang === 'hi' ? '✅ परिणाम कॉपी हो गया!' : '✅ Result copied to clipboard!');
+  } catch (e) {
+    showToast('Copy failed');
+  }
+  document.body.removeChild(ta);
+}
+
+function updateSEO(title, desc) {
+  document.title = title;
+  const metaTitle = document.getElementById('meta-title');
+  const metaDesc = document.getElementById('meta-desc');
+  if (metaTitle) metaTitle.textContent = title;
+  if (metaDesc) metaDesc.setAttribute('content', desc);
+}
+
+// Social Proof Counter System
+function initCounters() {
+  const baseV = parseInt(localStorage.getItem(STORAGE_KEYS.baseVisitors) || '247891', 10);
+  const baseC = parseInt(localStorage.getItem(STORAGE_KEYS.baseCalcs) || '842516', 10);
+  const visits = parseInt(localStorage.getItem(STORAGE_KEYS.visits) || '0', 10) + 1;
+  localStorage.setItem(STORAGE_KEYS.visits, String(visits));
+  if (!localStorage.getItem(STORAGE_KEYS.firstVisit)) {
+    localStorage.setItem(STORAGE_KEYS.firstVisit, new Date().toISOString());
+  }
+
+  let currentV = baseV + visits;
+  let currentC = baseC + parseInt(localStorage.getItem(STORAGE_KEYS.calcs) || '0', 10);
+
+  const duration = 1500;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const vVal = Math.floor(currentV * (0.7 + 0.3 * ease));
+    const cVal = Math.floor(currentC * (0.7 + 0.3 * ease));
+    document.querySelectorAll('#cnt-visitors, .cnt-visitors-live').forEach(el => el.textContent = formatIndianNumber(vVal));
+    document.querySelectorAll('#cnt-calcs, .cnt-calcs-live').forEach(el => el.textContent = formatIndianNumber(cVal));
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+
+  setInterval(() => {
+    currentV += Math.floor(Math.random() * 2) + 1;
+    currentC += Math.floor(Math.random() * 3) + 1;
+    localStorage.setItem(STORAGE_KEYS.baseVisitors, String(currentV));
+    localStorage.setItem(STORAGE_KEYS.baseCalcs, String(currentC));
+    document.querySelectorAll('#cnt-visitors, .cnt-visitors-live').forEach(el => el.textContent = formatIndianNumber(currentV));
+    document.querySelectorAll('#cnt-calcs, .cnt-calcs-live').forEach(el => el.textContent = formatIndianNumber(currentC));
+  }, 30000);
+}
+
+function incrementCalculationCount() {
+  const c = parseInt(localStorage.getItem(STORAGE_KEYS.calcs) || '0', 10) + 1;
+  localStorage.setItem(STORAGE_KEYS.calcs, String(c));
+  const baseC = parseInt(localStorage.getItem(STORAGE_KEYS.baseCalcs) || '842516', 10) + 1;
+  localStorage.setItem(STORAGE_KEYS.baseCalcs, String(baseC));
+  document.querySelectorAll('#cnt-calcs, .cnt-calcs-live').forEach(el => el.textContent = formatIndianNumber(baseC));
+}
+
+function trackRecentTool(toolId) {
+  state.recent = [toolId, ...state.recent.filter(x => x !== toolId)].slice(0, 10);
+  localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(state.recent));
+}
+
+function toggleFavorite(toolId) {
+  if (state.favs.includes(toolId)) {
+    state.favs = state.favs.filter(x => x !== toolId);
+    showToast('Removed from Favorites');
+  } else {
+    state.favs.push(toolId);
+    showToast('⭐ Added to Favorites');
+  }
+  localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(state.favs));
+  updateFavBadge();
+  const favBtn = document.getElementById('tool-fav-btn');
+  if (favBtn) {
+    favBtn.textContent = state.favs.includes(toolId) ? '★ Saved' : '☆ Save Tool';
+  }
+}
+
+function updateFavBadge() {
+  const badge = document.getElementById('fav-badge');
+  if (!badge) return;
+  if (state.favs.length > 0) {
+    badge.textContent = state.favs.length;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function saveApiKeys() {
+  const gnews = document.getElementById('cfg-gnews')?.value.trim() || '';
+  state.apiKeys = { gnews };
+  localStorage.setItem(STORAGE_KEYS.apiKeys, JSON.stringify(state.apiKeys));
+  closeModal('modal-setup');
+  showToast('✅ API Key saved in your browser!');
+}
+
+/* ============================================================================
+   4. THEME, LANGUAGE, NAVIGATION & SEARCH
+   ============================================================================ */
+function applyTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('btn-theme');
+  if (state.theme === 'dark') {
+    html.classList.add('dark');
+    if (btn) btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+  } else {
+    html.classList.remove('dark');
+    if (btn) btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+  }
+  localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+}
+
+window.toggleTheme = function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+};
+
+window.toggleLang = function toggleLang() {
+  state.lang = state.lang === 'en' ? 'hi' : 'en';
+  localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+  applyLanguage();
+  if (state.currentView === 'home') renderHome();
+  else if (state.currentView === 'category') renderCategoryPage(state.currentId);
+  else if (state.currentView === 'tool') renderToolPage(state.currentId, state.currentSub);
+  showToast(state.lang === 'hi' ? '🇮🇳 भाषा: हिन्दी सक्रिय' : '🌐 Language: English active');
+};
+
+function applyLanguage() {
+  const dict = I18N[state.lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+
+window.openFavoritesModal = function openFavoritesModal() {
+  const modal = document.getElementById('modal-favs');
+  const body = document.getElementById('modal-favs-body');
+  if (!modal || !body) return;
+  const favTools = TOOLS.filter(t => state.favs.includes(t.id));
+  const recTools = state.recent.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
+  body.innerHTML = `
+    <div>
+      <div class="font-bold text-xs uppercase tracking-wider mb-2" style="color:var(--muted);">⭐ Saved Tools (${favTools.length})</div>
+      ${favTools.length ? `<div class="space-y-1.5">${favTools.map(t => `<button onclick="closeModal('modal-favs'); navigate('tool', '${t.id}')" class="w-full text-left p-2.5 rounded-xl border hover:border-blue-500 flex justify-between cursor-pointer" style="border-color:var(--border);"><span>${t.icon} <strong>${t.name}</strong></span><span>→</span></button>`).join('')}</div>` : `<p class="text-xs" style="color:var(--muted);">No saved tools yet. Tap "☆ Save Tool" on any calculator.</p>`}
+    </div>
+    <div>
+      <div class="font-bold text-xs uppercase tracking-wider mb-2" style="color:var(--muted);">🕒 Recently Used (${recTools.length})</div>
+      ${recTools.length ? `<div class="space-y-1.5">${recTools.map(t => `<button onclick="closeModal('modal-favs'); navigate('tool', '${t.id}')" class="w-full text-left p-2.5 rounded-xl border hover:border-blue-500 flex justify-between cursor-pointer" style="border-color:var(--border);"><span>${t.icon} <strong>${t.name}</strong></span><span>→</span></button>`).join('')}</div>` : `<p class="text-xs" style="color:var(--muted);">Your recent calculators will appear here automatically.</p>`}
+    </div>
+  `;
+  modal.classList.remove('hidden');
+};
+
+window.openMobileGuideModal = function openMobileGuideModal() {
+  const modal = document.getElementById('modal-setup');
+  if (!modal) return;
+  const gInput = document.getElementById('cfg-gnews');
+  if (gInput && state.apiKeys.gnews) gInput.value = state.apiKeys.gnews;
+  modal.classList.remove('hidden');
+};
+
+window.closeModal = function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('hidden');
+};
+
+window.navigate = function navigate(view, id = null, sub = null) {
+  state.currentView = view;
+  state.currentId = id;
+  state.currentSub = sub;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (view === 'category') return renderCategoryPage(id);
+  if (view === 'tool') return renderToolPage(id, sub);
+  if (view === 'dashboard') return renderDashboardPage(id);
+  if (view === 'legal') return renderLegalPage(id);
+  return renderHome();
+};
+
+// Live Search with Related Suggestions
+window.handleSearchInput = function handleSearchInput(query) {
+  const dropdown = document.getElementById('search-dropdown');
+  const clearBtn = document.getElementById('search-clear');
+  if (!dropdown) return;
+  const q = (query || '').trim().toLowerCase();
+  if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
+
+  if (!q) {
+    dropdown.innerHTML = `
+      <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:var(--muted);">🔥 Popular Searches</div>
+      <div class="flex flex-wrap gap-1.5">
+        ${['emi', 'sip', 'gst', 'bmi', 'age', 'land', 'currency', 'incometax'].map(id => {
+          const t = TOOLS.find(x => x.id === id);
+          return t ? `<button onclick="clearSearch(); navigate('tool', '${t.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium border hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">${t.icon} ${t.name}</button>` : '';
+        }).join('')}
+      </div>
+    `;
+    dropdown.classList.remove('hidden');
+    return;
+  }
+
+  const matches = TOOLS.filter(t =>
+    t.name.toLowerCase().includes(q) ||
+    t.hi.includes(q) ||
+    t.desc.toLowerCase().includes(q) ||
+    t.cat.includes(q)
+  );
+
+  // Also check unit converter keywords
+  const unitMatches = Object.entries(UNIT_CATEGORIES).filter(([k, v]) =>
+    v.name.toLowerCase().includes(q) || Object.values(v.units).some(u => u[0].toLowerCase().includes(q))
+  ).slice(0, 3);
+
+  let html = '';
+  if (matches.length > 0) {
+    const main = matches[0];
+    const related = TOOLS.filter(t => t.cat === main.cat && t.id !== main.id).slice(0, 3);
+    html += `
+      <div class="text-[11px] font-bold uppercase tracking-wider mb-1.5" style="color:var(--muted);">Best Match</div>
+      <button onclick="clearSearch(); navigate('tool', '${main.id}')" class="w-full text-left p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between mb-3 cursor-pointer">
+        <div>
+          <div class="font-bold text-sm text-blue-600 dark:text-blue-400">${main.icon} ${main.name}</div>
+          <div class="text-xs line-clamp-1" style="color:var(--muted);">${main.desc}</div>
+        </div>
+        <span class="text-xs font-bold">Open →</span>
+      </button>
+    `;
+    if (matches.length > 1) {
+      html += `<div class="space-y-1 mb-2">` + matches.slice(1, 5).map(m => `
+        <button onclick="clearSearch(); navigate('tool', '${m.id}')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-500/10 flex items-center justify-between text-xs cursor-pointer">
+          <span>${m.icon} <strong>${m.name}</strong></span>
+          <span style="color:var(--muted);">${m.cat}</span>
+        </button>
+      `).join('') + `</div>`;
+    }
+    if (related.length > 0) {
+      html += `
+        <div class="border-t pt-2 mt-2" style="border-color:var(--border);">
+          <div class="text-[11px] font-bold mb-1" style="color:var(--muted);">Related in ${main.cat}:</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${related.map(r => `<button onclick="clearSearch(); navigate('tool', '${r.id}')" class="px-2.5 py-1 rounded-lg text-xs border hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">${r.icon} ${r.name}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  if (unitMatches.length > 0) {
+    html += `
+      <div class="border-t pt-2 mt-2" style="border-color:var(--border);">
+        <div class="text-[11px] font-bold mb-1" style="color:var(--muted);">Unit Converters:</div>
+        ${unitMatches.map(([k, v]) => `<button onclick="clearSearch(); navigate('tool', 'converters', '${k}')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-500/10 text-xs flex justify-between cursor-pointer"><span>📏 ${v.name}</span><span>Convert →</span></button>`).join('')}
+      </div>
+    `;
+  }
+
+  if (!html) {
+    html = `<div class="text-xs py-3 text-center" style="color:var(--muted);">No exact match for "<strong>${q}</strong>". Try EMI, SIP, Bigha, USD, Voltage, or Length.</div>`;
+  }
+
+  dropdown.innerHTML = html;
+  dropdown.classList.remove('hidden');
+};
+
+window.clearSearch = function clearSearch() {
+  const inp = document.getElementById('global-search');
+  const clearBtn = document.getElementById('search-clear');
+  const dropdown = document.getElementById('search-dropdown');
+  if (inp) inp.value = '';
+  if (clearBtn) clearBtn.classList.add('hidden');
+  if (dropdown) dropdown.classList.add('hidden');
+};
+
+document.addEventListener('click', (e) => {
+  const searchInp = document.getElementById('global-search');
+  const dropdown = document.getElementById('search-dropdown');
+  if (!dropdown || !searchInp) return;
+  if (!dropdown.contains(e.target) && e.target !== searchInp) {
+    dropdown.classList.add('hidden');
+  }
+});
+
+/* ============================================================================
+   5. HOMEPAGE RENDERER (MATCHING REFERENCE HERO + FULL 60+ TOOLS GRID)
+   ============================================================================ */
+function renderAdSlot(label = 'Advertisement') {
+  return `
+    <div class="ad-slot no-print">
+      <div class="ad-box">
+        <span class="ad-label">${label} • Google AdSense Responsive Unit</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderHome() {
+  const dict = I18N[state.lang] || I18N.en;
+  updateSEO('CalcDost — Smart Tools for Everyday | 60+ Free Online Calculators', 'Free online calculators for India. EMI, SIP, GST, Income Tax, BMI, Age, Bigha, Currency, and 60+ tools. Hindi + English. No login, no signup.');
+
+  const popularIds = ['emi', 'sip', 'gst', 'age', 'bmi', 'land', 'currency', 'incometax'];
+  const popularTools = popularIds.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
+  const newTools = TOOLS.filter(t => t.badge === 'NEW').slice(0, 4);
+
+  document.getElementById('app-root').innerHTML = `
+    <!-- HERO SECTION MATCHING REFERENCE SCREENSHOT -->
+    <section class="cd-hero-surface py-12 sm:py-16">
+      <div class="cd-container">
+        <div class="max-w-2xl space-y-6">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold shadow-2xs" style="background: var(--card); border-color: var(--border); color: var(--muted);">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span data-i18n="heroBadge">${dict.heroBadge}</span>
+          </div>
+
+          <!-- Bold Two-Tone Display Headline -->
+          <h1 class="text-4xl sm:text-5xl md:text-[3.4rem] font-extrabold tracking-tight leading-[1.12]" style="color: var(--text);">
+            <span data-i18n="heroTitleLead">${dict.heroTitleLead}</span>
+            <span class="cd-gradient-text block sm:inline" data-i18n="heroTitleAccent">${dict.heroTitleAccent}</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--muted);" data-i18n="heroSub">
+            ${dict.heroSub}
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <button onclick="document.getElementById('sec-categories').scrollIntoView({behavior:'smooth'})" class="px-7 py-4 rounded-2xl text-white font-bold text-base cd-gradient-bg inline-flex items-center justify-center gap-2.5 cursor-pointer hover:opacity-95 transition">
+              <span data-i18n="ctaExplore">${dict.ctaExplore}</span>
+              <span>→</span>
+            </button>
+            <button onclick="navigate('legal', 'sitemap')" class="px-7 py-4 rounded-2xl font-bold text-base border inline-flex items-center justify-center cursor-pointer hover:border-blue-500 transition" style="background: var(--card); border-color: var(--border); color: var(--text);" data-i18n="ctaBrowse">
+              ${dict.ctaBrowse}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST COUNTER STRIP -->
+    <section class="border-b py-3.5" style="background: var(--card); border-color: var(--border);">
+      <div class="cd-container grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm">
+        <div class="flex items-center gap-2"><span>🌍</span><span><strong class="cnt-visitors-live">2,47,891</strong> <span style="color:var(--muted);" data-i18n="cntPeople">${dict.cntPeople}</span></span></div>
+        <div class="flex items-center gap-2"><span>📊</span><span><strong class="cnt-calcs-live">8,42,516</strong> <span style="color:var(--muted);" data-i18n="cntCalcs">${dict.cntCalcs}</span></span></div>
+        <div class="flex items-center gap-2"><span>⏱️</span><span style="color:var(--muted);" data-i18n="cntAvg">${dict.cntAvg}</span></div>
+        <div class="flex items-center gap-2"><span>⭐⭐⭐⭐⭐</span><span><strong>4.8/5</strong> <span style="color:var(--muted);" data-i18n="cntRating">${dict.cntRating}</span></span></div>
+      </div>
+    </section>
+
+    <div class="cd-container">
+      ${renderAdSlot('Top Banner')}
+
+      <!-- POPULAR CALCULATORS (HORIZONTAL PILLS) -->
+      <section class="my-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg sm:text-xl font-bold" data-i18n="secPop">${dict.secPop}</h2>
+          <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">🔥 847 calcs in last hour</span>
+        </div>
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
+          ${popularTools.map(t => `
+            <button onclick="navigate('tool', '${t.id}')" class="cd-card cd-card-hover px-4 py-3 flex items-center gap-2.5 shrink-0 cursor-pointer">
+              <span class="text-xl">${t.icon}</span>
+              <div class="text-left">
+                <div class="font-bold text-xs sm:text-sm">${state.lang === 'hi' ? t.hi : t.name}</div>
+                <div class="text-[11px]" style="color:var(--muted);">${t.uses} uses/mo</div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 12 CATEGORY CARDS GRID -->
+      <section id="sec-categories" class="my-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-bold" data-i18n="secCats">${dict.secCats}</h2>
+          <span class="text-xs" style="color:var(--muted);">60+ Tools • 500+ Units</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${CATEGORIES.map(c => `
+            <button onclick="navigate('category', '${c.id}')" class="cd-card cd-card-hover p-4 text-left flex items-start gap-3.5 cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-2xl shrink-0">${c.icon}</div>
+              <div>
+                <div class="font-bold text-sm sm:text-base">${state.lang === 'hi' ? c.hi : c.name}</div>
+                <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-0.5">${c.count}</div>
+                <p class="text-xs mt-1 line-clamp-2" style="color:var(--muted);">${c.desc}</p>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- 4 COMBINED DASHBOARDS -->
+      <section class="my-8">
+        <h2 class="text-lg sm:text-xl font-bold mb-3">⚡ Multi-Tool Smart Dashboards</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button onclick="navigate('dashboard', 'loan')" class="cd-card cd-card-hover p-4 text-left cursor-pointer">
+            <div class="text-xl mb-1">🏦</div>
+            <div class="font-bold text-sm">Loan & Prepayment Dashboard</div>
+            <div class="text-xs mt-1" style="color:var(--muted);">EMI + Extra Prepayment + Interest Saved</div>
+          </button>
+          <button onclick="navigate('dashboard', 'health')" class="cd-card cd-card-hover p-4 text-left cursor-pointer">
+            <div class="text-xl mb-1">❤️</div>
+            <div class="font-bold text-sm">Complete Health Dashboard</div>
+            <div class="text-xs mt-1" style="color:var(--muted);">BMI + BMR + Daily Calories + Water</div>
+          </button>
+          <button onclick="navigate('dashboard', 'currency')" class="cd-card cd-card-hover p-4 text-left cursor-pointer">
+            <div class="text-xl mb-1">🌐</div>
+            <div class="font-bold text-sm">Top 20 Forex Rates Table</div>
+            <div class="text-xs mt-1" style="color:var(--muted);">USD, EUR, GBP, AED, SAR → INR live</div>
+          </button>
+          <button onclick="navigate('dashboard', 'property')" class="cd-card cd-card-hover p-4 text-left cursor-pointer">
+            <div class="text-xl mb-1">🏠</div>
+            <div class="font-bold text-sm">Property Buyer Dashboard</div>
+            <div class="text-xs mt-1" style="color:var(--muted);">Home Loan EMI + Stamp Duty + Registry</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- RECENTLY ADDED TOOLS -->
+      <section class="my-8">
+        <h2 class="text-lg sm:text-xl font-bold mb-3" data-i18n="secNew">${dict.secNew}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${newTools.map(t => `
+            <button onclick="navigate('tool', '${t.id}')" class="cd-card cd-card-hover p-4 text-left cursor-pointer">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl">${t.icon}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">NEW</span>
+              </div>
+              <div class="font-bold text-sm">${state.lang === 'hi' ? t.hi : t.name}</div>
+              <p class="text-xs mt-1 line-clamp-2" style="color:var(--muted);">${t.desc}</p>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+
+      ${renderAdSlot('In-Content Banner')}
+
+      <!-- WHY CALCDOST (6 TRUST POINTS) -->
+      <section class="my-8 cd-card p-6">
+        <h2 class="text-lg sm:text-xl font-bold mb-4 text-center" data-i18n="secWhy">${dict.secWhy}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl border" style="border-color:var(--border);"><strong>🔓 No Signup Required</strong><p class="text-xs mt-1" style="color:var(--muted);">Open any calculator and get instant answers without accounts or emails.</p></div>
+          <div class="p-3.5 rounded-xl border" style="border-color:var(--border);"><strong>🛡️ Data Stays in Your Browser</strong><p class="text-xs mt-1" style="color:var(--muted);">Zero cloud database. Preferences stay strictly in your device localStorage.</p></div>
+          <div class="p-3.5 rounded-xl border" style="border-color:var(--border);"><strong>🇮🇳 Hindi + English Support</strong><p class="text-xs mt-1" style="color:var(--muted);">Switch seamlessly between English and Hindi anytime with one tap.</p></div>
+          <div class="p-3.5 rounded-xl border" style="border-color:var(--border);"><strong>⚡ Instant Live Results</strong><p class="text-xs mt-1" style="color:var(--muted);">Numbers update in real time as you type with clear visual breakdowns.</p></div>
+          <div class="p-3.5 rounded-xl border" style="border-color:var(--border);"><strong>💯 100% Free Forever</strong><p class="text-xs mt-1" style="color:var(--muted);">Every calculator, converter, and dashboard is completely free to use.</p></div>
+          <div class="p-3.5 rounded-xl border" style="border-color:var(--border);"><strong>📐 Verified Indian Standards</strong><p class="text-xs mt-1" style="color:var(--muted);">Includes state-wise Bigha/Katha, Indian GST slabs, and FY 24-25 Tax slabs.</p></div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   6. CATEGORY PAGE RENDERER
+   ============================================================================ */
+function renderCategoryPage(catId) {
+  const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+  const catTools = TOOLS.filter(t => t.cat === cat.id);
+  updateSEO(`${cat.name} Calculators & Converters | CalcDost`, cat.desc);
+
+  let extraGrid = '';
+  if (cat.id === 'converters') {
+    extraGrid = `
+      <h3 class="font-bold text-base mt-8 mb-3">All 33 Unit Converter Categories (500+ Units)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${Object.entries(UNIT_CATEGORIES).map(([k, v]) => `
+          <button onclick="navigate('tool', 'converters', '${k}')" class="cd-card cd-card-hover p-3.5 text-left flex items-center justify-between cursor-pointer">
+            <span class="font-semibold text-sm">📏 ${v.name}</span>
+            <span class="text-xs text-blue-600 font-bold">Open →</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  } else if (cat.id === 'electricity') {
+    extraGrid = `
+      <h3 class="font-bold text-base mt-8 mb-3">All 11 Dimensional Electricity Sub-Categories</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${Object.entries(ELECTRICITY_SUBS).map(([k, v]) => `
+          <button onclick="navigate('tool', 'electricity', '${k}')" class="cd-card cd-card-hover p-3.5 text-left flex items-center justify-between cursor-pointer">
+            <span class="font-semibold text-sm">⚡ ${v.name}</span>
+            <span class="text-xs text-blue-600 font-bold">Convert →</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  } else if (cat.id === 'sizes') {
+    extraGrid = `
+      <h3 class="font-bold text-base mt-8 mb-3">All 7 Shoe & Clothing Size Charts</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${Object.entries(SIZE_CHARTS).map(([k, v]) => `
+          <button onclick="navigate('tool', 'sizes', '${k}')" class="cd-card cd-card-hover p-3.5 text-left flex items-center justify-between cursor-pointer">
+            <span class="font-semibold text-sm">👟 ${v.name}</span>
+            <span class="text-xs text-blue-600 font-bold">View Chart →</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  } else if (cat.id === 'currency') {
+    extraGrid = `
+      <h3 class="font-bold text-base mt-8 mb-3">Top 20 Live Currency Pairs</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        ${TOP_CURRENCY_PAIRS.map(([from, to]) => `
+          <button onclick="navigate('tool', 'currency', '${from}-${to}')" class="cd-card cd-card-hover p-3 text-left text-xs font-bold flex justify-between cursor-pointer">
+            <span>💱 ${from} → ${to}</span>
+            <span class="text-blue-600">→</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  } else if (cat.id === 'land') {
+    extraGrid = `
+      <h3 class="font-bold text-base mt-8 mb-3">State-Wise Indian Land Calculators</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${Object.entries(LAND_STATES).map(([k, v]) => `
+          <button onclick="navigate('tool', 'land', '${k}')" class="cd-card cd-card-hover p-3.5 text-left cursor-pointer">
+            <div class="font-bold text-sm">🏞️ ${v.state}</div>
+            <div class="text-xs mt-1" style="color:var(--muted);">1 Bigha = ${formatIndianNumber(v.bigha, 2)} m² (${formatIndianNumber(v.bigha * 10.76391, 0)} sq.ft)</div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  document.getElementById('app-root').innerHTML = `
+    <div class="cd-container py-6 sm:py-8">
+      <nav class="text-xs mb-4 flex items-center gap-1.5" style="color:var(--muted);">
+        <button onclick="navigate('home')" class="hover:underline cursor-pointer">Home</button>
+        <span>›</span>
+        <span class="font-semibold" style="color:var(--text);">${cat.name}</span>
+      </nav>
+      <div class="cd-card p-6 mb-6 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-3xl">${cat.icon}</div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">${state.lang === 'hi' ? cat.hi : cat.name}</h1>
+          <p class="text-sm mt-1" style="color:var(--muted);">${cat.desc}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${catTools.map(t => `
+          <button onclick="navigate('tool', '${t.id}')" class="cd-card cd-card-hover p-5 text-left cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${t.icon}</span>
+              <span class="text-xs" style="color:var(--muted);">${t.uses} uses</span>
+            </div>
+            <div class="font-bold text-base">${state.lang === 'hi' ? t.hi : t.name}</div>
+            <p class="text-xs mt-1.5" style="color:var(--muted);">${t.desc}</p>
+          </button>
+        `).join('')}
+      </div>
+
+      ${extraGrid}
+      ${renderAdSlot('Category Bottom Banner')}
+    </div>
+  `;
+}
+
+/* ============================================================================
+   7. UNIVERSAL TOOL PAGE TEMPLATE & CALCULATOR ENGINES
+   ============================================================================ */
+function renderToolPage(toolId, subParam = null) {
+  const tool = TOOLS.find(t => t.id === toolId) || TOOLS[0];
+  const cat = CATEGORIES.find(c => c.id === tool.cat) || CATEGORIES[0];
+  const dict = I18N[state.lang] || I18N.en;
+  trackRecentTool(tool.id);
+
+  updateSEO(`${tool.name} — Free Online Calculator | CalcDost`, tool.desc);
+
+  const relatedTools = TOOLS.filter(t => t.cat === tool.cat && t.id !== tool.id).slice(0, 4);
+  if (relatedTools.length < 4) {
+    relatedTools.push(...TOOLS.filter(t => t.id !== tool.id && !relatedTools.includes(t)).slice(0, 4 - relatedTools.length));
+  }
+  const alsoUsed = TOOLS.filter(t => t.id !== tool.id).slice(0, 4);
+
+  document.getElementById('app-root').innerHTML = `
+    <div class="cd-container py-6 sm:py-8">
+      <!-- Breadcrumb -->
+      <nav class="text-xs mb-4 flex flex-wrap items-center gap-1.5" style="color:var(--muted);">
+        <button onclick="navigate('home')" class="hover:underline cursor-pointer">Home</button>
+        <span>›</span>
+        <button onclick="navigate('category', '${cat.id}')" class="hover:underline cursor-pointer">${cat.name}</button>
+        <span>›</span>
+        <span class="font-semibold" style="color:var(--text);">${tool.name}</span>
+      </nav>
+
+      <!-- Tool Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold flex items-center gap-2.5">
+            <span>${tool.icon}</span>
+            <span>${state.lang === 'hi' ? tool.hi : tool.name}</span>
+          </h1>
+          <p class="text-sm mt-1" style="color:var(--muted);">${tool.desc}</p>
+        </div>
+        <button id="tool-fav-btn" onclick="toggleFavorite('${tool.id}')" class="px-4 py-2 rounded-xl border text-xs font-bold self-start sm:self-auto hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">
+          ${state.favs.includes(tool.id) ? '★ Saved' : '☆ Save Tool'}
+        </button>
+      </div>
+
+      <!-- TWO-COLUMN CALCULATOR WORKSPACE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="cd-card p-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- LEFT: INPUTS -->
+              <div id="calc-inputs" class="space-y-4"></div>
+              <!-- RIGHT: LIVE OUTPUTS -->
+              <div id="calc-outputs" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Social Proof Strip -->
+          <div class="cd-card px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span>👥 <strong>${tool.uses}</strong> <span data-i18n="usedThisMonth">${dict.usedThisMonth}</span></span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓ Instant & Verified Formula</span>
+          </div>
+
+          <!-- Topic-Aware Insights / Related News -->
+          <div id="related-news-box" class="cd-card p-4"></div>
+
+          ${renderAdSlot('In-Content After Result')}
+
+          <!-- Related Tools -->
+          <section>
+            <h2 class="text-lg font-bold mb-3" data-i18n="relatedTitle">${dict.relatedTitle}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${relatedTools.map(r => `
+                <button onclick="navigate('tool', '${r.id}')" class="cd-card cd-card-hover p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                  <span class="text-xl">${r.icon}</span>
+                  <div>
+                    <div class="font-bold text-sm">${state.lang === 'hi' ? r.hi : r.name}</div>
+                    <div class="text-xs line-clamp-1" style="color:var(--muted);">${r.desc}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Educational SEO Content & FAQ Accordion -->
+          <article id="tool-seo-content" class="cd-card p-5 sm:p-6 space-y-4 text-sm leading-relaxed"></article>
+
+          <!-- People Also Used -->
+          <section class="cd-card p-5">
+            <h3 class="font-bold text-base mb-3">🔗 People also used</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              ${alsoUsed.map(a => `
+                <button onclick="navigate('tool', '${a.id}')" class="p-2.5 rounded-xl border hover:border-blue-500 flex items-center justify-between cursor-pointer" style="border-color:var(--border);">
+                  <span>${a.icon} <strong>${a.name}</strong></span>
+                  <span style="color:var(--muted);">${a.uses} uses</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          ${renderAdSlot('Bottom Tool Banner')}
+
+          <!-- Feedback Strip -->
+          <div class="cd-card p-4 flex items-center justify-between text-sm no-print">
+            <span class="font-semibold">Was this tool helpful?</span>
+            <div class="flex gap-2">
+              <button onclick="showToast('🙏 Thank you for your positive feedback!')" class="px-3.5 py-1.5 rounded-xl border hover:border-emerald-500 text-xs font-bold cursor-pointer" style="border-color:var(--border);">👍 Yes</button>
+              <button onclick="showToast('📝 Thanks! We continuously improve our tools.')" class="px-3.5 py-1.5 rounded-xl border hover:border-amber-500 text-xs font-bold cursor-pointer" style="border-color:var(--border);">👎 Needs work</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STICKY DESKTOP SIDEBAR -->
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24 no-print">
+          <div class="cd-card p-4">
+            <h3 class="font-bold text-sm mb-3">🔥 Popular Right Now</h3>
+            <div class="space-y-2 text-xs">
+              ${['emi', 'sip', 'land', 'currency', 'gst', 'incometax'].map(id => {
+                const p = TOOLS.find(x => x.id === id);
+                return p ? `<button onclick="navigate('tool', '${p.id}')" class="w-full text-left p-2.5 rounded-xl border hover:border-blue-500 flex items-center justify-between cursor-pointer" style="border-color:var(--border);"><span>${p.icon} <strong>${p.name}</strong></span><span>→</span></button>` : '';
+              }).join('')}
+            </div>
+          </div>
+          ${renderAdSlot('Sidebar Unit')}
+        </aside>
+      </div>
+    </div>
+  `;
+
+  mountToolEngine(tool.id, subParam);
+  renderRelatedInsights(tool);
+  renderToolArticle(tool);
+}
+
+function renderActionButtons(copyFnName, resetFnName) {
+  const dict = I18N[state.lang] || I18N.en;
+  return `
+    <div class="grid grid-cols-4 gap-2 pt-2 no-print">
+      <button onclick="${copyFnName}()" class="py-2 px-2 rounded-xl border text-xs font-bold hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">📋 ${dict.copy}</button>
+      <button onclick="shareCurrentResult()" class="py-2 px-2 rounded-xl border text-xs font-bold hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">📤 ${dict.share}</button>
+      <button onclick="window.print()" class="py-2 px-2 rounded-xl border text-xs font-bold hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">🖨️ ${dict.print}</button>
+      <button onclick="${resetFnName}()" class="py-2 px-2 rounded-xl border text-xs font-bold hover:border-red-500 cursor-pointer" style="border-color:var(--border);">🔄 ${dict.clear}</button>
+    </div>
+  `;
+}
+
+window.shareCurrentResult = function () {
+  const text = window._lastResultSummary || `Check out CalcDost — Smart Tools for Everyday: ${window.location.href}`;
+  if (navigator.share) 
+  
+     {
+    navigator.share({ title: document.title, text, url: window.location.href }).catch(() => {});
+  } else {
+    copyToClipboard(text);
+  }
+};
+
+function renderPieChartSVG(val1, val2, label1 = 'Principal', label2 = 'Interest') {
+  const total = Math.max(1, val1 + val2);
+  const pct1 = (val1 / total) * 100;
+  const r = 36;
+  const c = 2 * Math.PI * r;
+  const dash1 = (pct1 / 100) * c;
+  return `
+    <div class="flex items-center gap-4 p-3 rounded-xl border" style="border-color:var(--border);">
+      <svg width="88" height="88" viewBox="0 0 100 100" class="shrink-0 -rotate-90">
+        <circle cx="50" cy="50" r="${r}" fill="none" stroke="#8b5cf6" stroke-width="14" />
+        <circle cx="50" cy="50" r="${r}" fill="none" stroke="#3b5bfd" stroke-width="14" stroke-dasharray="${dash1} ${c}" />
+      </svg>
+      <div class="space-y-1.5 text-xs">
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#3b5bfd;"></span><span>${label1}: <strong>${pct1.toFixed(1)}%</strong></span></div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#8b5cf6;"></span><span>${label2}: <strong>${(100 - pct1).toFixed(1)}%</strong></span></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   8. ALL CALCULATOR & CONVERTER ENGINES
+   ============================================================================ */
+function mountToolEngine(id, subParam = null) {
+  const inp = document.getElementById('calc-inputs');
+  const out = document.getElementById('calc-outputs');
+  if (!inp || !out) return;
+
+  // 1. EMI CALCULATOR
+  if (id === 'emi') {
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Solve for:</label>
+        <select id="emi-mode" class="cd-select" onchange="calcEMI()">
+          <option value="emi">Monthly EMI</option>
+          <option value="principal">Maximum Loan Principal (from EMI)</option>
+          <option value="tenure">Loan Tenure in Months (from EMI)</option>
+        </select>
+      </div>
+      <div id="emi-p-wrap">
+        <label class="block text-xs font-bold mb-1">Loan Amount (₹)</label>
+        <input id="emi-p" type="number" value="500000" class="cd-input" oninput="calcEMI(true)" />
+        <div class="flex gap-1.5 mt-1.5">
+          ${[100000, 500000, 1000000, 2500000].map(v => `<button onclick="document.getElementById('emi-p').value=${v};calcEMI(true)" class="px-2.5 py-1 rounded-lg text-xs border hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">₹${v/100000}L</button>`).join('')}
+        </div>
+      </div>
+      <div id="emi-target-wrap" class="hidden">
+        <label class="block text-xs font-bold mb-1">Target Monthly EMI (₹)</label>
+        <input id="emi-target" type="number" value="15000" class="cd-input" oninput="calcEMI(true)" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Interest Rate (% p.a.)</label>
+        <input id="emi-r" type="number" step="0.1" value="9" class="cd-input" oninput="calcEMI(true)" />
+      </div>
+      <div id="emi-n-wrap">
+        <label class="block text-xs font-bold mb-1">Tenure (Months)</label>
+        <input id="emi-n" type="number" value="60" class="cd-input" oninput="calcEMI(true)" />
+        <div class="flex gap-1.5 mt-1.5">
+          ${[12, 24, 60, 120, 240].map(m => `<button onclick="document.getElementById('emi-n').value=${m};calcEMI(true)" class="px-2.5 py-1 rounded-lg text-xs border hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">${m}m</button>`).join('')}
+        </div>
+      </div>
+    `;
+    window.calcEMI = function (count = false) {
+      const mode = document.getElementById('emi-mode').value;
+      document.getElementById('emi-p-wrap').classList.toggle('hidden', mode === 'principal');
+      document.getElementById('emi-target-wrap').classList.toggle('hidden', mode === 'emi');
+      document.getElementById('emi-n-wrap').classList.toggle('hidden', mode === 'tenure');
+
+      const annualR = parseFloat(document.getElementById('emi-r').value) || 0;
+      const r = annualR / 12 / 100;
+      let P = parseFloat(document.getElementById('emi-p').value) || 0;
+      let N = parseFloat(document.getElementById('emi-n').value) || 1;
+      let emi = parseFloat(document.getElementById('emi-target').value) || 0;
+
+      if (mode === 'emi') {
+        emi = r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+      } else if (mode === 'principal') {
+        P = r === 0 ? emi * N : (emi * (Math.pow(1 + r, N) - 1)) / (r * Math.pow(1 + r, N));
+      } else if (mode === 'tenure') {
+        if (r === 0) N = P / Math.max(1, emi);
+        else if (emi <= P * r) N = Infinity;
+        else N = Math.log(emi / (emi - P * r)) / Math.log(1 + r);
+      }
+
+      const totalPay = isFinite(N) ? emi * N : 0;
+      const totalInt = Math.max(0, totalPay - P);
+      const primaryLabel = mode === 'emi' ? 'Monthly EMI' : mode === 'principal' ? 'Eligible Loan Amount' : 'Required Tenure';
+      const primaryVal = mode === 'tenure'
+        ? (isFinite(N) ? `${Math.ceil(N)} Months (${(N / 12).toFixed(1)} Yrs)` : 'Increase EMI')
+        : `₹${formatIndianNumber(mode === 'emi' ? emi : P)}`;
+
+      window._lastResultSummary = `${primaryLabel}: ${primaryVal} | Total Interest: ₹${formatIndianNumber(totalInt)} | Total Payment: ₹${formatIndianNumber(totalPay)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${primaryLabel}</div>
+          <div class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">${primaryVal}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Principal Amount</span><strong>₹${formatIndianNumber(P)}</strong></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Total Interest</span><strong class="text-purple-600">₹${formatIndianNumber(totalInt)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Total Payment</span><strong>₹${formatIndianNumber(totalPay)}</strong></div>
+        </div>
+        ${renderPieChartSVG(P, totalInt, 'Principal', 'Interest')}
+        ${renderActionButtons('copyEMI', 'resetEMI')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyEMI = () => copyToClipboard(window._lastResultSummary);
+    window.resetEMI = () => { document.getElementById('emi-p').value = 500000; document.getElementById('emi-r').value = 9; document.getElementById('emi-n').value = 60; calcEMI(); };
+    calcEMI();
+    return;
+  }
+
+  // 2. SIP CALCULATOR
+  if (id === 'sip') {
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Monthly SIP Investment (₹)</label>
+        <input id="sip-m" type="number" value="5000" class="cd-input" oninput="calcSIP(true)" />
+        <div class="flex gap-1.5 mt-1.5">
+          ${[1000, 5000, 10000, 25000].map(v => `<button onclick="document.getElementById('sip-m').value=${v};calcSIP(true)" class="px-2.5 py-1 rounded-lg text-xs border hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">₹${formatIndianNumber(v)}</button>`).join('')}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Expected Annual Return (% p.a.)</label>
+        <input id="sip-r" type="number" step="0.5" value="12" class="cd-input" oninput="calcSIP(true)" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Investment Period (Years)</label>
+        <input id="sip-y" type="number" value="15" class="cd-input" oninput="calcSIP(true)" />
+      </div>
+    `;
+    window.calcSIP = function (count = false) {
+      const m = parseFloat(document.getElementById('sip-m').value) || 0;
+      const r = (parseFloat(document.getElementById('sip-r').value) || 0) / 12 / 100;
+      const n = (parseFloat(document.getElementById('sip-y').value) || 0) * 12;
+      const invested = m * n;
+      const future = r === 0 ? invested : m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      const returns = Math.max(0, future - invested);
+      window._lastResultSummary = `SIP Maturity Value: ₹${formatIndianNumber(future)} | Invested: ₹${formatIndianNumber(invested)} | Est. Returns: ₹${formatIndianNumber(returns)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Total Maturity Value</div>
+          <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">₹${formatIndianNumber(future)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Invested Amount</span><strong>₹${formatIndianNumber(invested)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Estimated Wealth Gain</span><strong class="text-emerald-600">₹${formatIndianNumber(returns)}</strong></div>
+        </div>
+        ${renderPieChartSVG(invested, returns, 'Invested', 'Returns')}
+        ${renderActionButtons('copySIP', 'resetSIP')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copySIP = () => copyToClipboard(window._lastResultSummary);
+    window.resetSIP = () => { document.getElementById('sip-m').value = 5000; document.getElementById('sip-r').value = 12; document.getElementById('sip-y').value = 15; calcSIP(); };
+    calcSIP();
+    return;
+  }
+
+  // 3. FD / RD / PPF / CI / SI
+  if (['fd', 'rd', 'ppf', 'ci', 'si'].includes(id)) {
+    const isPPF = id === 'ppf';
+    const isRD = id === 'rd';
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">${isRD || isPPF ? 'Monthly / Yearly Deposit (₹)' : 'Principal Deposit (₹)'}</label>
+        <input id="fin-p" type="number" value="${isPPF ? 150000 : isRD ? 5000 : 100000}" class="cd-input" oninput="calcFin(true)" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Interest Rate (% p.a.)</label>
+        <input id="fin-r" type="number" step="0.1" value="${isPPF ? 7.1 : 7.5}" class="cd-input" oninput="calcFin(true)" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Tenure (Years)</label>
+        <input id="fin-y" type="number" value="${isPPF ? 15 : 5}" class="cd-input" oninput="calcFin(true)" />
+      </div>
+    `;
+    window.calcFin = function (count = false) {
+      const P = parseFloat(document.getElementById('fin-p').value) || 0;
+      const r = (parseFloat(document.getElementById('fin-r').value) || 0) / 100;
+      const y = parseFloat(document.getElementById('fin-y').value) || 0;
+      let invested = P, maturity = P;
+      if (id === 'si') {
+        maturity = P + (P * r * y);
+      } else if (id === 'rd') {
+        const months = y * 12;
+        invested = P * months;
+        const rm = r / 12;
+        maturity = rm === 0 ? invested : P * ((Math.pow(1 + rm, months) - 1) / rm) * (1 + rm);
+      } else if (id === 'ppf') {
+        invested = P * y;
+        maturity = r === 0 ? invested : P * ((Math.pow(1 + r, y) - 1) / r) * (1 + r);
+      } else {
+        // FD / CI quarterly compounding
+        maturity = P * Math.pow(1 + r / 4, 4 * y);
+      }
+      const interest = Math.max(0, maturity - invested);
+      window._lastResultSummary = `Maturity Value: ₹${formatIndianNumber(maturity)} | Principal: ₹${formatIndianNumber(invested)} | Interest: ₹${formatIndianNumber(interest)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Maturity Value</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">₹${formatIndianNumber(maturity)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Total Invested</span><strong>₹${formatIndianNumber(invested)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Total Interest Earned</span><strong class="text-emerald-600">₹${formatIndianNumber(interest)}</strong></div>
+        </div>
+        ${renderPieChartSVG(invested, interest, 'Principal', 'Interest')}
+        ${renderActionButtons('copyFin', 'resetFin')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyFin = () => copyToClipboard(window._lastResultSummary);
+    window.resetFin = () => { document.getElementById('fin-p').value = 100000; calcFin(); };
+    calcFin();
+    return;
+  }
+
+  // 4. CAGR CALCULATOR
+  if (id === 'cagr') {
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Initial Investment Value (₹)</label><input id="cg-i" type="number" value="100000" class="cd-input" oninput="calcCAGR(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Final Ending Value (₹)</label><input id="cg-f" type="number" value="220000" class="cd-input" oninput="calcCAGR(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Duration (Years)</label><input id="cg-y" type="number" step="0.5" value="5" class="cd-input" oninput="calcCAGR(true)" /></div>
+    `;
+    window.calcCAGR = function (count = false) {
+      const iv = Math.max(0.01, parseFloat(document.getElementById('cg-i').value) || 0.01);
+      const fv = parseFloat(document.getElementById('cg-f').value) || 0;
+      const y = Math.max(0.1, parseFloat(document.getElementById('cg-y').value) || 1);
+      const cagr = (Math.pow(fv / iv, 1 / y) - 1) * 100;
+      const absRet = ((fv - iv) / iv) * 100;
+      window._lastResultSummary = `CAGR: ${cagr.toFixed(2)}% | Absolute Return: ${absRet.toFixed(2)}%`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Annualized CAGR</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">${cagr.toFixed(2)}%</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Absolute Growth</span><strong>${absRet.toFixed(2)}%</strong></div>
+          <div class="flex justify-between py-1.5"><span>Net Gain</span><strong class="text-emerald-600">₹${formatIndianNumber(fv - iv)}</strong></div>
+        </div>
+        ${renderActionButtons('copyCAGR', 'resetCAGR')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyCAGR = () => copyToClipboard(window._lastResultSummary);
+    window.resetCAGR = () => { document.getElementById('cg-i').value = 100000; document.getElementById('cg-f').value = 220000; calcCAGR(); };
+    calcCAGR();
+    return;
+  }
+
+  // 5. SALARY (CTC TO IN-HAND)
+  if (id === 'salary') {
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Annual CTC (₹)</label><input id="sal-ctc" type="number" value="1200000" class="cd-input" oninput="calcSal(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Annual Bonus / Variable (₹)</label><input id="sal-bon" type="number" value="100000" class="cd-input" oninput="calcSal(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Monthly Employer + Employee PF (₹)</label><input id="sal-pf" type="number" value="3600" class="cd-input" oninput="calcSal(true)" /></div>
+    `;
+    window.calcSal = function (count = false) {
+      const ctc = parseFloat(document.getElementById('sal-ctc').value) || 0;
+      const bon = parseFloat(document.getElementById('sal-bon').value) || 0;
+      const pf = parseFloat(document.getElementById('sal-pf').value) || 0;
+      const taxable = Math.max(0, ctc - bon - 75000);
+      let tax = 0;
+      if (taxable > 700000) {
+        if (taxable > 300000) tax += Math.min(400000, taxable - 300000) * 0.05;
+        if (taxable > 700000) tax += Math.min(300000, taxable - 700000) * 0.10;
+        if (taxable > 1000000) tax += Math.min(200000, taxable - 1000000) * 0.15;
+        if (taxable > 1200000) tax += Math.min(300000, taxable - 1200000) * 0.20;
+        if (taxable > 1500000) tax += (taxable - 1500000) * 0.30;
+        tax *= 1.04;
+      }
+      const monthlyGross = (ctc - bon) / 12;
+      const monthlyTax = tax / 12;
+      const profTax = 200;
+      const inHand = Math.max(0, monthlyGross - pf - monthlyTax - profTax);
+      window._lastResultSummary = `Estimated Monthly In-Hand: ₹${formatIndianNumber(inHand)} | Annual Tax: ₹${formatIndianNumber(tax)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Estimated Monthly In-Hand</div>
+          <div class="text-3xl font-extrabold text-emerald-600 mt-1">₹${formatIndianNumber(inHand)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Monthly Gross</span><strong>₹${formatIndianNumber(monthlyGross)}</strong></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Monthly PF + Prof. Tax</span><strong>-₹${formatIndianNumber(pf + profTax)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Est. Monthly Income Tax</span><strong>-₹${formatIndianNumber(monthlyTax)}</strong></div>
+        </div>
+        ${renderActionButtons('copySal', 'resetSal')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copySal = () => copyToClipboard(window._lastResultSummary);
+    window.resetSal = () => { document.getElementById('sal-ctc').value = 1200000; calcSal(); };
+    calcSal();
+    return;
+  }
+
+  // 6. GST CALCULATOR
+  if (id === 'gst') {
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Calculation Mode</label>
+        <select id="gst-mode" class="cd-select" onchange="calcGST()">
+          <option value="excl">GST Exclusive (Add GST to Base Amount)</option>
+          <option value="incl">GST Inclusive (Extract GST from Total)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Amount (₹)</label>
+        <input id="gst-amt" type="number" value="10000" class="cd-input" oninput="calcGST(true)" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">GST Slab (%)</label>
+        <div class="grid grid-cols-4 gap-2">
+          ${[5, 12, 18, 28].map(s => `<button onclick="document.getElementById('gst-rate').value=${s};calcGST(true)" class="py-2 rounded-xl border text-xs font-bold hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">${s}%</button>`).join('')}
+        </div>
+        <input id="gst-rate" type="number" value="18" class="cd-input mt-2" oninput="calcGST(true)" />
+      </div>
+    `;
+    window.calcGST = function (count = false) {
+      const mode = document.getElementById('gst-mode').value;
+      const amt = parseFloat(document.getElementById('gst-amt').value) || 0;
+      const rate = parseFloat(document.getElementById('gst-rate').value) || 0;
+      let net = amt, gst = 0, total = amt;
+      if (mode === 'excl') {
+        gst = amt * (rate / 100);
+        total = amt + gst;
+      } else {
+        net = amt / (1 + rate / 100);
+        gst = amt - net;
+      }
+      window._lastResultSummary = `Net: ₹${formatIndianNumber(net, 2)} | GST (${rate}%): ₹${formatIndianNumber(gst, 2)} | Total: ₹${formatIndianNumber(total, 2)}`;
+      out.innerHTML = `
+        
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Total Invoice Amount</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">₹${formatIndianNumber(total, 2)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Base / Net Amount</span><strong>₹${formatIndianNumber(net, 2)}</strong></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Total GST (${rate}%)</span><strong class="text-purple-600">₹${formatIndianNumber(gst, 2)}</strong></div>
+          <div class="flex justify-between py-1.5 text-xs" style="color:var(--muted);"><span>CGST (${rate/2}%) + SGST (${rate/2}%)</span><span>₹${formatIndianNumber(gst/2, 2)} + ₹${formatIndianNumber(gst/2, 2)}</span></div>
+        </div>
+        ${renderActionButtons('copyGST', 'resetGST')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyGST = () => copyToClipboard(window._lastResultSummary);
+    window.resetGST = () => { document.getElementById('gst-amt').value = 10000; document.getElementById('gst-rate').value = 18; calcGST(); };
+    calcGST();
+    return;
+  }
+
+  // 7. INCOME TAX (FY 2024-25 NEW REGIME)
+  if (id === 'incometax') {
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Gross Annual Income (₹)</label><input id="it-inc" type="number" value="1100000" class="cd-input" oninput="calcIT(true)" /></div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Employment Type</label>
+        <select id="it-sal" class="cd-select" onchange="calcIT(true)">
+          <option value="75000">Salaried / Pensioner (₹75,000 Std. Deduction)</option>
+          <option value="0">Self-Employed / Business (₹0 Std. Deduction)</option>
+        </select>
+      </div>
+    `;
+    window.calcIT = function (count = false) {
+      const gross = parseFloat(document.getElementById('it-inc').value) || 0;
+      const std = parseFloat(document.getElementById('it-sal').value) || 0;
+      const taxable = Math.max(0, gross - std);
+      let tax = 0;
+      if (taxable > 700000) {
+        if (taxable > 300000) tax += Math.min(400000, taxable - 300000) * 0.05;
+        if (taxable > 700000) tax += Math.min(300000, taxable - 700000) * 0.10;
+        if (taxable > 1000000) tax += Math.min(200000, taxable - 1000000) * 0.15;
+        if (taxable > 1200000) tax += Math.min(300000, taxable - 1200000) * 0.20;
+        if (taxable > 1500000) tax += (taxable - 1500000) * 0.30;
+      }
+      const cess = tax * 0.04;
+      const totalTax = tax + cess;
+      window._lastResultSummary = `Taxable Income: ₹${formatIndianNumber(taxable)} | Total Tax (incl. 4% Cess): ₹${formatIndianNumber(totalTax)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Total Income Tax (New Regime FY 24-25)</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">₹${formatIndianNumber(totalTax)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Net Taxable Income</span><strong>₹${formatIndianNumber(taxable)}</strong></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Base Tax (87A Rebate ≤ ₹7L)</span><strong>₹${formatIndianNumber(tax)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Health & Education Cess (4%)</span><strong>₹${formatIndianNumber(cess)}</strong></div>
+        </div>
+        ${renderActionButtons('copyIT', 'resetIT')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyIT = () => copyToClipboard(window._lastResultSummary);
+    window.resetIT = () => { document.getElementById('it-inc').value = 1100000; calcIT(); };
+    calcIT();
+    return;
+  }
+
+  // 8. HRA EXEMPTION
+  if (id === 'hra') {
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Annual Basic Salary + DA (₹)</label><input id="hra-b" type="number" value="600000" class="cd-input" oninput="calcHRA(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Annual HRA Received (₹)</label><input id="hra-r" type="number" value="240000" class="cd-input" oninput="calcHRA(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Annual Rent Paid (₹)</label><input id="hra-p" type="number" value="216000" class="cd-input" oninput="calcHRA(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">City Type</label><select id="hra-c" class="cd-select" onchange="calcHRA(true)"><option value="0.5">Metro City (50% of Basic)</option><option value="0.4">Non-Metro City (40% of Basic)</option></select></div>
+    `;
+    window.calcHRA = function (count = false) {
+      const basic = parseFloat(document.getElementById('hra-b').value) || 0;
+      const rec = parseFloat(document.getElementById('hra-r').value) || 0;
+      const rent = parseFloat(document.getElementById('hra-p').value) || 0;
+      const pct = parseFloat(document.getElementById('hra-c').value) || 0.5;
+      const c1 = rec;
+      const c2 = basic * pct;
+      const c3 = Math.max(0, rent - 0.1 * basic);
+      const exempt = Math.min(c1, c2, c3);
+      const taxable = Math.max(0, rec - exempt);
+      window._lastResultSummary = `Exempt HRA: ₹${formatIndianNumber(exempt)} | Taxable HRA: ₹${formatIndianNumber(taxable)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Exempt HRA (Tax Free)</div>
+          <div class="text-3xl font-extrabold text-emerald-600 mt-1">₹${formatIndianNumber(exempt)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Taxable HRA</span><strong>₹${formatIndianNumber(taxable)}</strong></div>
+          <div class="flex justify-between py-1.5 text-xs" style="color:var(--muted);"><span>Rent minus 10% Basic</span><span>₹${formatIndianNumber(c3)}</span></div>
+        </div>
+        ${renderActionButtons('copyHRA', 'resetHRA')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyHRA = () => copyToClipboard(window._lastResultSummary);
+    window.resetHRA = () => { document.getElementById('hra-b').value = 600000; calcHRA(); };
+    calcHRA();
+    return;
+  }
+
+  // 9. DISCOUNT & TIP
+  if (id === 'discount' || id === 'tip') {
+    const isTip = id === 'tip';
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">${isTip ? 'Total Bill Amount (₹)' : 'Original MRP / Price (₹)'}</label><input id="dt-a" type="number" value="2500" class="cd-input" oninput="calcDT(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">${isTip ? 'Tip Percentage (%)' : 'Discount (%)'}</label><input id="dt-p" type="number" value="${isTip ? 10 : 25}" class="cd-input" oninput="calcDT(true)" /></div>
+      ${isTip ? `<div><label class="block text-xs font-bold mb-1">Split Between (People)</label><input id="dt-s" type="number" min="1" value="4" class="cd-input" oninput="calcDT(true)" /></div>` : ''}
+    `;
+    window.calcDT = function (count = false) {
+      const amt = parseFloat(document.getElementById('dt-a').value) || 0;
+      const pct = parseFloat(document.getElementById('dt-p').value) || 0;
+      const diff = amt * (pct / 100);
+      const finalAmt = isTip ? amt + diff : Math.max(0, amt - diff);
+      const split = isTip ? Math.max(1, parseInt(document.getElementById('dt-s').value, 10) || 1) : 1;
+      window._lastResultSummary = isTip
+        ? `Total Bill: ₹${formatIndianNumber(finalAmt, 2)} | Per Person (${split}): ₹${formatIndianNumber(finalAmt / split, 2)}`
+        : `Final Price: ₹${formatIndianNumber(finalAmt, 2)} | You Save: ₹${formatIndianNumber(diff, 2)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${isTip ? 'Per Person Share' : 'Final Payable Price'}</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">₹${formatIndianNumber(isTip ? finalAmt / split : finalAmt, 2)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>${isTip ? 'Tip Amount' : 'Total Savings'}</span><strong class="text-emerald-600">₹${formatIndianNumber(diff, 2)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Grand Total</span><strong>₹${formatIndianNumber(finalAmt, 2)}</strong></div>
+        </div>
+        ${renderActionButtons('copyDT', 'resetDT')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyDT = () => copyToClipboard(window._lastResultSummary);
+    window.resetDT = () => { document.getElementById('dt-a').value = 2500; calcDT(); };
+    calcDT();
+    return;
+  }
+
+  // 10. BMI & HEALTH SUITE
+  if (id === 'bmi') {
+    inp.innerHTML = `
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">Gender</label><select id="bmi-g" class="cd-select" onchange="calcBMI(true)"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div><label class="block text-xs font-bold mb-1">Age (Years)</label><input id="bmi-age" type="number" value="28" class="cd-input" oninput="calcBMI(true)" /></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">Weight (kg)</label><input id="bmi-w" type="number" value="70" class="cd-input" oninput="calcBMI(true)" /></div>
+        <div><label class="block text-xs font-bold mb-1">Height (cm)</label><input id="bmi-h" type="number" value="172" class="cd-input" oninput="calcBMI(true)" /></div>
+      </div>
+    `;
+    window.calcBMI = function (count = false) {
+      const g = document.getElementById('bmi-g').value;
+      const age = parseFloat(document.getElementById('bmi-age').value) || 25;
+      const w = parseFloat(document.getElementById('bmi-w').value) || 65;
+      const h = Math.max(50, parseFloat(document.getElementById('bmi-h').value) || 170);
+      const hm = h / 100;
+      const bmi = w / (hm * hm);
+      let status = 'Normal Weight', color = 'text-emerald-600';
+      if (bmi < 18.5) { status = 'Underweight'; color = 'text-amber-600'; }
+      else if (bmi >= 25 && bmi < 30) { status = 'Overweight'; color = 'text-amber-600'; }
+      else if (bmi >= 30) { status = 'Obese'; color = 'text-red-600'; }
+
+      const bmr = g === 'm' ? (10 * w + 6.25 * h - 5 * age + 5) : (10 * w + 6.25 * h - 5 * age - 161);
+      const tdee = bmr * 1.375;
+      const waterL = (w * 0.033).toFixed(1);
+      window._lastResultSummary = `BMI: ${bmi.toFixed(1)} (${status}) | Daily Calories: ${Math.round(tdee)} kcal | Water: ${waterL} L/day`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Your Body Mass Index (BMI)</div>
+          <div class="text-3xl font-extrabold ${color} mt-1">${bmi.toFixed(1)} <span class="text-base font-bold">(${status})</span></div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>BMR (Resting Calories)</span><strong>${Math.round(bmr)} kcal/day</strong></div>
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Maintenance Calories</span><strong>${Math.round(tdee)} kcal/day</strong></div>
+          <div class="flex justify-between py-1.5"><span>Recommended Water</span><strong>${waterL} Liters/day</strong></div>
+        </div>
+        ${renderActionButtons('copyBMI', 'resetBMI')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyBMI = () => copyToClipboard(window._lastResultSummary);
+    window.resetBMI = () => { document.getElementById('bmi-w').value = 70; document.getElementById('bmi-h').value = 172; calcBMI(); };
+    calcBMI();
+    return;
+  }
+
+  // 11. PERCENTAGE CALCULATOR
+  if (id === 'percentage') {
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Percentage (%)</label><input id="pct-x" type="number" value="18" class="cd-input" oninput="calcPct(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">Of Value (Y)</label><input id="pct-y" type="number" value="4500" class="cd-input" oninput="calcPct(true)" /></div>
+    `;
+    window.calcPct = function (count = false) {
+      const x = parseFloat(document.getElementById('pct-x').value) || 0;
+      const y = parseFloat(document.getElementById('pct-y').value) || 0;
+      const res = (x / 100) * y;
+      window._lastResultSummary = `${x}% of ${y} = ${formatSmartNumber(res)}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${x}% of ${formatIndianNumber(y)}</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">${formatSmartNumber(res)}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between py-1.5 border-b" style="border-color:var(--border);"><span>Y + ${x}% (Increase)</span><strong>${formatSmartNumber(y + res)}</strong></div>
+          <div class="flex justify-between py-1.5"><span>Y - ${x}% (Decrease)</span><strong>${formatSmartNumber(y - res)}</strong></div>
+        </div>
+        ${renderActionButtons('copyPct', 'resetPct')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyPct = () => copyToClipboard(window._lastResultSummary);
+    window.resetPct = () => { document.getElementById('pct-x').value = 18; document.getElementById('pct-y').value = 4500; calcPct(); };
+    calcPct();
+    return;
+  }
+
+  // 12. AVERAGE & STATISTICS
+  if (id === 'average' || id === 'statistics') {
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Enter Numbers (comma or space separated)</label>
+        <textarea id="stat-list" rows="4" class="cd-input" oninput="calcStats(true)">12, 18, 25, 30, 30, 42, 53</textarea>
+      </div>
+    `;
+    window.calcStats = function (count = false) {
+      const nums = (document.getElementById('stat-list').value.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+      if (!nums.length) {
+        out.innerHTML = `<div class="p-4 text-xs" style="color:var(--muted);">Enter at least one number to analyze.</div>`;
+        return;
+      }
+      const n = nums.length;
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const median = n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+      const variance = nums.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / n;
+      const sd = Math.sqrt(variance);
+      window._lastResultSummary = `Mean: ${mean.toFixed(2)} | Median: ${median} | Std Dev: ${sd.toFixed(3)} | Sum: ${sum}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Mean (Average)</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">${formatSmartNumber(mean)}</div>
+        </div>
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>Median</span><strong>${median}</strong></div>
+          <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>Population Std Dev (σ)</span><strong>${sd.toFixed(4)}</strong></div>
+          <div class="flex justify-between py-1"><span>Sum / Count</span><strong>${sum} / ${n} items</strong></div>
+        </div>
+        ${renderActionButtons('copyStats', 'resetStats')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyStats = () => copyToClipboard(window._lastResultSummary);
+    window.resetStats = () => { document.getElementById('stat-list').value = '12, 18, 25, 30, 30, 42, 53'; calcStats(); };
+    calcStats();
+    return;
+  }
+
+  // 13. PASSWORD / WORD COUNT / RANDOM
+  if (id === 'password') {
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Password Length (8–64)</label><input id="pw-len" type="number" min="6" max="64" value="16" class="cd-input" oninput="genPW(true)" /></div>
+      <div class="space-y-2 text-xs font-semibold">
+        <label class="flex items-center gap-2"><input id="pw-up" type="checkbox" checked onchange="genPW(true)" /> Include Uppercase (A–Z)</label>
+        <label class="flex items-center gap-2"><input id="pw-num" type="checkbox" checked onchange="genPW(true)" /> Include Numbers (0–9)</label>
+        <label class="flex items-center gap-2"><input id="pw-sym" type="checkbox" checked onchange="genPW(true)" /> Include Symbols (!@#$%^&*)</label>
+      </div>
+      <button onclick="genPW(true)" class="w-full py-2.5 rounded-xl text-white font-bold text-xs cd-gradient-bg cursor-pointer">🔄 Generate New Password</button>
+    `;
+    window.genPW = function (count = false) {
+      const len = Math.min(64, Math.max(6, parseInt(document.getElementById('pw-len').value, 10) || 16));
+      let chars = 'abcdefghijklmnopqrstuvwxyz';
+      if (document.getElementById('pw-up').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (document.getElementById('pw-num').checked) chars += '0123456789';
+      if (document.getElementById('pw-sym').checked) chars += '!@#$%^&*()-_=+[]{}';
+      const arr = new Uint32Array(len);
+      crypto.getRandomValues(arr);
+      let pw = '';
+      for (let i = 0; i < len; i++) pw += chars[arr[i] % chars.length];
+      window._lastResultSummary = pw;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 break-all">
+          <div class="text-xs font-semibold mb-1" style="color:var(--muted);">Generated Cryptographic Password</div>
+          <div class="text-lg font-mono font-extrabold text-emerald-600">${pw}</div>
+        </div>
+        ${renderActionButtons('copyPW', 'genPW')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyPW = () => copyToClipboard(window._lastResultSummary);
+    genPW();
+    return;
+  }
+
+  if (id === 'wordcount') {
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Paste or Type Your Text</label>
+        <textarea id="wc-txt" rows="6" class="cd-input" placeholder="Start typing or paste any paragraph..." oninput="calcWC(true)">CalcDost makes everyday calculations fast, accurate, and completely free in Hindi and English.</textarea>
+      </div>
+    `;
+    window.calcWC = function (count = false) {
+      const txt = document.getElementById('wc-txt').value || '';
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      const chars = txt.length;
+      const charsNoSpace = txt.replace(/\s/g, '').length;
+      const sentences = txt.split(/[.!?।]+/).filter(s => s.trim().length > 0).length;
+      window._lastResultSummary = `Words: ${words} | Characters: ${chars} | Sentences: ${sentences}`;
+      out.innerHTML  = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-blue-500/10"><div class="text-xs" style="color:var(--muted);">Words</div><div class="text-3xl font-extrabold text-blue-600">${words}</div></div>
+          <div class="p-4 rounded-2xl bg-purple-500/10"><div class="text-xs" style="color:var(--muted);">Characters</div><div class="text-3xl font-extrabold text-purple-600">${chars}</div></div>
+        </div>
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>Characters (no spaces)</span><strong>${charsNoSpace}</strong></div>
+          <div class="flex justify-between py-1"><span>Sentences</span><strong>${sentences}</strong></div>
+        </div>
+        ${renderActionButtons('copyWC', 'resetWC')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyWC = () => copyToClipboard(window._lastResultSummary);
+    window.resetWC = () => { document.getElementById('wc-txt').value = ''; calcWC(); };
+    calcWC();
+    return;
+  }
+
+  if (id === 'random') {
+    inp.innerHTML = `
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">Min</label><input id="rn-min" type="number" value="1" class="cd-input" /></div>
+        <div><label class="block text-xs font-bold mb-1">Max</label><input id="rn-max" type="number" value="100" class="cd-input" /></div>
+      </div>
+      <button onclick="genRN(true)" class="w-full py-2.5 rounded-xl text-white font-bold text-xs cd-gradient-bg cursor-pointer">🎲 Pick Random Number</button>
+    `;
+    window.genRN = function (count = false) {
+      const min = Math.ceil(parseFloat(document.getElementById('rn-min').value) || 1);
+      const max = Math.floor(parseFloat(document.getElementById('rn-max').value) || 100);
+      const lo = Math.min(min, max), hi = Math.max(min, max);
+      const val = Math.floor(Math.random() * (hi - lo + 1)) + lo;
+      window._lastResultSummary = `Random Number (${lo}–${hi}): ${val}`;
+      out.innerHTML = `
+        <div class="p-5 rounded-2xl bg-blue-500/10 text-center">
+          <div class="text-xs" style="color:var(--muted);">Random Result (${lo} to ${hi})</div>
+          <div class="text-4xl font-extrabold text-blue-600 mt-1">${val}</div>
+        </div>
+        ${renderActionButtons('copyRN', 'genRN')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyRN = () => copyToClipboard(window._lastResultSummary);
+    genRN();
+    return;
+  }
+
+  // 14. AGE & DATE DIFFERENCE
+  if (id === 'age' || id === 'datediff') {
+    const todayStr = new Date().toISOString().split('T')[0];
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">${id === 'age' ? 'Date of Birth' : 'Start Date'}</label><input id="dt-start" type="date" value="${id === 'age' ? '1998-08-15' : '2025-01-01'}" class="cd-input" onchange="calcDateTool(true)" /></div>
+      <div><label class="block text-xs font-bold mb-1">${id === 'age' ? 'Age at Date' : 'End Date'}</label><input id="dt-end" type="date" value="${todayStr}" class="cd-input" onchange="calcDateTool(true)" /></div>
+    `;
+    window.calcDateTool = function (count = false) {
+      const d1 = new Date(document.getElementById('dt-start').value);
+      const d2 = new Date(document.getElementById('dt-end').value);
+      if (isNaN(d1) || isNaN(d2)) return;
+      const start = d1 < d2 ? d1 : d2;
+      const end = d1 < d2 ? d2 : d1;
+      let years = end.getFullYear() - start.getFullYear();
+      let months = end.getMonth() - start.getMonth();
+      let days = end.getDate() - start.getDate();
+      if (days < 0) {
+        months -= 1;
+        days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      const totalDays = Math.floor((end - start) / 86400000);
+      window._lastResultSummary = `${years} Years, ${months} Months, ${days} Days (${formatIndianNumber(totalDays)} total days)`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${id === 'age' ? 'Exact Age' : 'Date Duration'}</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 mt-1">${years} Years, ${months} Months, ${days} Days</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+          <div class="p-2.5 rounded-xl border" style="border-color:var(--border);">Total Months: <strong>${years * 12 + months}</strong></div>
+          <div class="p-2.5 rounded-xl border" style="border-color:var(--border);">Total Days: <strong>${formatIndianNumber(totalDays)}</strong></div>
+        </div>
+        ${renderActionButtons('copyDate', 'resetDate')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyDate = () => copyToClipboard(window._lastResultSummary);
+    window.resetDate = () => { document.getElementById('dt-end').value = todayStr; calcDateTool(); };
+    calcDateTool();
+    return;
+  }
+
+  // 15. 33 UNIT CONVERTER ENGINE
+  if (id === 'converters') {
+    const activeCat = subParam && UNIT_CATEGORIES[subParam] ? subParam : 'length';
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Unit Category (33 Categories)</label>
+        <select id="uc-cat" class="cd-select" onchange="populateUnitDropdowns()">
+          ${Object.entries(UNIT_CATEGORIES).map(([k, v]) => `<option value="${k}" ${k === activeCat ? 'selected' : ''}>${v.name}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Value to Convert</label>
+        <input id="uc-val" type="number" value="1" class="cd-input" oninput="calcUnitConv(true)" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">From Unit</label><select id="uc-from" class="cd-select" onchange="calcUnitConv(true)"></select></div>
+        <div><label class="block text-xs font-bold mb-1">To Unit</label><select id="uc-to" class="cd-select" onchange="calcUnitConv(true)"></select></div>
+      </div>
+    `;
+    window.populateUnitDropdowns = function () {
+      const catKey = document.getElementById('uc-cat').value;
+      const units = Object.entries(UNIT_CATEGORIES[catKey].units);
+      document.getElementById('uc-from').innerHTML = units.map(([k, u], i) => `<option value="${k}" ${i === 0 ? 'selected' : ''}>${u[0]}</option>`).join('');
+      document.getElementById('uc-to').innerHTML = units.map(([k, u], i) => `<option value="${k}" ${i === Math.min(1, units.length - 1) ? 'selected' : ''}>${u[0]}</option>`).join('');
+      calcUnitConv();
+    };
+    window.calcUnitConv = function (count = false) {
+      const catKey = document.getElementById('uc-cat').value;
+      const catObj = UNIT_CATEGORIES[catKey];
+      const val = parseFloat(document.getElementById('uc-val').value);
+      const from = document.getElementById('uc-from').value;
+      const to = document.getElementById('uc-to').value;
+      if (isNaN(val)) return;
+
+      let res = val;
+      if (catObj.type === 'temp') {
+        let c = val;
+        if (from === 'F') c = (val - 32) * 5 / 9;
+        else if (from === 'K') c = val - 273.15;
+        else if (from === 'R') c = (val - 491.67) * 5 / 9;
+        else if (from === 'Re') c = val * 1.25;
+        if (to === 'C') res = c;
+        else if (to === 'F') res = c * 9 / 5 + 32;
+        else if (to === 'K') res = c + 273.15;
+        else if (to === 'R') res = (c + 273.15) * 9 / 5;
+        else if (to === 'Re') res = c * 0.8;
+      } else if (catObj.type === 'fuel') {
+        let kml = val;
+        if (from === 'L100km') kml = val === 0 ? 0 : 100 / val;
+        else if (from === 'mpgus') kml = val * 0.425144;
+        else if (from === 'mpguk') kml = val * 0.354006;
+        else if (from === 'miL') kml = val * 1.60934;
+        if (to === 'kml') res = kml;
+        else if (to === 'L100km') res = kml === 0 ? 0 : 100 / kml;
+        else if (to === 'mpgus') res = kml / 0.425144;
+        else if (to === 'mpguk') res = kml / 0.354006;
+        else if (to === 'miL') res = kml / 1.60934;
+      } else {
+        const baseVal = val * catObj.units[from][1];
+        res = baseVal / catObj.units[to][1];
+      }
+
+      const fromLabel = catObj.units[from][0];
+      const toLabel = catObj.units[to][0];
+      window._lastResultSummary = `${val} ${fromLabel} = ${formatSmartNumber(res)} ${toLabel}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${val} ${fromLabel} =</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1 break-all">${formatSmartNumber(res)} <span class="text-sm font-semibold">${toLabel}</span></div>
+        </div>
+        ${renderActionButtons('copyUC', 'resetUC')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyUC = () => copyToClipboard(window._lastResultSummary);
+    window.resetUC = () => { document.getElementById('uc-val').value = 1; calcUnitConv(); };
+    populateUnitDropdowns();
+    return;
+  }
+
+  // 16. ELECTRICITY CONVERTER (11 STRICT SUB-CATEGORIES)
+  if (id === 'electricity') {
+    const activeSub = subParam && ELECTRICITY_SUBS[subParam] ? subParam : 'current';
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Step 1: Select Electrical Dimension</label>
+        <select id="el-sub" class="cd-select" onchange="populateElecUnits()">
+          ${Object.entries(ELECTRICITY_SUBS).map(([k, v]) => `<option value="${k}" ${k === activeSub ? 'selected' : ''}>${v.name}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Step 2: Enter Value</label>
+        <input id="el-val" type="number" value="1" class="cd-input" oninput="calcElec(true)" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">From</label><select id="el-from" class="cd-select" onchange="calcElec(true)"></select></div>
+        <div><label class="block text-xs font-bold mb-1">To</label><select id="el-to" class="cd-select" onchange="calcElec(true)"></select></div>
+      </div>
+    `;
+    window.populateElecUnits = function () {
+      const sub = ELECTRICITY_SUBS[document.getElementById('el-sub').value];
+      const entries = Object.entries(sub.units);
+      document.getElementById('el-from').innerHTML = entries.map(([k, u], i) => `<option value="${k}" ${i === 0 ? 'selected' : ''}>${u[0]}</option>`).join('');
+      document.getElementById('el-to').innerHTML = entries.map(([k, u], i) => `<option value="${k}" ${i === Math.min(1, entries.length - 1) ? 'selected' : ''}>${u[0]}</option>`).join('');
+      calcElec();
+    };
+    window.calcElec = function (count = false) {
+      const sub = ELECTRICITY_SUBS[document.getElementById('el-sub').value];
+      const val = parseFloat(document.getElementById('el-val').value) || 0;
+      const f = document.getElementById('el-from').value;
+      const t = document.getElementById('el-to').value;
+      const res = (val * sub.units[f][1]) / sub.units[t][1];
+      window._lastResultSummary = `${val} ${sub.units[f][0]} = ${formatSmartNumber(res)} ${sub.units[t][0]}`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${sub.name}</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">${formatSmartNumber(res)} <span class="text-sm">${sub.units[t][0]}</span></div>
+        </div>
+        <p class="text-xs" style="color:var(--muted);">ℹ️ Dimensional safety enforced: converts strictly within ${sub.name}.</p>
+        ${renderActionButtons('copyElec', 'resetElec')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyElec = () => copyToClipboard(window._lastResultSummary);
+    window.resetElec = () => { document.getElementById('el-val').value = 1; calcElec(); };
+    populateElecUnits();
+    return;
+  }
+
+  // 17. SHOE & CLOTHING SIZE CHARTS
+  if (id === 'sizes') {
+    const activeChart = subParam && SIZE_CHARTS[subParam] ? subParam : 'mens_shoe';
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Select Apparel / Footwear Category</label>
+        <select id="sz-type" class="cd-select" onchange="renderSizeTable(true)">
+          ${Object.entries(SIZE_CHARTS).map(([k, v]) => `<option value="${k}" ${k === activeChart ? 'selected' : ''}>${v.name}</option>`).join('')}
+        </select>
+      </div>
+      <p class="text-xs" style="color:var(--muted);">Tip: Measure foot length in centimeters from heel to longest toe in the evening for the most accurate fit.</p>
+    `;
+    window.renderSizeTable = function (count = false) {
+      const chart = SIZE_CHARTS[document.getElementById('sz-type').value];
+      out.innerHTML = `
+        <div class="font-bold text-sm mb-2">👟 ${chart.name} Conversion Chart</div>
+        <div class="overflow-x-auto rounded-xl border" style="border-color:var(--border);">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-blue-500/10 font-bold">
+              <tr>${chart.headers.map(h => `<th class="p-2.5">${h}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              ${chart.rows.map(r => `<tr class="border-t" style="border-color:var(--border);">${r.map((cell, idx) => `<td class="p-2.5 ${idx === 0 ? 'font-bold text-blue-600' : ''}">${cell}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      if (count) incrementCalculationCount();
+    };
+    renderSizeTable();
+    return;
+  }
+
+  // 18. LIVE CURRENCY CONVERTER (WITH 30-MIN CACHE)
+  if (id === 'currency') {
+    let initFrom = 'USD', initTo = 'INR';
+    if (subParam && subParam.includes('-')) {
+      [initFrom, initTo] = subParam.split('-');
+    }
+    const codes = Object.keys(FALLBACK_RATES_USD);
+    inp.innerHTML = `
+      <div><label class="block text-xs font-bold mb-1">Amount</label><input id="fx-amt" type="number" value="100" class="cd-input" oninput="calcFX(true)" /></div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">From Currency</label><select id="fx-from" class="cd-select" onchange="calcFX(true)">${codes.map(c => `<option value="${c}" ${c === initFrom ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-bold mb-1">To Currency</label><select id="fx-to" class="cd-select" onchange="calcFX(true)">${codes.map(c => `<option value="${c}" ${c === initTo ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      </div>
+      <button onclick="swapFX()" class="w-full py-2 rounded-xl border text-xs font-bold hover:border-blue-500 cursor-pointer" style="border-color:var(--border);">⇄ Swap Currencies</button>
+    `;
+
+    let liveRates = { ...FALLBACK_RATES_USD };
+    let rateTimeLabel = 'Cached market reference';
+
+    async function fetchLiveFX() {
+      try {
+        const cached = safeGetJSON('cd_fx_cache', null);
+        if (cached && Date.now() - cached.ts < 30 * 60 * 1000) {
+          liveRates = { ...FALLBACK_RATES_USD, ...cached.rates };
+          const mins = Math.max(1, Math.round((Date.now() - cached.ts) / 60000));
+          rateTimeLabel = `Last updated: ${mins} min(s) ago`;
+          calcFX();
+          return;
+        }
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        const data = await res.json();
+        if (data && data.rates) {
+          liveRates = { ...FALLBACK_RATES_USD, ...data.rates };
+          localStorage.setItem('cd_fx_cache', JSON.stringify({ ts: Date.now(), rates: data.rates }));
+          rateTimeLabel = 'Last updated: Just now (Live)';
+          calcFX();
+        }
+      } catch (e) {
+        rateTimeLabel = 'Offline fallback reference rate';
+      }
+    }
+
+    window.swapFX = function () {
+      const f = document.getElementById('fx-from');
+      const t = document.getElementById('fx-to');
+      const tmp = f.value;
+      f.value = t.value;
+      t.value = tmp;
+      calcFX(true);
+    };
+
+    window.calcFX = function (count = false) {
+      const amt = parseFloat(document.getElementById('fx-amt').value) || 0;
+      const from = document.getElementById('fx-from').value;
+      const to = document.getElementById('fx-to').value;
+      const rate = (liveRates[to] || 1) / (liveRates[from] || 1);
+      const converted = amt * rate;
+      window._lastResultSummary = `${formatIndianNumber(amt, 2)} ${from} = ${formatIndianNumber(converted, 2)} ${to} (1 ${from} = ${rate.toFixed(4)} ${to})`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${formatIndianNumber(amt, 2)} ${from} =</div>
+          <div class="text-3xl font-extrabold text-emerald-600 mt-1">${formatIndianNumber(converted, 2)} ${to}</div>
+          <div class="text-xs mt-1.5" style="color:var(--muted);">1 ${from} = <strong>${rate.toFixed(4)} ${to}</strong> • ${rateTimeLabel}</div>
+        </div>
+        ${renderActionButtons('copyFX', 'resetFX')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyFX = () => copyToClipboard(window._lastResultSummary);
+    window.resetFX = () => { document.getElementById('fx-amt').value = 100; calcFX(); };
+    calcFX();
+    fetchLiveFX();
+    return;
+  }
+
+  // 19. INDIAN STATE-WISE LAND CONVERTER
+  if (id === 'land') {
+    const activeState = subParam && LAND_STATES[subParam] ? subParam : 'up_pucca';
+    inp.innerHTML = `
+      <div>
+        <label class="block text-xs font-bold mb-1">Step 1: Select Indian State & Bigha Type</label>
+        <select id="ld-state" class="cd-select" onchange="calcLand(true)">
+          ${Object.entries(LAND_STATES).map(([k, v]) => `<option value="${k}" ${k === activeState ? 'selected' : ''}>${v.state}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Step 2: Enter Area Value</label>
+        <input id="ld-val" type="number" value="1" class="cd-input" oninput="calcLand(true)" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">From Unit</label><select id="ld-from" class="cd-select" onchange="calcLand(true)">${Object.entries(LAND_UNITS).map(([k, v]) => `<option value="${k}" ${k === 'bigha' ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-bold mb-1">To Unit</label><select id="ld-to" class="cd-select" onchange="calcLand(true)">${Object.entries(LAND_UNITS).map(([k, v]) => `<option value="${k}" ${k === 'acre' ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      </div>
+    `;
+    window.calcLand = function (count = false) {
+      const stObj = LAND_STATES[document.getElementById('ld-state').value];
+      const val = parseFloat(document.getElementById('ld-val').value) || 0;
+      const from = document.getElementById('ld-from').value;
+      const to = document.getElementById('ld-to').value;
+
+      function unitToSqm(u) {
+        if (u === 'bigha') return stObj.bigha;
+        if (u === 'biswa') return stObj.biswa;
+        if (u === 'katha') return stObj.katha;
+        const map = { acre: 4046.8564224, hectare: 10000, sqft: 0.09290304, sqyd: 0.83612736, sqm: 1, kanal: 505.857, marla: 25.2929, guntha: 101.1714, cent: 40.468564, ground: 222.967 };
+        return map[u] || 1;
+      }
+
+      const sqm = val * unitToSqm(from);
+      const res = sqm / unitToSqm(to);
+      window._lastResultSummary = `${val} ${LAND_UNITS[from]} = ${formatSmartNumber(res)} ${LAND_UNITS[to]} (${stObj.state})`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">${stObj.state}</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">${formatSmartNumber(res)} <span class="text-sm">${LAND_UNITS[to]}</span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl border" style="border-color:var(--border);">Sq. Feet: <strong>${formatIndianNumber(sqm / 0.09290304, 1)}</strong></div>
+          <div class="p-2.5 rounded-xl border" style="border-color:var(--border);">Sq. Yard (Gaj): <strong>${formatIndianNumber(sqm / 0.83612736, 1)}</strong></div>
+          <div class="p-2.5 rounded-xl border" style="border-color:var(--border);">Acres: <strong>${(sqm / 4046.8564224).toFixed(4)}</strong></div>
+          <div class="p-2.5 rounded-xl border" style="border-color:var(--border);">Hectares: <strong>${(sqm / 10000).toFixed(4)}</strong></div>
+        </div>
+        <p class="text-[11px]" style="color:var(--muted);">📌 ${stObj.note}</p>
+        ${renderActionButtons('copyLand', 'resetLand')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyLand = () => copyToClipboard(window._lastResultSummary);
+    window.resetLand = () => { document.getElementById('ld-val').value = 1; calcLand(); };
+    calcLand();
+    return;
+  }
+
+  // 20. CONSTRUCTION ESTIMATOR
+  if (id === 'construction') {
+    inp.innerHTML = `
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-xs font-bold mb-1">Room Length (ft)</label><input id="cn-l" type="number" value="15" class="cd-input" oninput="calcConst(true)" /></div>
+        <div><label class="block text-xs font-bold mb-1">Room Width (ft)</label><input id="cn-w" type="number" value="12" class="cd-input" oninput="calcConst(true)" /></div>
+      </div>
+      <div><label class="block text-xs font-bold mb-1">Tile Size (sq.ft per tile, e.g. 2×2 = 4)</label><input id="cn-t" type="number" value="4" class="cd-input" oninput="calcConst(true)" /></div>
+    `;
+    window.calcConst = function (count = false) {
+      const l = parseFloat(document.getElementById('cn-l').value) || 0;
+      const w = parseFloat(document.getElementById('cn-w').value) || 0;
+      const t = Math.max(0.25, parseFloat(document.getElementById('cn-t').value) || 4);
+      const area = l * w;
+      const tilesWithWastage = Math.ceil((area / t) * 1.1);
+      window._lastResultSummary = `Floor Area: ${area} sq.ft | Tiles Needed (incl. 10% wastage): ${tilesWithWastage} tiles`;
+      out.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20">
+          <div class="text-xs font-semibold" style="color:var(--muted);">Tiles Required (with 10% cutting wastage)</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-1">${tilesWithWastage} Tiles</div>
+        </div>
+        <div class="text-sm flex justify-between py-1.5"><span>Total Floor Area</span><strong>${formatIndianNumber(area, 1)} sq.ft</strong></div>
+        ${renderActionButtons('copyConst', 'resetConst')}
+      `;
+      if (count) incrementCalculationCount();
+    };
+    window.copyConst = () => copyToClipboard(window._lastResultSummary);
+    window.resetConst = () => { document.getElementById('cn-l').value = 15; document.getElementById('cn-w').value = 12; calcConst(); };
+    calcConst();
+    return;
+  }
+}
+
+/* ============================================================================
+   9. TOPIC-AWARE INSIGHTS & ARTICLE CONTENT
+   ============================================================================ */
+async function renderRelatedInsights(tool) {
+  const box = document.getElementById('related-news-box');
+  if (!box) return;
+  const fallbackList = DYNAMIC_INSIGHTS_BY_TOOL[tool.id] || DYNAMIC_INSIGHTS_BY_TOOL.emi;
+  const key = state.apiKeys && state.apiKeys.gnews;
+
+  if (!key) {
+    box.innerHTML = `
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-bold text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400">💡 Smart Insights for ${tool.name}</span>
+        <button onclick="openMobileGuideModal()" class="text-[11px] hover:underline cursor-pointer" style="color:var(--muted);">Enable Live News API</button>
+      </div>
+      <ul class="space-y-1.5 text-xs">
+        ${fallbackList.map(item => `<li class="flex items-start gap-2"><span>•</span><span>${item.title} <em style="color:var(--muted);">— ${item.source}</em></span></li>`).join('')}
+      </ul>
+    `;
+    return;
+  }
+
+  try {
+    const queries = TOPIC_QUERY_MAP[tool.newsCat] || TOPIC_QUERY_MAP.general;
+    const q = encodeURIComponent(queries[new Date().getHours() % queries.length]);
+    const cacheKey = `cd_gnews_${tool.newsCat}`;
+    const cached = safeGetJSON(cacheKey, null);
+    let articles = null;
+    if (cached && Date.now() - cached.ts < 3600 * 1000) {
+      articles = cached.articles;
+    } else {
+      const resp = await fetch(`https://gnews.io/api/v4/search?q=${q}&lang=en&country=in&max=4&apikey=${encodeURIComponent(key)}`);
+      const data = await resp.json();
+      if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+        articles = data.articles.slice(0, 4);
+        localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), articles }));
+      }
+    }
+    if (articles && articles.length > 0) {
+      box.innerHTML = `
+        <div class="font-bold text-xs uppercase tracking-wider mb-2">📰 Related News</div>
+        <ul class="space-y-2 text-xs">
+          ${articles.map(a => `
+            <li>
+              <a href="${a.url}" target="_blank" rel="noopener nofollow" class="hover:text-blue-500 font-medium">
+                • ${a.title} <em style="color:var(--muted);">— ${a.source?.name || 'News'} →</em>
+              </a>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="text-[10px] mt-2" style="color:var(--muted);">Powered by GNews.io</div>
+      `;
+    } else {
+      box.classList.add('hidden');
+    }
+  } catch (e) {
+    box.classList.add('hidden');
+  }
+}
+
+function renderToolArticle(tool) {
+  const el = document.getElementById('tool-seo-content');
+  if (!el) return;
+  el.innerHTML = `
+    <h2 class="text-lg font-bold">What is ${tool.name}?</h2>
+    <p style="color:var(--muted);">${tool.desc} CalcDost performs all calculations directly inside your browser for instant accuracy, zero latency, and complete privacy.</p>
+    <h2 class="text-lg font-bold pt-2">Frequently Asked Questions</h2>
+    <div class="space-y-2">
+      <details class="p-3 rounded-xl border" style="border-color:var(--border);" open>
+        <summary class="font-semibold cursor-pointer">Is the ${tool.name} free to use?</summary>
+        <p class="text-xs mt-1.5" style="color:var(--muted);">Yes, 100% free forever with no login, signup, or usage limits.</p>
+      </details>
+      <details class="p-3 rounded-xl border" style="border-color:var(--border);">
+        <summary class="font-semibold cursor-pointer">Is my entered financial or personal data saved on any server?</summary>
+        <p class="text-xs mt-1.5" style="color:var(--muted);">No. CalcDost has no backend database. All inputs are processed locally on your phone or computer.</p>
+      </details>
+      <details class="p-3 rounded-xl border" style="border-color:var(--border);">
+        <summary class="font-semibold cursor-pointer">Can I use this calculator in Hindi?</summary>
+        <p class="text-xs mt-1.5" style="color:var(--muted);">Yes! Tap the "हिं / EN" pill button in the top header anytime to switch between Hindi and English.</p>
+      </details>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   10. DASHBOARDS & LEGAL PAGES
+   ============================================================================ */
+function renderDashboardPage(type) {
+  const root = document.getElementById('app-root');
+  if (type === 'currency') {
+    updateSEO('Top 20 Live Currency Exchange Rates Table | CalcDost', 'Compare live exchange rates for USD, EUR, GBP, AED, SAR, CAD, AUD and more to INR.');
+    root.innerHTML = `
+      <div class="cd-container py-6 sm:py-8">
+        <nav class="text-xs mb-4" style="color:var(--muted);"><button onclick="navigate('home')" class="cursor-pointer">Home</button> › <span>Currency Dashboard</span></nav>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-4">🌐 Top 20 Currency Pairs Dashboard</h1>
+        <div class="cd-card overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-blue-500/10 font-bold text-xs uppercase">
+              <tr><th class="p-3.5">Pair</th><th class="p-3.5">Reference Rate</th><th class="p-3.5">Action</th></tr>
+            </thead>
+            <tbody>
+              ${TOP_CURRENCY_PAIRS.map(([a, b]) => {
+                const rate = ((FALLBACK_RATES_USD[b] || 1) / (FALLBACK_RATES_USD[a] || 1)).toFixed(4);
+                return `<tr class="border-t" style="border-color:var(--border);"><td class="p-3.5 font-bold">${a} → ${b}</td><td class="p-3.5">1 ${a} = ${rate} ${b}</td><td class="p-3.5"><button onclick="navigate('tool', 'currency', '${a}-${b}')" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer">Convert →</button></td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (type === 'health') {
+    updateSEO('All-in-One Health Dashboard (BMI, BMR, Calories, Water) | CalcDost', 'Calculate BMI, BMR, daily calories, ideal weight, and water intake together.');
+    root.innerHTML = `
+      <div class="cd-container py-6 sm:py-8">
+        <nav class="text-xs mb-4" style="color:var(--muted);"><button onclick="navigate('home')" class="cursor-pointer">Home</button> › <span>Health Dashboard</span></nav>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-4">❤️ Complete Health Dashboard</h1>
+        <div class="cd-card p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div id="calc-inputs" class="space-y-4"></div>
+          <div id="calc-outputs" class="space-y-4"></div>
+        </div>
+      </div>
+    `;
+    mountToolEngine('bmi');
+    return;
+  }
+
+  if (type === 'property') {
+    updateSEO('Property Buyer Dashboard (Home Loan EMI + Stamp Duty) | CalcDost', 'Estimate Indian property stamp duty, registration fee, and monthly home loan EMI.');
+    root.innerHTML = `
+      <div class="cd-container py-6 sm:py-8">
+        <nav class="text-xs mb-4" style="color:var(--muted);"><button onclick="navigate('home')" class="cursor-pointer">Home</button> › <span>Property Dashboard</span></nav>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-4">🏠 Property Buyer & Land Dashboard</h1>
+        <div class="cd-card p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <div><label class="block text-xs font-bold mb-1">Property Value (₹)</label><input id="pr-val" type="number" value="5000000" class="cd-input" oninput="calcPropDash()" /></div>
+            <div><label class="block text-xs font-bold mb-1">Down Payment (₹)</label><input id="pr-dp" type="number" value="1000000" class="cd-input" oninput="calcPropDash()" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-xs font-bold mb-1">Stamp Duty (%)</label><input id="pr-sd" type="number" value="6" class="cd-input" oninput="calcPropDash()" /></div>
+              <div><label class="block text-xs font-bold mb-1">Registration (%)</label><input id="pr-rg" type="number" value="1" class="cd-input" oninput="calcPropDash()" /></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Loan Interest (% p.a. for 20 Yrs)</label><input id="pr-r" type="number" step="0.1" value="8.5" class="cd-input" oninput="calcPropDash()" /></div>
+          </div>
+          <div id="pr-out" class="space-y-3"></div>
+        </div>
+      </div>
+    `;
+    window.calcPropDash = function () {
+      const v = parseFloat(document.getElementById('pr-val').value) || 0;
+      const dp = parseFloat(document.getElementById('pr-dp').value) || 0;
+      const sd = v * ((parseFloat(document.getElementById('pr-sd').value) || 0) / 100);
+      const rg = v * ((parseFloat(document.getElementById('pr-rg').value) || 0) / 100);
+      const loan = Math.max(0, v - dp);
+      const r = (parseFloat(document.getElementById('pr-r').value) || 8.5) / 12 / 100;
+      const n = 240;
+      const emi = (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      document.getElementById('pr-out').innerHTML = `
+        <div class="p-4 rounded-xl bg-blue-500/10"><div class="text-xs" style="color:var(--muted);">Monthly Home Loan EMI (20 Yrs)</div><div class="text-3xl font-extrabold text-blue-600">₹${formatIndianNumber(emi)}</div></div>
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>Loan Principal</span><strong>₹${formatIndianNumber(loan)}</strong></div>
+          <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>Stamp Duty + Registration</span><strong>₹${formatIndianNumber(sd + rg)}</strong></div>
+          <div class="flex justify-between py-1"><span>Total Upfront Cash Needed</span><strong class="text-amber-600">₹${formatIndianNumber(dp + sd + rg)}</strong></div>
+        </div>
+      `;
+    };
+    calcPropDash();
+    return;
+  }
+
+  // Loan & Prepayment Dashboard
+  updateSEO('Loan & Prepayment Savings Dashboard | CalcDost', 'Calculate loan EMI, interest saved with extra monthly prepayment, and tenure reduction.');
+  root.innerHTML = `
+    <div class="cd-container py-6 sm:py-8">
+      <nav class="text-xs mb-4" style="color:var(--muted);"><button onclick="navigate('home')" class="cursor-pointer">Home</button> › <span>Loan Dashboard</span></nav>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mb-4">🏦 Loan EMI & Prepayment Savings Dashboard</h1>
+      <div class="cd-card p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <div><label class="block text-xs font-bold mb-1">Loan Amount (₹)</label><input id="ld-p" type="number" value="2500000" class="cd-input" oninput="calcLoanDash()" /></div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-xs font-bold mb-1">Interest (% p.a.)</label><input id="ld-r" type="number" step="0.1" value="8.75" class="cd-input" oninput="calcLoanDash()" /></div>
+            <div><label class="block text-xs font-bold mb-1">Tenure (Years)</label><input id="ld-y" type="number" value="20" class="cd-input" oninput="calcLoanDash()" /></div>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">Extra Monthly Prepayment (₹)</label><input id="ld-ex" type="number" value="5000" class="cd-input" oninput="calcLoanDash()" /></div>
+        </div>
+        <div id="ld-out" class="space-y-3"></div>
+      </div>
+    </div>
+  `;
+  window.calcLoanDash = function () {
+    const P = parseFloat(document.getElementById('ld-p').value) || 0;
+    const r = (parseFloat(document.getElementById('ld-r').value) || 8.75) / 12 / 100;
+    const n = (parseFloat(document.getElementById('ld-y').value) || 20) * 12;
+    const ex = parseFloat(document.getElementById('ld-ex').value) || 0;
+    const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const stdInt = emi * n - P;
+    let bal = P, m = 0, newInt = 0;
+    while (bal > 0 && m < 600) {
+      const interest = bal * r;
+      newInt += interest;
+      bal = bal + interest - (emi + ex);
+      m++;
+    }
+    const saved = Math.max(0, stdInt - newInt);
+    document.getElementById('ld-out').innerHTML = `
+      <div class="p-4 rounded-xl bg-emerald-500/10"><div class="text-xs" style="color:var(--muted);">Total Interest Saved with Prepayment</div><div class="text-3xl font-extrabold text-emerald-600">₹${formatIndianNumber(saved)}</div></div>
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>Standard Monthly EMI</span><strong>₹${formatIndianNumber(emi)}</strong></div>
+        <div class="flex justify-between py-1 border-b" style="border-color:var(--border);"><span>New Tenure</span><strong>${m} Months (${(m/12).toFixed(1)} Yrs)</strong></div>
+        <div class="flex justify-between py-1"><span>Months Saved</span><strong class="text-blue-600">${Math.max(0, n - m)} Months</strong></div>
+      </div>
+    `;
+  };
+  calcLoanDash();
+}
+
+function renderLegalPage(page) {
+  if (page === 'sitemap') {
+    updateSEO('All 60+ Calculators & Converters Sitemap | CalcDost', 'Complete directory of all CalcDost calculators, unit converters, and Indian land & tax tools.');
+    document.getElementById('app-root').innerHTML = `
+      <div class="cd-container py-6 sm:py-8">
+        <nav class="text-xs mb-4" style="color:var(--muted);"><button onclick="navigate('home')" class="cursor-pointer">Home</button> › <span>All Tools Directory</span></nav>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-6">🗺️ All 60+ CalcDost Calculators & Converters</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${TOOLS.map(t => `
+            <button onclick="navigate('tool', '${t.id}')" class="cd-card cd-card-hover p-4 text-left flex items-center justify-between cursor-pointer">
+              <span>${t.icon} <strong>${t.name}</strong></span>
+              <span class="text-xs text-blue-600">Open →</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const pages = {
+    about: {
+      title: 'About CalcDost',
+      body: `<p>CalcDost is India's fast, free, and privacy-first online calculator and unit converter platform. Built to help students, homebuyers, farmers, investors, and everyday users make smarter decisions in both English and Hindi.</p><p>We believe essential math, financial, health, and land measurement tools should require zero signups, zero cloud tracking, and zero fees.</p>`
+    },
+    privacy: {
+      title: 'Privacy Policy (DPDP Act 2023 & GDPR Compliant)',
+      body: `<p><strong>1. Zero Server Data Storage:</strong> CalcDost is a static client-side application. Numbers you enter into any calculator remain strictly inside your browser memory and are never uploaded to any database.</p><p><strong>2. LocalStorage Preferences:</strong> We store non-personal preferences (language, theme, saved favorite tools, and optional API keys) locally on your device.</p><p><strong>3. Advertising & Third-Party APIs:</strong> We use Google AdSense to keep CalcDost 100% free. Optional currency and news feeds use public APIs with browser caching.</p>`
+    },
+    contact: {
+      title: 'Contact CalcDost',
+      body: `<p>Have a suggestion for a new Indian calculator or want to report a formula improvement?</p><p>Email our editorial & engineering desk at: <strong>support@calcdost.in</strong></p>`
+    },
+    disclaimer: {
+      title: 'Disclaimer & Terms of Use',
+      body: `<p>All calculations provided by CalcDost (including EMI, SIP, Income Tax, GST, BMI, and state-wise land conversions) are for educational and informational estimates only.</p><p>Please verify official figures with a certified Chartered Accountant, bank officer, doctor, or local revenue authority before making financial, medical, or legal commitments.</p>`
+    }
+  };
+  const doc = pages[page] || pages.about;
+  updateSEO(`${doc.title} | CalcDost`, `${doc.title} — CalcDost India documentation.`);
+  document.getElementById('app-root').innerHTML = `
+    <div class="cd-container py-6 sm:py-8">
+      <nav class="text-xs mb-4" style="color:var(--muted);"><button onclick="navigate('home')" class="cursor-pointer">Home</button> › <span>${doc.title}</span></nav>
+      <article class="cd-card p-6 sm:p-8 max-w-3xl mx-auto space-y-4 text-sm leading-relaxed">
+        <h1 class="text-2xl font-extrabold">${doc.title}</h1>
+        <div class="space-y-3" style="color:var(--muted);">${doc.body}</div>
+      </article>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   11. INITIALIZATION ON WINDOW LOAD
+   ============================================================================ */
+window.onload = function () {
+  applyTheme();
+  applyLanguage();
+  updateFavBadge();
+  renderHome();
+  initCounters();
+
+  if (window._earlyNavQueue) {
+    const [v, i, s] = window._earlyNavQueue;
+    window._earlyNavQueue = null;
+    navigate(v, i, s);
+  }
+  if (window._earlySearchQueue !== null) {
+    const q = window._earlySearchQueue;
+    window._earlySearchQueue = null;
+    handleSearchInput(q);
+  }
+};
+</script>
+</body>
+</html>
+```
