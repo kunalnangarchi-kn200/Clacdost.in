@@ -1,1 +1,203 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bigha to Square Feet Converter (Rajasthan, UP, MP, Bihar) - CalcDost</title>
+  <meta name="description" content="1 Bigha mein kitne Square Feet, Gaj (Sq Yard), Acre aur Hectare hote hain? Rajasthan, UP, MP, Bihar aur Gujarat ke hisab se Bigha to Sq Ft convert karein bilkul free." />
+  <meta name="keywords" content="bigha to square feet converter, 1 bigha in sq ft rajasthan, 1 bigha mein kitne square feet hote hain, bigha to gaj converter, land area converter india" />
+  <link rel="canonical" href="https://clacdost.in/bigha-to-sqft-converter.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 Bigha mein kitne Square Feet hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rajasthan, Uttar Pradesh, Uttarakhand aur Haryana mein 1 Pucca Bigha standard 27,225 Square Feet (3,025 Gaj / Square Yards) ke barabar hota hai. Halanki Bigha ka size har state mein alag hota hai—jaise Gujarat mein 17,424 sq ft aur MP/Bihar mein lagbhag 12,000 se 27,225 sq ft tak hota hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 Bigha mein kitne Gaj (Square Yards) hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard Pucca Bigha (165 ft x 165 ft) mein 3,025 Gaj (Square Yards) hote hain, kyunki 1 Gaj = 9 Square Feet hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .main-res { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .main-res small { color: var(--muted); font-weight: 600; }
+    .main-res-val { font-size: 1.85rem; font-weight: 800; color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.78rem; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Bigha to Square Feet Land Area Converter</h1>
+    <p class="subtitle">Rajasthan, UP, MP, Bihar aur Gujarat ke regional standards ke anusar Bigha ko Sq Ft, Gaj, Acre aur Hectare mein badlein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="bighaVal">Enter Land Area in Bigha</label>
+        <input type="number" id="bighaVal" step="0.01" value="1" oninput="convertLand()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setBigha(0.5)">0.5 Bigha</button>
+          <button type="button" class="preset-btn" onclick="setBigha(1)">1 Bigha</button>
+          <button type="button" class="preset-btn" onclick="setBigha(2)">2 Bigha</button>
+          <button type="button" class="preset-btn" onclick="setBigha(5)">5 Bigha</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="region">Select State / Bigha Standard</label>
+        <select id="region" onchange="convertLand()">
+          <option value="27225" selected>Rajasthan / UP / Haryana — Pucca Bigha (27,225 sq ft)</option>
+          <option value="17424">Gujarat / Rajasthan (Parts) — Standard Bigha (17,424 sq ft)</option>
+          <option value="12000">Madhya Pradesh (MP) — Standard Bigha (12,000 sq ft)</option>
+          <option value="13612.5">Kachha Bigha — UP / Rajasthan (13,612.5 sq ft)</option>
+          <option value="14400">West Bengal / Assam — Standard Bigha (14,400 sq ft)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <div class="main-res">
+        <small>Total Area in Square Feet (Sq Ft)</small>
+        <div class="main-res-val" id="sqftOut">27,225 sq ft</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="gajOut">3,025</span><small>Sq. Yards (Gaj)</small></div>
+        <div class="stat-item"><span id="sqmOut">2,529.29</span><small>Square Meters</small></div>
+        <div class="stat-item"><span id="acreOut">0.6250</span><small>Acres</small></div>
+        <div class="stat-item"><span id="hectareOut">0.2529</span><small>Hectares</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- State-wise reference table -->
+  <div class="card">
+    <h2>State-Wise 1 Bigha Value Chart (India)</h2>
+    <p>Bharat mein <strong>Bigha</strong> ek traditional zameen naapne ki ikai (unit) hai jiska size alag-alag states mein alag hota hai:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>State / Region</th>
+          <th>1 Bigha in Square Feet</th>
+          <th>1 Bigha in Gaj (Sq Yard)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Rajasthan & UP (Pucca Bigha)</strong></td><td>27,225 sq ft</td><td>3,025 Gaj</td></tr>
+        <tr><td><strong>Rajasthan & UP (Kachha Bigha)</strong></td><td>13,612.5 sq ft</td><td>1,512.5 Gaj</td></tr>
+        <tr><td><strong>Gujarat</strong></td><td>17,424 sq ft</td><td>1,936 Gaj</td></tr>
+        <tr><td><strong>Madhya Pradesh (MP)</strong></td><td>12,000 sq ft</td><td>1,333.33 Gaj</td></tr>
+        <tr><td><strong>West Bengal & Assam</strong></td><td>14,400 sq ft</td><td>1,600 Gaj</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. 1 Acre mein kitne Pucca Bigha hote hain?</strong><br>
+    1 Acre mein 43,560 Square Feet hote hain. Rajasthan aur UP ke standard Pucca Bigha (27,225 sq ft) ke hisab se <strong>1 Acre = 1.6 Bigha</strong> hota hai.</p>
+
+    <p><strong>Q2. 1 Bigha mein kitne Biswa hote hain?</strong><br>
+    Standard system ke anusar <strong>1 Pucca Bigha = 20 Biswa</strong> hota hai, aur 1 Biswa lagbhag 1,361.25 Square Feet (151.25 Gaj) ke barabar hota hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="gst-calculator.html">GST Calculator</a>
+      <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setBigha(val) {
+    document.getElementById('bighaVal').value = val;
+    convertLand();
+  }
+
+  function convertLand() {
+    const bigha = parseFloat(document.getElementById('bighaVal').value) || 0;
+    const sqftPerBigha = parseFloat(document.getElementById('region').value) || 27225;
+
+    const totalSqft = bigha * sqftPerBigha;
+    const totalGaj = totalSqft / 9;
+    const totalSqm = totalSqft * 0.09290304;
+    const totalAcre = totalSqft / 43560;
+    const totalHectare = totalSqm / 10000;
+
+    document.getElementById('sqftOut').innerText = totalSqft.toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' sq ft';
+    document.getElementById('gajOut').innerText = totalGaj.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    document.getElementById('sqmOut').innerText = totalSqm.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    document.getElementById('acreOut').innerText = totalAcre.toFixed(4);
+    document.getElementById('hectareOut').innerText = totalHectare.toFixed(4);
+  }
+
+  convertLand();
+</script>
+
+</body>
+</html>
