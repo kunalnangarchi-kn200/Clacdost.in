@@ -1,1 +1,247 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator in Hindi & English (Height in Feet/cm & Ideal Weight) - CalcDost</title>
+  <meta name="description" content="Apni Height (Feet/Inches ya cm) aur Weight (kg) daal kar apna exact BMI (Body Mass Index) aur Ideal Healthy Weight range check karein bilkul free." />
+  <meta name="keywords" content="bmi calculator, bmi calculator in hindi, bmi calculator kg with height in feet, ideal weight calculator india, body mass index chart" />
+  <link rel="canonical" href="https://clacdost.in/bmi-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Normal BMI kitna hona chahiye?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WHO guidelines ke anusar 18.5 se 24.9 ke beech ka BMI Normal (Healthy Weight) maana jaata hai. Indian aur Asian standards mein 18.5 se 22.9 tak ka BMI sabse healthy range maana jaata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "BMI calculate karne ka formula kya hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BMI = Weight (kg) / [Height (meters)]^2. Udaharan ke liye agar aapka weight 70 kg hai aur height 1.75 meter hai, toh BMI = 70 / (1.75 x 1.75) = 22.86 hoga."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .unit-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .unit-btn { padding: 10px; border: 2px solid var(--border); border-radius: 10px; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.9rem; color: var(--muted); }
+    .unit-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .ft-in-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 20px; border-radius: 10px; background: #f1f5f9; text-align: center; }
+    .bmi-score { font-size: 2.3rem; font-weight: 800; color: var(--primary); }
+    .bmi-badge { display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; margin: 6px 0 12px; }
+    .scale-bar { height: 12px; border-radius: 999px; background: linear-gradient(90deg, #3b82f6 0%, #10b981 35%, #f59e0b 65%, #ef4444 100%); margin: 12px 0; position: relative; }
+    .ideal-box { background: #fff; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 0.92rem; color: var(--text); margin-top: 10px; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>BMI Calculator (Height in Feet/cm & Ideal Weight)</h1>
+    <p class="subtitle">Apna Body Mass Index (BMI), Weight Category aur Height ke hisab se Ideal Healthy Weight turant check karein.</p>
+
+    <div class="unit-tabs">
+      <button type="button" class="unit-btn active" id="btnFt" onclick="setHeightUnit('ft')">Height in Feet & Inches</button>
+      <button type="button" class="unit-btn" id="btnCm" onclick="setHeightUnit('cm')">Height in Centimeters (cm)</button>
+    </div>
+
+    <div class="grid">
+      <div id="ftGroup">
+        <label>Height (Feet & Inches)</label>
+        <div class="ft-in-grid">
+          <input type="number" id="feet" placeholder="Feet" value="5" oninput="calculateBMI()" />
+          <input type="number" id="inches" placeholder="Inches" value="8" oninput="calculateBMI()" />
+        </div>
+      </div>
+
+      <div id="cmGroup" style="display:none;">
+        <label for="cm">Height (cm)</label>
+        <input type="number" id="cm" placeholder="e.g. 173" value="173" oninput="calculateBMI()" />
+      </div>
+
+      <div>
+        <label for="weight">Your Weight (kg)</label>
+        <input type="number" id="weight" step="0.1" value="68" oninput="calculateBMI()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateBMI()">Calculate BMI & Ideal Weight</button>
+
+    <div class="result-box">
+      <div style="font-size:0.88rem; color:var(--muted); font-weight:600;">Your Body Mass Index (BMI)</div>
+      <div class="bmi-score" id="bmiScore">22.8</div>
+      <div class="bmi-badge" id="bmiStatus">Normal Weight</div>
+      <div class="scale-bar"></div>
+      <div class="ideal-box" id="idealText"></div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>BMI (Body Mass Index) Chart: WHO vs. Indian Guidelines</h2>
+    <p><strong>BMI</strong> aapki height aur weight ke anupat (ratio) se batata hai ki aapka wazan aapki lambai ke hisab se sahi hai ya nahi:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>WHO BMI Range</th>
+          <th>Indian / Asian Guideline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Underweight (Kam Wazan)</strong></td><td>Below 18.5</td><td>Below 18.5</td></tr>
+        <tr><td><strong>Normal / Healthy Weight</strong></td><td>18.5 – 24.9</td><td>18.5 – 22.9</td></tr>
+        <tr><td><strong>Overweight (Badha Hua Wazan)</strong></td><td>25.0 – 29.9</td><td>23.0 – 24.9</td></tr>
+        <tr><td><strong>Obese (Motapa)</strong></td><td>30.0 & Above</td><td>25.0 & Above</td></tr>
+      </tbody>
+    </table>
+
+    <h2>BMI Kaise Calculate Karte Hain?</h2>
+    <div class="formula-box">
+      BMI = Weight (kg) ÷ [Height (meters) × Height (meters)]
+    </div>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. 5 feet 8 inch height ke liye ideal weight kitna hona chahiye?</strong><br>
+    5 feet 8 inch (1.73 meter) height ke liye healthy BMI (18.5 se 24.9) ke anusar ideal weight lagbhag <strong>55.2 kg se 74.3 kg</strong> ke beech hona chahiye.</p>
+
+    <p><strong>Q2. Kya BMI body fat aur muscle mass ka farq batata hai?</strong><br>
+    Nahi, BMI sirf total body weight aur height par based ek screening tool hai. Gym athletes jinmein muscle mass zyada hota hai, unka BMI bina zyada fat ke bhi 25 se upar aa sakta hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="age-calculator.html">Age Calculator</a>
+      <a href="ssc-age-calculator.html">SSC Exam Age Calculator</a>
+      <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a>
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let heightUnit = 'ft';
+
+  function setHeightUnit(unit) {
+    heightUnit = unit;
+    document.getElementById('btnFt').classList.toggle('active', unit === 'ft');
+    document.getElementById('btnCm').classList.toggle('active', unit === 'cm');
+    document.getElementById('ftGroup').style.display = unit === 'ft' ? 'block' : 'none';
+    document.getElementById('cmGroup').style.display = unit === 'cm' ? 'block' : 'none';
+    calculateBMI();
+  }
+
+  function calculateBMI() {
+    const weight = parseFloat(document.getElementById('weight').value) || 0;
+    let heightMeters = 0;
+
+    if (heightUnit === 'ft') {
+      const ft = parseFloat(document.getElementById('feet').value) || 0;
+      const inc = parseFloat(document.getElementById('inches').value) || 0;
+      const totalInches = (ft * 12) + inc;
+      heightMeters = totalInches * 0.0254;
+    } else {
+      const cm = parseFloat(document.getElementById('cm').value) || 0;
+      heightMeters = cm / 100;
+    }
+
+    if (weight <= 0 || heightMeters <= 0) return;
+
+    const bmi = weight / (heightMeters * heightMeters);
+    document.getElementById('bmiScore').innerText = bmi.toFixed(1);
+
+    const badge = document.getElementById('bmiStatus');
+    if (bmi < 18.5) {
+      badge.innerText = 'Underweight (Kam Wazan)';
+      badge.style.background = '#dbeafe';
+      badge.style.color = '#1e40af';
+    } else if (bmi < 25) {
+      badge.innerText = 'Normal / Healthy Weight ✅';
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#166534';
+    } else if (bmi < 30) {
+      badge.innerText = 'Overweight (Thoda Zyada Wazan)';
+      badge.style.background = '#fef3c7';
+      badge.style.color = '#92400e';
+    } else {
+      badge.innerText = 'Obese (Motapa)';
+      badge.style.background = '#fee2e2';
+      badge.style.color = '#991b1b';
+    }
+
+    const minIdeal = (18.5 * heightMeters * heightMeters).toFixed(1);
+    const maxIdeal = (24.9 * heightMeters * heightMeters).toFixed(1);
+
+    let advice = `Aapki height ke liye Healthy Weight Range: <strong>${minIdeal} kg – ${maxIdeal} kg</strong>.`;
+    if (weight > maxIdeal) {
+      advice += `<br>Healthy range mein aane ke liye lagbhag <strong>${(weight - maxIdeal).toFixed(1)} kg</strong> kam karna behtar rahega.`;
+    } else if (weight < minIdeal) {
+      advice += `<br>Healthy range mein aane ke liye lagbhag <strong>${(minIdeal - weight).toFixed(1)} kg</strong> badhana behtar rahega.`;
+    }
+
+    document.getElementById('idealText').innerHTML = advice;
+  }
+
+  calculateBMI();
+</script>
+
+</body>
+</html>
+
