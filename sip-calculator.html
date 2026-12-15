@@ -1,1 +1,281 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutual Fund SIP Calculator with Step-Up (2026) - CalcDost</title>
+  <meta name="description" content="Mutual Fund SIP aur Step-Up SIP ka future value, total investment aur estimated returns calculate karein bilkul free. Year-by-year wealth growth chart in Hindi & English." />
+  <meta name="keywords" content="sip calculator, step up sip calculator india, mutual fund return calculator in hindi, monthly sip calculator, 5000 per month sip for 15 years" />
+  <link rel="canonical" href="https://clacdost.in/sip-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Step-Up SIP kya hota hai aur isse kitna fayda hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Step-Up SIP (Top-Up SIP) mein aap apni monthly SIP amount ko har saal ek fixed percentage (jaise 10%) se badhate hain. Jaise-jaise aapki salary badhti hai, thoda zyada invest karne se 15-20 saal mein normal SIP ke muqable lagbhag double corpus ban sakta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mutual Fund SIP mein average kitna return milta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Long term (10 se 15+ saal) mein Indian Equity Mutual Funds ne historically lagbhag 12% se 15% tak ka annualized return (CAGR) diya hai, halanki returns market performance par nirbhar karte hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-value { font-size: 1.85rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: var(--green); overflow: hidden; display: flex; }
+    .bar-invested { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Mutual Fund SIP & Step-Up Calculator (Hindi & English)</h1>
+    <p class="subtitle">Monthly SIP aur Annual Step-Up ke saath apni future wealth aur compounding returns ka exact hisab lagayein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="monthlySip">Monthly SIP Amount (₹)</label>
+        <input type="number" id="monthlySip" value="5000" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setSip(2000)">₹2,000</button>
+          <button type="button" class="preset-btn" onclick="setSip(5000)">₹5,000</button>
+          <button type="button" class="preset-btn" onclick="setSip(10000)">₹10,000</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="expReturn">Expected Return (% p.a.)</label>
+        <input type="number" id="expReturn" step="0.5" value="12" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRet(10)">10% (Hybrid)</button>
+          <button type="button" class="preset-btn" onclick="setRet(12)">12% (Nifty 50)</button>
+          <button type="button" class="preset-btn" onclick="setRet(15)">15% (Mid/Small)</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="years">Time Period (Years)</label>
+        <input type="number" id="years" value="15" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setYrs(10)">10 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setYrs(15)">15 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setYrs(20)">20 Yrs</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="stepUp">Annual Step-Up (% / Year)</label>
+        <input type="number" id="stepUp" value="0" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setStep(0)">0% (Fixed)</button>
+          <button type="button" class="preset-btn" onclick="setStep(10)">+10% / Yr</button>
+          <button type="button" class="preset-btn" onclick="setStep(15)">+15% / Yr</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateSIP()">Calculate SIP Returns</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Total Maturity Value (Corpus)</small>
+        <div class="total-value" id="maturityOut">₹25,22,880</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="investedOut">₹9,00,000</span><small>Invested Amount</small></div>
+        <div class="stat-item"><span id="returnsOut">₹16,22,880</span><small>Est. Wealth Gain</small></div>
+        <div class="stat-item"><span id="multipleOut">2.80x</span><small>Wealth Multiplier</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-invested" id="investedBar" style="width:36%"></div></div>
+        <div class="bar-legend">
+          <span id="invPct">🔵 Invested: 36%</span>
+          <span id="retPct">🟢 Returns: 64%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year-by-year growth table -->
+  <div class="card">
+    <h2>Year-By-Year SIP Wealth Growth</h2>
+    <p>Dekhein ki compounding ke saath har saal aapka total fund kaise badhta hai:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Monthly SIP</th>
+            <th>Total Invested</th>
+            <th>Total Value</th>
+          </tr>
+        </thead>
+        <tbody id="sipTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>SIP (Systematic Investment Plan) Kaise Kaam Karta Hai?</h2>
+    <p><strong>SIP</strong> ke zariye aap har mahine ek chhoti rashi (jaise ₹1,000 ya ₹5,000) Mutual Funds mein invest karte hain. Ismein aapko <strong>Rupee Cost Averaging</strong> aur <strong>Power of Compounding</strong> ka fayda milta hai—yaani aapke returns par bhi returns milte hain.</p>
+
+    <div class="formula-box">
+      M = P × ({[1 + i]^n – 1} / i) × (1 + i)
+    </div>
+    <ul>
+      <li><strong>M:</strong> Maturity par milne wali total rashi</li>
+      <li><strong>P:</strong> Har mahine invest ki jaane wali SIP rashi</li>
+      <li><strong>i:</strong> Monthly rate of return (Annual Return ÷ 12 ÷ 100)</li>
+      <li><strong>n:</strong> Total months (Years × 12)</li>
+    </ul>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. ₹5,000 mahina SIP karne par 15 saal mein kitna paisa banega?</strong><br>
+    12% estimated return ke saath ₹5,000/month ki SIP se 15 saal mein aapka total investment ₹9,00,000 hoga aur maturity value lagbhag <strong>₹25.23 Lakh</strong> ban sakti hai.</p>
+
+    <p><strong>Q2. Step-Up SIP ka kya matlab hai?</strong><br>
+    Step-Up SIP mein aap har saal apni SIP amount ko 5% ya 10% badhate hain. Jaise ₹5,000 ki SIP agle saal ₹5,500 ho jaati hai, jisse long-term wealth bahut tezi se badhti hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+      <a href="income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="gst-calculator.html">GST Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setSip(v) { document.getElementById('monthlySip').value = v; calculateSIP(); }
+  function setRet(v) { document.getElementById('expReturn').value = v; calculateSIP(); }
+  function setYrs(v) { document.getElementById('years').value = v; calculateSIP(); }
+  function setStep(v) { document.getElementById('stepUp').value = v; calculateSIP(); }
+
+  function calculateSIP() {
+    let sip = parseFloat(document.getElementById('monthlySip').value) || 0;
+    const annualRate = parseFloat(document.getElementById('expReturn').value) || 0;
+    const years = parseInt(document.getElementById('years').value, 10) || 1;
+    const stepUpPct = parseFloat(document.getElementById('stepUp').value) || 0;
+
+    if (sip <= 0 || years <= 0) return;
+
+    const monthlyRate = annualRate / 12 / 100;
+    let totalInvested = 0;
+    let corpus = 0;
+    let rowsHtml = '';
+
+    for (let y = 1; y <= years; y++) {
+      for (let m = 1; m <= 12; m++) {
+        totalInvested += sip;
+        corpus = (corpus + sip) * (1 + monthlyRate);
+      }
+      rowsHtml += `<tr>
+        <td>Year ${y}</td>
+        <td>₹${Math.round(sip).toLocaleString('en-IN')}</td>
+        <td>₹${Math.round(totalInvested).toLocaleString('en-IN')}</td>
+        <td>₹${Math.round(corpus).toLocaleString('en-IN')}</td>
+      </tr>`;
+      sip = sip * (1 + stepUpPct / 100);
+    }
+
+    const totalGain = Math.max(0, corpus - totalInvested);
+    const mult = (corpus / totalInvested).toFixed(2) + 'x';
+
+    document.getElementById('maturityOut').innerText = '₹' + Math.round(corpus).toLocaleString('en-IN');
+    document.getElementById('investedOut').innerText = '₹' + Math.round(totalInvested).toLocaleString('en-IN');
+    document.getElementById('returnsOut').innerText = '₹' + Math.round(totalGain).toLocaleString('en-IN');
+    document.getElementById('multipleOut').innerText = mult;
+
+    const invPct = Math.round((totalInvested / corpus) * 100);
+    const retPct = 100 - invPct;
+    document.getElementById('investedBar').style.width = invPct + '%';
+    document.getElementById('invPct').innerText = `🔵 Invested: ${invPct}%`;
+    document.getElementById('retPct').innerText = `🟢 Returns: ${retPct}%`;
+
+    document.getElementById('sipTableBody').innerHTML = rowsHtml;
+  }
+
+  calculateSIP();
+</script>
+
+</body>
+</html>
+
