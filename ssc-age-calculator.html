@@ -1,1 +1,258 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC & Govt Exam Age Calculator 2026-27 (Hindi & English) - CalcDost</title>
+  <meta name="description" content="SSC CGL, CHSL, MTS, GD, Railway aur sabhi Government Exams ke liye apni exact age (Years, Months, Days) aur OBC/SC/ST age relaxation check karein bilkul free." />
+  <meta name="keywords" content="ssc age calculator, govt exam age limit calculator, ssc cgl 2027 age calculator, age calculator by date of birth in hindi, obc sc st age relaxation calculator" />
+  <link rel="canonical" href="https://clacdost.in/ssc-age-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "SSC exams ke liye age kaise calculate ki jaati hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SSC apne official notification mein ek crucial cutoff date (jaise 1 January ya 1 August) deta hai. Aapki Date of Birth se us cutoff date tak exact Years, Months aur Days count kiye jaate hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Government exams mein OBC aur SC/ST ko kitna age relaxation milta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Central Government aur SSC exams mein aam taur par OBC candidates ko upper age limit mein 3 saal aur SC/ST candidates ko 5 saal ki chhoot (age relaxation) milti hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fef2f2;
+      --warn-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; color: var(--text); }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; display: none; }
+    .age-big { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .stat-item { background: #fff; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.78rem; }
+    .eligibility { padding: 12px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; margin-top: 10px; }
+    .eligible { background: var(--success-bg); color: var(--success-text); }
+    .not-eligible { background: var(--warn-bg); color: var(--warn-text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>SSC & Govt Exam Age Calculator (2026–2027)</h1>
+    <p class="subtitle">SSC CGL, CHSL, MTS, GD, Railway aur State Exams ke liye apni exact age aur category relaxation check karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="dob">Date of Birth (Janm Tithi)</label>
+        <input type="date" id="dob" />
+      </div>
+
+      <div>
+        <label for="cutoff">Age As On (Cutoff Date)</label>
+        <input type="date" id="cutoff" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setCutoff('2026-08-01')">01 Aug 2026</button>
+          <button type="button" class="preset-btn" onclick="setCutoff('2027-01-01')">01 Jan 2027</button>
+          <button type="button" class="preset-btn" onclick="setCutoff('2027-08-01')">01 Aug 2027</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="category">Category (Age Relaxation)</label>
+        <select id="category">
+          <option value="0">General / EWS (No Relaxation)</option>
+          <option value="3">OBC (+3 Years)</option>
+          <option value="5">SC / ST (+5 Years)</option>
+          <option value="10">PwBD General (+10 Years)</option>
+          <option value="13">PwBD OBC (+13 Years)</option>
+          <option value="15">PwBD SC/ST (+15 Years)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="maxLimit">Exam Upper Age Limit (General)</label>
+        <select id="maxLimit">
+          <option value="23">23 Years (SSC GD / Constable)</option>
+          <option value="25">25 Years (SSC MTS / Havaldar)</option>
+          <option value="27" selected>27 Years (SSC CHSL / CGL Posts)</option>
+          <option value="30">30 Years (SSC CGL ASO / Inspector)</option>
+          <option value="32">32 Years (SSC CGL JSO / UPSC)</option>
+          <option value="40">40 Years (State Govt / Rajasthan Exams)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateSSCAge()">Calculate Exact Age</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="age-big" id="ageText"></div>
+      <div class="stats">
+        <div class="stat-item"><span id="totalMonths">0</span><small>Total Months</small></div>
+        <div class="stat-item"><span id="totalWeeks">0</span><small>Total Weeks</small></div>
+        <div class="stat-item"><span id="totalDays">0</span><small>Total Days</small></div>
+      </div>
+      <div class="eligibility" id="eligibilityBox"></div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>SSC aur Government Exams ke Liye Age Kaise Calculate Karein?</h2>
+    <p>Staff Selection Commission (SSC), RRB Railway, aur State PSC exams ka form bharte waqt sabse zaroori cheez hoti hai <strong>Crucial Cutoff Date</strong>. Har exam notification mein ek fixed date di jaati hai—jaise <strong>1 January</strong> ya <strong>1 August</strong>—jiske aadhar par candidate ki minimum aur maximum umar ginti ki jaati hai.</p>
+
+    <h2>Category-Wise Age Relaxation Rules (India)</h2>
+    <ul>
+      <li><strong>General / EWS:</strong> Standard age limit (18–27 ya 18–30 saal post ke anusar).</li>
+      <li><strong>OBC (Non-Creamy Layer):</strong> Upper age limit mein <strong>3 saal</strong> ki chhoot.</li>
+      <li><strong>SC / ST:</strong> Upper age limit mein <strong>5 saal</strong> ki chhoot.</li>
+      <li><strong>PwBD (Divyang):</strong> General ke liye 10 saal, OBC ke liye 13 saal, aur SC/ST ke liye 15 saal tak chhoot.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. Kya 10th marksheet ki Date of Birth hi valid hoti hai?</strong><br>
+    Haan, SSC aur sabhi sarkari naukriyon mein Matriculation (Class 10th) certificate par likhi janm tithi ko hi final maana jaata hai.</p>
+
+    <p><strong>Q2. Agar cutoff date ke din meri umar 27 saal 1 din ho rahi hai, toh kya main form bhar sakta hoon?</strong><br>
+    Agar aap General category se hain aur upper age limit 27 saal hai, toh 1 din bhi upar hone par aap eligible nahi honge (jab tak category relaxation lagu na ho).</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="age-calculator.html">Normal Age Calculator</a>
+      <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a>
+      <a href="income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  document.getElementById('cutoff').value = '2027-01-01';
+
+  function setCutoff(dateStr) {
+    document.getElementById('cutoff').value = dateStr;
+  }
+
+  function calculateSSCAge() {
+    const dobVal = document.getElementById('dob').value;
+    const cutoffVal = document.getElementById('cutoff').value;
+    const relaxation = parseInt(document.getElementById('category').value, 10);
+    const baseMax = parseInt(document.getElementById('maxLimit').value, 10);
+
+    if (!dobVal || !cutoffVal) {
+      alert('Kripya Date of Birth aur Cutoff Date dono select karein.');
+      return;
+    }
+
+    const dob = new Date(dobVal);
+    const cutoff = new Date(cutoffVal);
+
+    if (dob > cutoff) {
+      alert('Date of Birth, Cutoff Date se pehle ki honi chahiye.');
+      return;
+    }
+
+    let years = cutoff.getFullYear() - dob.getFullYear();
+    let months = cutoff.getMonth() - dob.getMonth();
+    let days = cutoff.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const diffMs = cutoff - dob;
+    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalMonths = years * 12 + months;
+
+    document.getElementById('ageText').innerText = `${years} Years, ${months} Months, ${days} Days`;
+    document.getElementById('totalMonths').innerText = totalMonths.toLocaleString('en-IN');
+    document.getElementById('totalWeeks').innerText = totalWeeks.toLocaleString('en-IN');
+    document.getElementById('totalDays').innerText = totalDays.toLocaleString('en-IN');
+
+    const allowedMax = baseMax + relaxation;
+    const isMinOk = years >= 18;
+    const isMaxOk = (years < allowedMax) || (years === allowedMax && months === 0 && days === 0);
+
+    const eligBox = document.getElementById('eligibilityBox');
+    if (isMinOk && isMaxOk) {
+      eligBox.className = 'eligibility eligible';
+      eligBox.innerText = `✅ Eligible! Aapki category ke saath maximum age limit ${allowedMax} Years hai.`;
+    } else if (!isMinOk) {
+      eligBox.className = 'eligibility not-eligible';
+      eligBox.innerText = `❌ Not Eligible: Minimum age 18 Years poori nahi hui hai.`;
+    } else {
+      eligBox.className = 'eligibility not-eligible';
+      eligBox.innerText = `❌ Over Age: Aapki category limit (${allowedMax} Years) se umar zyada hai.`;
+    }
+
+    document.getElementById('resultBox').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
