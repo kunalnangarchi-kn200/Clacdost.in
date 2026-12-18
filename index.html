@@ -1324,15 +1324,6 @@ document.addEventListener('click', (e) => {
 /* ============================================================================
    5. HOMEPAGE RENDERER (MATCHING REFERENCE HERO + FULL 60+ TOOLS GRID)
    ============================================================================ */
-function renderAdSlot(label = 'Advertisement') {
-  return `
-    <div class="ad-slot no-print">
-      <div class="ad-box">
-        <span class="ad-label">${label} • Google AdSense Responsive Unit</span>
-      </div>
-    </div>
-  `;
-}
 
 function renderHome() {
   const dict = I18N[state.lang] || I18N.en;
