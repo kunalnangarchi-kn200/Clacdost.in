@@ -214,7 +214,7 @@
           </svg>
         </span>
         <div class="leading-tight">
-          <div class="font-extrabold text-xl tracking-tight" style="color: var(--text);">ClacDost</div>
+          <div class="font-extrabold text-xl tracking-tight" style="color: var(--text);">CalcDost</div>
           <div class="text-[10px] font-semibold tracking-[0.16em] uppercase mt-0.5" style="color: var(--muted);">SMART TOOLS FOR EVERYDAY</div>
         </div>
       </button>
@@ -289,7 +289,7 @@
               </svg>
             </span>
             <div>
-              <div class="font-extrabold text-xl tracking-tight" style="color: var(--muted);">CalcDost</div>
+              <div class="font-extrabold text-xl tracking-tight" style="color: var(--muted);">ClacDost</div>
               <div class="text-[10px] font-semibold tracking-[0.16em] uppercase" style="color: var(--muted);">SMART TOOLS FOR EVERYDAY</div>
             </div>
           </div>
@@ -323,6 +323,7 @@
             <li><button onclick="navigate('legal', 'contact')" class="hover:text-blue-500 cursor-pointer">Contact</button></li>
             <li><button onclick="navigate('legal', 'disclaimer')" class="hover:text-blue-500 cursor-pointer">Disclaimer & Terms</button></li>
             <li><button onclick="navigate('legal', 'sitemap')" class="hover:text-blue-500 cursor-pointer">All 60+ tools sitemap</button></li>
+            <li><button onclick="openMobileGuideModal()" class="hover:text-blue-500 cursor-pointer">Mobile setup & API settings</button></li>
           </ul>
         </div>
       </div>
@@ -345,6 +346,44 @@
       <div id="modal-favs-body" class="space-y-4 text-sm"></div>
     </div>
   </div>
+
+  <!-- MODAL: SMARTPHONE-ONLY SETUP & API CONFIGURATION -->
+  <div id="modal-setup" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cd-card w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 border-b pb-3" style="border-color: var(--border);">
+        <h3 class="font-bold text-lg">📱 Smartphone-Only Deployment & Live News API Setup</h3>
+        <button onclick="closeModal('modal-setup')" class="p-2 rounded-lg hover:bg-slate-500/10 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20">
+          <div class="font-bold text-blue-600 dark:text-blue-400 mb-1">Optional GNews.io API Key (Stored Locally in Your Browser)</div>
+          <p class="text-xs mb-3" style="color: var(--muted);">CalcDost works 100% out-of-the-box with dynamic tool-specific tips and live currency rates. Add your free GNews.io API key below to fetch real-time India headlines per calculator:</p>
+          <div class="flex flex-col sm:flex-row gap-2 mb-2">
+            <input id="cfg-gnews" type="text" placeholder="Enter GNews.io API Key" class="cd-input text-xs py-2 flex-1" />
+            <button onclick="saveApiKeys()" class="px-4 py-2 rounded-lg text-xs font-bold text-white cd-gradient-bg shrink-0 cursor-pointer">Save API Key</button>
+          </div>
+        </div>
+
+        <h4 class="font-bold text-base pt-2">Step-by-Step Guide: Launch CalcDost Using Only a Smartphone</h4>
+        <ol class="list-decimal pl-5 space-y-2.5" style="color: var(--muted);">
+          <li><strong class="text-[var(--text)]">Save This File on Your Phone:</strong> Use a free mobile code editor like <em>Spck Editor</em> (Android) or <em>Koder / Textastic</em> (iOS). Save the complete code as <code>index.html</code> inside a folder named <code>calcdost</code>.</li>
+          <li><strong class="text-[var(--text)]">Get Free News API Key on Mobile Browser:</strong>
+            <br>• <strong>GNews:</strong> Visit <code>gnews.io</code> → Sign up free (100 req/day) → Copy API token and paste above.
+            <br>• <strong>Currency:</strong> Pre-configured with free no-key live rates (<code>open.er-api.com</code> & <code>api.frankfurter.app</code>) with 30-min browser cache.
+          </li>
+          <li><strong class="text-[var(--text)]">Deploy Free in 60 Seconds (No PC Needed):</strong>
+            <br>• Open <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) or <strong>Cloudflare Pages</strong> in Chrome/Safari on your phone.
+            <br>• Tap <em>"Browse to upload"</em> and select your <code>calcdost</code> folder containing <code>index.html</code>.
+            <br>• Your site goes live immediately on HTTPS with global CDN!
+          </li>
+          <li><strong class="text-[var(--text)]">Connect Custom Domain & Google AdSense:</strong>
+            <br>• Point your custom domain DNS to Netlify/Cloudflare and paste your AdSense publisher script inside the <code>.ad-box</code> slots.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
 <script>
 /* ============================================================================
    1. STATE, STORAGE & BILINGUAL DICTIONARY (EN / HI)
@@ -1324,6 +1363,15 @@ document.addEventListener('click', (e) => {
 /* ============================================================================
    5. HOMEPAGE RENDERER (MATCHING REFERENCE HERO + FULL 60+ TOOLS GRID)
    ============================================================================ */
+function renderAdSlot(label = 'Advertisement') {
+  return `
+    <div class="ad-slot no-print">
+      <div class="ad-box">
+        <span class="ad-label">${label} • Google AdSense Responsive Unit</span>
+      </div>
+    </div>
+  `;
+}
 
 function renderHome() {
   const dict = I18N[state.lang] || I18N.en;
@@ -3099,4 +3147,3 @@ window.onload = function () {
 </script>
 </body>
 </html>
-```
