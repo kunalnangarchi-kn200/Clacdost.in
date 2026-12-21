@@ -1,47 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://clacdost.in/</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/ssc-age-calculator.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/income-tax-calculator.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/home-loan-emi-calculator.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/sip-calculator.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/gst-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/percentage-to-cgpa-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/bigha-to-sqft-converter.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/bmi-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/fd-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://clacdost.in/age-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
+
+  <!-- Home Page -->
+  <url><loc>https://clacdost.in/</loc><priority>1.0</priority></url>
+
+  <!-- Core Calculators (1–10) -->
+  <url><loc>https://clacdost.in/ssc-age-calculator.html</loc><priority>0.9</priority></url>
+  <url><loc>https://clacdost.in/income-tax-calculator.html</loc><priority>0.9</priority></url>
+  <url><loc>https://clacdost.in/home-loan-emi-calculator.html</loc><priority>0.9</priority></url>
+  <url><loc>https://clacdost.in/sip-calculator.html</loc><priority>0.9</priority></url>
+  <url><loc>https://clacdost.in/gst-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/percentage-to-cgpa-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/bigha-to-sqft-converter.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/bmi-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/fd-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/age-calculator.html</loc><priority>0.8</priority></url>
+
+  <!-- Phase 1: High-Volume Daily Search Tools (11–30) -->
+  <url><loc>https://clacdost.in/in-hand-salary-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/compound-interest-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/simple-interest-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/ppf-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/rd-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/epf-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/hra-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/gratuity-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/car-loan-emi-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/bike-loan-emi-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/personal-loan-emi-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/education-loan-emi-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/gold-loan-emi-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/lumpsum-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/swp-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/discount-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/percentage-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/profit-loss-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/gold-price-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/loan-prepayment-calculator.html</loc><priority>0.8</priority></url>
+
+  <!-- Phase 2: Exam, Student, Health & Property Tools (31–50) -->
+  <url><loc>https://clacdost.in/ssc-marks-percentage-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/negative-marking-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/sgpa-to-percentage-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/cgpa-to-sgpa-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/attendance-percentage-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/study-time-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/bmr-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/calorie-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/water-intake-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/ideal-weight-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/body-fat-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/pregnancy-due-date-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/date-difference-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/electricity-bill-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/ac-power-consumption-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/solar-panel-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/gaj-to-sqft-converter.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/acre-to-bigha-converter.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/marla-to-sqft-converter.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/construction-cost-calculator.html</loc><priority>0.8</priority></url>
+
+  <!-- Phase 3: Utility, Business & Everyday Converters (51–60) -->
+  <url><loc>https://clacdost.in/fuel-cost-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/mileage-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/margin-markup-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/invoice-gst-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/sip-goal-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/retirement-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/inflation-calculator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/cm-to-feet-converter.html</loc><priority>0.8</priority></url>
+  <url><loc>https://clacdost.in/kg-to-lbs-converter.html</loc><priority>0.7</priority></url>
+  <url><loc>https://clacdost.in/speed-distance-time-calculator.html</loc><priority>0.7</priority></url>
+
 </urlset>
