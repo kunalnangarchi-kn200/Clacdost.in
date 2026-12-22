@@ -1,1 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Prepayment Calculator India 2026 (Home Loan Interest & Tenure Saver) - CalcDost</title>
+  <meta name="description" content="Online Loan Prepayment Calculator se dekhein ki extra monthly EMI ya yearly lump-sum payment karne se Home Loan ka kitna interest aur kitne saal bachte hain. Hindi & English guide." />
+  <meta name="keywords" content="loan prepayment calculator, home loan prepayment calculator india, extra emi calculator, loan early closure interest saved, home loan prepayment in hindi" />
+  <link rel="canonical" href="https://clacdost.in/loan-prepayment-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Home Loan prepayment karne se kitna fayda hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Prepayment ka paisa seedha aapke loan principal ko ghatata hai. Isse bache hue saalon par lagne wala interest kaafi kam ho jaata hai aur loan samay se pehle khatam ho sakta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kya floating rate Home Loan par prepayment penalty lagti hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RBI guidelines ke anusar aam taur par individual borrowers ke floating-rate home loan par prepayment ya foreclosure penalty nahi lagti. Halanki fixed-rate loans par bank terms ke hisab se charges ho sakte hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .highlight small { color: var(--muted); font-weight: 600; }
+    .highlight-val { font-size: 1.95rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.02rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 0; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Loan Prepayment Calculator (Home / Personal Loan)</h1>
+    <p class="subtitle">Dekhein ki har mahine extra EMI ya har saal lump-sum prepayment karne se aapka kitna interest aur kitne saal bachte hain.</p>
+
+    <div class="grid">
+      <div>
+        <label for="amount">Loan Amount (₹)</label>
+        <input type="number" id="amount" value="3000000" oninput="calculatePrepay()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('amount', 1500000)">₹15L</button>
+          <button type="button" class="preset-btn" onclick="setVal('amount', 3000000)">₹30L</button>
+          <button type="button" class="preset-btn" onclick="setVal('amount', 5000000)">₹50L</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.1" value="8.5" oninput="calculatePrepay()" />
+      </div>
+
+      <div>
+        <label for="tenure">Remaining Tenure (Years)</label>
+        <input type="number" id="tenure" value="20" min="1" max="35" oninput="calculatePrepay()" />
+      </div>
+
+      <div>
+        <label for="extraMonthly">Extra Monthly Payment (₹)</label>
+        <input type="number" id="extraMonthly" value="5000" oninput="calculatePrepay()" />
+      </div>
+
+      <div>
+        <label for="yearlyLump">Yearly Lump-Sum Prepayment (₹)</label>
+        <input type="number" id="yearlyLump" value="0" oninput="calculatePrepay()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculatePrepay()">Calculate Savings</button>
+
+    <div class="result-box">
+      <div class="highlight">
+        <small>Total Interest Saved</small>
+        <div class="highlight-val" id="savedOut">₹0</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="timeSavedOut">0 Yrs 0 Mo</span><small>Tenure Reduced</small></div>
+        <div class="stat-item"><span id="emiOut">₹0</span><small>Regular Monthly EMI</small></div>
+        <div class="stat-item"><span id="newTenOut">0 Yrs 0 Mo</span><small>New Loan Tenure</small></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Loan Comparison</th>
+            <th>Original Loan</th>
+            <th>With Prepayment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Total Interest Payable</td><td id="origIntOut">₹0</td><td id="newIntOut">₹0</td></tr>
+          <tr><td>Total Amount Paid</td><td id="origTotOut">₹0</td><td id="newTotOut">₹0</td></tr>
+          <tr><td>Loan Payoff Time</td><td id="origTenOut">0 Yrs</td><td id="newTenTblOut">0 Yrs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Loan Prepayment Kaise Kaam Karta Hai?</h2>
+    <p>Jab aap apne regular EMI ke alawa koi extra amount pay karte hain, toh woh seedha aapke <strong>Principal Loan Balance</strong> se ghatta hai. Isse agle mahino mein interest kam balance par calculate hota hai aur loan bahut jaldi khatam ho sakta hai.</p>
+    <ul>
+      <li><strong>Tenure Ghataein ya EMI?</strong> Zyada interest bachane ke liye aam taur par prepayment ke baad <em>EMI same rakhkar tenure kam karwana</em> behtar maana jaata hai.</li>
+      <li><strong>Shuruati Saalon Mein Zyada Fayda:</strong> Loan ke pehle 5–7 saalon mein EMI ka bada hissa interest mein jaata hai, isliye is dauran kiye gaye prepayments sabse zyada bachat karte hain.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="personal-loan-emi-calculator.html">Personal Loan EMI</a>
+      <a href="car-loan-emi-calculator.html">Car Loan EMI</a>
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setVal(id, v) {
+    document.getElementById(id).value = v;
+    calculatePrepay();
+  }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function fmtTenure(months) {
+    const y = Math.floor(months / 12);
+    const m = months % 12;
+    if (y === 0) return `${m} Mo`;
+    if (m === 0) return `${y} Yrs`;
+    return `${y} Yrs ${m} Mo`;
+  }
+
+  function calculatePrepay() {
+    const P = parseFloat(document.getElementById('amount').value) || 0;
+    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+    const years = parseInt(document.getElementById('tenure').value, 10) || 1;
+    const extraM = parseFloat(document.getElementById('extraMonthly').value) || 0;
+    const lumpY = parseFloat(document.getElementById('yearlyLump').value) || 0;
+
+    if (P <= 0 || years <= 0) return;
+
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+    const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+    const origTotal = emi * n;
+    const origInterest = origTotal - P;
+
+    // Simulate with prepayment
+    let balance = P;
+    let months = 0;
+    let newInterest = 0;
+    let newTotalPaid = 0;
+
+    while (balance > 0.5 && months < n * 2) {
+      months++;
+      const interest = balance * r;
+      newInterest += interest;
+      balance += interest;
+
+      let payment = emi + extraM;
+      if (months % 12 === 0 && lumpY > 0) {
+        payment += lumpY;
+      }
+
+      if (payment >= balance) {
+        newTotalPaid += balance;
+        balance = 0;
+      } else {
+        newTotalPaid += payment;
+        balance -= payment;
+      }
+    }
+
+    const interestSaved = Math.max(0, origInterest - newInterest);
+    const monthsSaved = Math.max(0, n - months);
+
+    document.getElementById('savedOut').innerText = fmt(interestSaved);
+    document.getElementById('timeSavedOut').innerText = fmtTenure(monthsSaved);
+    document.getElementById('emiOut').innerText = fmt(emi);
+    document.getElementById('newTenOut').innerText = fmtTenure(months);
+
+    document.getElementById('origIntOut').innerText = fmt(origInterest);
+    document.getElementById('newIntOut').innerText = fmt(newInterest);
+    document.getElementById('origTotOut').innerText = fmt(origTotal);
+    document.getElementById('newTotOut').innerText = fmt(newTotalPaid);
+    document.getElementById('origTenOut').innerText = fmtTenure(n);
+    document.getElementById('newTenTblOut').innerText = fmtTenure(months);
+  }
+
+  calculatePrepay();
+</script>
+
+</body>
+</html>
 
