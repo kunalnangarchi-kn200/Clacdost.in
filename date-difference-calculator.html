@@ -1,1 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Difference Calculator 2026 (Days Between Two Dates) - CalcDost</title>
+  <meta name="description" content="Online Date Difference Calculator se do dates ke beech kitne din, hafte, mahine, saal aur working days hain turant calculate karein bilkul free. Hindi & English guide." />
+  <meta name="keywords" content="date difference calculator, days between two dates, date calculator india, do tarikh ke beech din kaise nikale, working days calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/date-difference-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do dates ke beech ke din (Days Between Two Dates) kaise nikaalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start Date aur End Date ko calendar ke hisab se subtract kiya jaata hai (leap year aur mahine ke 28/30/31 din automatically count hote hain). Agar aap aakhiri din bhi count karna chahte hain, toh 'Include End Date (+1 day)' option on karein."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Working Days (Business Days) kaise calculate hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Working days mein Monday se Friday tak ke din ginate hain aur Saturday-Sunday (weekends) ko chhod diya jaata hai. Public holidays aap apne state ke hisab se alag se ghatakar dekh sakte hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --purple: #7c3aed;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .presets-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .preset-btn:hover { background: #dbeafe; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input[type="date"] { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .checkbox-row input { width: auto; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .sub-out { color: var(--green); font-weight: 700; font-size: 0.98rem; margin-top: 4px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Date Difference Calculator (Days Between Two Dates)</h1>
+    <p class="subtitle">Start Date aur End Date choose karein aur do dates ke beech ke exact Years, Months, Days, Weeks, aur Working Days turant nikaalein.</p>
+
+    <div class="presets-top">
+      <button type="button" class="preset-btn" onclick="setPresetDays(30)">+30 Days</button>
+      <button type="button" class="preset-btn" onclick="setPresetDays(90)">+90 Days</button>
+      <button type="button" class="preset-btn" onclick="setPresetDays(180)">+6 Months</button>
+      <button type="button" class="preset-btn" onclick="setPresetDays(365)">+1 Year</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="startDate">Start Date</label>
+        <input type="date" id="startDate" oninput="calcDateDiff()" />
+      </div>
+
+      <div>
+        <label for="endDate">End Date</label>
+        <input type="date" id="endDate" oninput="calcDateDiff()" />
+      </div>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="includeEnd" onchange="calcDateDiff()" />
+      <label for="includeEnd" style="margin:0; cursor:pointer;">Include End Date (+1 Day)</label>
+    </div>
+
+    <button class="btn-calc" onclick="calcDateDiff()">Calculate Date Difference</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Exact Difference Between Dates</small>
+        <div class="total-val" id="exactOut">0 Years, 0 Months, 30 Days</div>
+        <div class="sub-out" id="totalDaysOut">Total: 30 Days</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="weeksOut">4 wks, 2 days</span><small>Weeks & Days</small></div>
+        <div class="stat-item"><span id="workDaysOut">22 Days</span><small>Weekdays (Mon–Fri)</small></div>
+        <div class="stat-item"><span id="weekendOut">8 Days</span><small>Weekends (Sat–Sun)</small></div>
+        <div class="stat-item"><span id="hoursOut">720 hrs</span><small>Total Hours</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Date Difference Calculator Ka Istemal Kahan Hota Hai?</h2>
+    <ul>
+      <li><strong>Exam & Form Eligibility:</strong> SSC, UPSC, Railway ya State exams ke liye cut-off date ke hisab se exact gap aur age check karne mein.</li>
+      <li><strong>Office Notice Period & Leave:</strong> Joining date, last working day, ya chhuttiyon ke exact weekdays (Mon–Fri) ginnne mein.</li>
+      <li><strong>Project & Travel Planning:</strong> Do dates ke beech bache hue din aur weeks track karne ke liye.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="age-calculator.html">Age Calculator</a>
+      <a href="pregnancy-due-date-calculator.html">Pregnancy Due Date</a>
+      <a href="attendance-percentage-calculator.html">Attendance % Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function toISO(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function initDates() {
+    const today = new Date();
+    const next = new Date(today.getTime());
+    next.setDate(next.getDate() + 30);
+    document.getElementById('startDate').value = toISO(today);
+    document.getElementById('endDate').value = toISO(next);
+  }
+
+  function setPresetDays(days) {
+    const today = new Date();
+    const end = new Date(today.getTime());
+    end.setDate(end.getDate() + days);
+    document.getElementById('startDate').value = toISO(today);
+    document.getElementById('endDate').value = toISO(end);
+    calcDateDiff();
+  }
+
+  function calcDateDiff() {
+    const sVal = document.getElementById('startDate').value;
+    const eVal = document.getElementById('endDate').value;
+    if (!sVal || !eVal) return;
+
+    let d1 = new Date(sVal + 'T00:00:00');
+    let d2 = new Date(eVal + 'T00:00:00');
+    if (d1 > d2) {
+      const temp = d1;
+      d1 = d2;
+      d2 = temp;
+    }
+
+    const incEnd = document.getElementById('includeEnd').checked;
+    const calcEnd = new Date(d2.getTime());
+    if (incEnd) calcEnd.setDate(calcEnd.getDate() + 1);
+
+    const msPerDay = 1000 * 60 * 60 * 24;
+    const totalDays = Math.round((calcEnd - d1) / msPerDay);
+
+    // Exact Y/M/D calculation
+    let years = calcEnd.getFullYear() - d1.getFullYear();
+    let months = calcEnd.getMonth() - d1.getMonth();
+    let days = calcEnd.getDate() - d1.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      const prevMonth = new Date(calcEnd.getFullYear(), calcEnd.getMonth(), 0);
+      days += prevMonth.getDate();
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    // Count weekdays & weekends
+    let weekdays = 0;
+    let weekends = 0;
+    const cursor = new Date(d1.getTime());
+    while (cursor < calcEnd) {
+      const day = cursor.getDay();
+      if (day === 0 || day === 6) weekends++;
+      else weekdays++;
+      cursor.setDate(cursor.getDate() + 1);
+    }
+
+    const weeks = Math.floor(totalDays / 7);
+    const remDays = totalDays % 7;
+
+    document.getElementById('exactOut').innerText = `${years} Years, ${months} Months, ${days} Days`;
+    document.getElementById('totalDaysOut').innerText = `Total: ${totalDays.toLocaleString('en-IN')} Days`;
+    document.getElementById('weeksOut').innerText = `${weeks.toLocaleString('en-IN')} wks, ${remDays} days`;
+    document.getElementById('workDaysOut').innerText = `${weekdays.toLocaleString('en-IN')} Days`;
+    document.getElementById('weekendOut').innerText = `${weekends.toLocaleString('en-IN')} Days`;
+    document.getElementById('hoursOut').innerText = `${(totalDays * 24).toLocaleString('en-IN')} hrs`;
+  }
+
+  initDates();
+  calcDateDiff();
+</script>
+
+</body>
+</html>
 
