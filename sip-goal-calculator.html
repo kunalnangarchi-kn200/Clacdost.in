@@ -1,1 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIP Goal Calculator India 2026 (Reverse SIP for 1 Crore Goal) - CalcDost</title>
+  <meta name="description" content="Online SIP Goal Calculator (Reverse SIP) se jaanein ki ₹10 Lakh, ₹50 Lakh ya ₹1 Crore ka target poora karne ke liye aaj se har mahine kitni SIP karni hogi. Hindi & English guide." />
+  <meta name="keywords" content="sip goal calculator india, reverse sip calculator, 1 crore sip calculator, target amount sip calculator, goal based sip planning in hindi" />
+  <link rel="canonical" href="https://clacdost.in/sip-goal-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "₹1 Crore ke goal ke liye har mahine kitni SIP karni hogi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "12% estimated annual return ke hisab se agar aap 20 saal ke liye invest karte hain, toh ₹1 Crore ke target ke liye lagbhag ₹10,000–₹10,900 mahine ki SIP lagti hai. 15 saal ke liye lagbhag ₹20,000–₹21,000 mahine ki zaroorat pad sakti hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Reverse SIP (Goal-Based SIP) kaise calculate hoti hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Future Value formula ko reverse karke nikaala jaata hai: Monthly SIP = Goal Amount / [(((1 + i)^n - 1) / i) × (1 + i)], jahan i monthly return rate (annual/12) aur n total months hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --purple: #7c3aed;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 550px) { .stats { grid-template-columns: 1fr; } }
+    .stat-item { background: #fff; padding: 12px 10px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.08rem; font-weight: 800; }
+    .stat-item small { color: var(--muted); font-size: 0.78rem; }
+    .p-col { color: var(--primary); }
+    .pu-col { color: var(--purple); }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.88rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>SIP Goal Calculator (Reverse SIP Planner)</h1>
+    <p class="subtitle">Apna target amount (jaise ₹10 Lakh, ₹50 Lakh ya ₹1 Crore), time period aur expected return daal kar jaanein ki aaj se har mahine kitni SIP karni hogi.</p>
+
+    <div class="grid">
+      <div>
+        <label for="goalAmt">Target Goal Amount (₹)</label>
+        <input type="number" id="goalAmt" min="10000" step="10000" value="10000000" oninput="calcGoalSIP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('goalAmt', 1000000)">₹10L</button>
+          <button type="button" class="preset-btn" onclick="setVal('goalAmt', 2500000)">₹25L</button>
+          <button type="button" class="preset-btn" onclick="setVal('goalAmt', 5000000)">₹50L</button>
+          <button type="button" class="preset-btn" onclick="setVal('goalAmt', 10000000)">₹1 Cr</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="years">Time Period (Years)</label>
+        <input type="number" id="years" min="1" max="50" value="15" oninput="calcGoalSIP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('years', 5)">5 Yr</button>
+          <button type="button" class="preset-btn" onclick="setVal('years', 10)">10 Yr</button>
+          <button type="button" class="preset-btn" onclick="setVal('years', 15)">15 Yr</button>
+          <button type="button" class="preset-btn" onclick="setVal('years', 20)">20 Yr</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Expected Annual Return (%)</label>
+        <input type="number" id="rate" min="1" max="30" step="0.5" value="12" oninput="calcGoalSIP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('rate', 10)">10%</button>
+          <button type="button" class="preset-btn" onclick="setVal('rate', 12)">12%</button>
+          <button type="button" class="preset-btn" onclick="setVal('rate', 14)">14%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="existing">Existing Lumpsum Savings (₹) — Optional</label>
+        <input type="number" id="existing" min="0" step="10000" value="0" oninput="calcGoalSIP()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcGoalSIP()">Calculate Required Monthly SIP</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Monthly SIP Needed to Reach <span id="goalLbl">₹1.00 Cr</span></small>
+        <div class="total-val" id="sipOut">₹19,819 / month</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span class="p-col" id="investedOut">₹35.67 L</span><small>Total Invested (SIP)</small></div>
+        <div class="stat-item"><span class="pu-col" id="gainOut">₹64.33 L</span><small>Est. Wealth Gained</small></div>
+        <div class="stat-item"><span id="fvExistOut">₹0</span><small>Future Value of Existing</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time Horizon Comparison</th>
+              <th>Est. Monthly SIP Needed</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Goal-Based (Reverse) SIP Kaise Kaam Karta Hai?</h2>
+    <div class="formula-box">
+      • Monthly Rate (i) = Annual Return ÷ 12 ÷ 100<br>
+      • Total Months (n) = Years × 12<br>
+      • SIP = Net Goal ÷ [(((1 + i)^n − 1) ÷ i) × (1 + i)]
+    </div>
+    <ul>
+      <li><strong>Time ka Jadoo:</strong> Jitna lamba samay aap market mein dete hain, compounding ki wajah se har mahine ki zaroori SIP utni hi kam ho jaati hai.</li>
+      <li><strong>Disclaimer:</strong> Mutual fund investments market risks ke adheen hain. Yeh calculator sirf planning estimate aur educational purpose ke liye hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="retirement-calculator.html">Retirement Calculator</a>
+      <a href="inflation-calculator.html">Inflation Calculator</a>
+      <a href="compound-interest-calculator.html">Compound Interest</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setVal(id, v) {
+    document.getElementById(id).value = v;
+    calcGoalSIP();
+  }
+
+  function fmtINR(n) {
+    if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+    if (n >= 100000) return '₹' + (n / 100000).toFixed(2) + ' L';
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function sipForHorizon(shortfall, years, annualRate) {
+    const months = years * 12;
+    const mRate = (annualRate / 100) / 12;
+    if (shortfall <= 0) return 0;
+    if (mRate <= 0) return shortfall / months;
+    return shortfall / (((Math.pow(1 + mRate, months) - 1) / mRate) * (1 + mRate));
+  }
+
+  function calcGoalSIP() {
+    const goal = Math.max(0, parseFloat(document.getElementById('goalAmt').value) || 0);
+    const years = Math.max(1, Math.min(50, parseInt(document.getElementById('years').value, 10) || 15));
+    const rate = Math.max(0, parseFloat(document.getElementById('rate').value) || 12);
+    const existing = Math.max(0, parseFloat(document.getElementById('existing').value) || 0);
+
+    const fvExisting = existing * Math.pow(1 + rate / 100, years);
+    const shortfall = Math.max(0, goal - fvExisting);
+
+    const monthlySIP = sipForHorizon(shortfall, years, rate);
+    const totalInvested = monthlySIP * years * 12;
+    const wealthGain = Math.max(0, shortfall - totalInvested);
+
+    document.getElementById('goalLbl').innerText = fmtINR(goal);
+    document.getElementById('sipOut').innerText = '₹' + Math.round(monthlySIP).toLocaleString('en-IN') + ' / month';
+    document.getElementById('investedOut').innerText = fmtINR(totalInvested);
+    document.getElementById('gainOut').innerText = fmtINR(wealthGain);
+    document.getElementById('fvExistOut').innerText = fmtINR(fvExisting);
+
+    const horizons = [5, 10, 15, 20, 25];
+    document.getElementById('compareBody').innerHTML = horizons.map(y => {
+      const fvE = existing * Math.pow(1 + rate / 100, y);
+      const sf = Math.max(0, goal - fvE);
+      const s = sipForHorizon(sf, y, rate);
+      return `<tr><td>In ${y} Years (at ${rate}% p.a.)</td><td>₹${Math.round(s).toLocaleString('en-IN')} / mo</td></tr>`;
+    }).join('');
+  }
+
+  calcGoalSIP();
+</script>
+
+</body>
+</html>
 
