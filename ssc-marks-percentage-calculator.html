@@ -1,1 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC Marks Percentage Calculator 2026 (CGL, CHSL, MTS, GD) - CalcDost</title>
+  <meta name="description" content="Online SSC Marks Percentage Calculator se SSC CGL, CHSL, MTS, GD aur Board Exams ke marks ka exact percentage, division aur score ratio turant calculate karein bilkul free." />
+  <meta name="keywords" content="ssc marks percentage calculator, ssc cgl marks to percentage, ssc gd percentage calculator, exam marks percentage formula in hindi, 10th 12th marks percentage calculator" />
+  <link rel="canonical" href="https://clacdost.in/ssc-marks-percentage-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "SSC Exam mein Marks se Percentage kaise nikaalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: Percentage = (Prapt Ank / Kul Ank) x 100. Jaise agar SSC CGL Tier-1 (200 marks) mein aapke 150 marks aaye hain, toh (150 / 200) x 100 = 75%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kya SSC CGL aur CHSL mein Tier-1 ke marks final merit mein judte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aam taur par recent SSC exam patterns ke anusar Tier-1 sirf qualifying nature ka hota hai, aur final merit Tier-2 ke marks ke aadhar par banti hai. Official notification zaroor check karein."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .bar-fill { background: var(--green); height: 100%; transition: width 0.25s; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>SSC Marks Percentage Calculator</h1>
+    <p class="subtitle">SSC CGL, CHSL, MTS, GD ya kisi bhi Board/Competitive Exam ke prapt ank (obtained marks) se exact percentage turant nikaalein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="obtained">Marks Obtained (Prapt Ank)</label>
+        <input type="number" id="obtained" step="0.5" value="150" oninput="calcMarks()" />
+      </div>
+
+      <div>
+        <label for="total">Total Marks (Kul Ank)</label>
+        <input type="number" id="total" value="200" oninput="calcMarks()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setTotal(160)">GD (160)</button>
+          <button type="button" class="preset-btn" onclick="setTotal(200)">Tier-1 (200)</button>
+          <button type="button" class="preset-btn" onclick="setTotal(390)">CGL T2 (390)</button>
+          <button type="button" class="preset-btn" onclick="setTotal(500)">Board (500)</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcMarks()">Calculate Marks Percentage</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Exact Percentage Score</small>
+        <div class="total-val" id="pctOut">75.00%</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="divOut">First Div. (Dist.)</span><small>Grade / Division</small></div>
+        <div class="stat-item"><span id="missedOut">50</span><small>Marks Unscored</small></div>
+        <div class="stat-item"><span id="ratioOut">150 / 200</span><small>Score Ratio</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-fill" id="scoreBar" style="width:75%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Marks Percentage Kaise Calculate Karte Hain?</h2>
+    <div class="formula-box">
+      Percentage (%) = (Marks Obtained ÷ Total Marks) × 100
+    </div>
+    <ul>
+      <li><strong>75% ya usse upar:</strong> First Division with Distinction</li>
+      <li><strong>60% – 74.99%:</strong> First Division</li>
+      <li><strong>45% – 59.99%:</strong> Second Division</li>
+      <li><strong>33% – 44.99%:</strong> Third Division / Pass</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="negative-marking-calculator.html">Negative Marking Calculator</a>
+      <a href="ssc-age-calculator.html">SSC Age Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setTotal(v) {
+    document.getElementById('total').value = v;
+    calcMarks();
+  }
+
+  function calcMarks() {
+    const obt = Math.max(0, parseFloat(document.getElementById('obtained').value) || 0);
+    const tot = Math.max(0, parseFloat(document.getElementById('total').value) || 0);
+
+    if (tot <= 0) return;
+
+    const pct = Math.min(100, (obt / tot) * 100);
+    const missed = Math.max(0, tot - obt);
+
+    let div = 'Needs Practice';
+    if (pct >= 75) div = 'First Div. (Dist.)';
+    else if (pct >= 60) div = 'First Division';
+    else if (pct >= 45) div = 'Second Division';
+    else if (pct >= 33) div = 'Third / Pass';
+
+    document.getElementById('pctOut').innerText = pct.toFixed(2) + '%';
+    document.getElementById('divOut').innerText = div;
+    document.getElementById('missedOut').innerText = Number(missed.toFixed(2));
+    document.getElementById('ratioOut').innerText = `${obt} / ${tot}`;
+    document.getElementById('scoreBar').style.width = pct + '%';
+  }
+
+  calcMarks();
+</script>
+
+</body>
+</html>
 
