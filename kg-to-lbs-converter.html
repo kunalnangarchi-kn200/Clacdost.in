@@ -1,1 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KG to LBS Converter 2026 (Kilograms to Pounds Chart & Formula) - CalcDost</title>
+  <meta name="description" content="Online KG to LBS Converter se Kilograms (kg) ko Pounds (lbs), Ounces (oz) aur Grams (g) mein turant convert karein. Quick weight conversion chart aur Hindi/English guide ke saath." />
+  <meta name="keywords" content="kg to lbs, kg to pounds converter, 1 kg in lbs, 70 kg in pounds, lbs to kg calculator india, kilo se pound kaise nikale in hindi" />
+  <link rel="canonical" href="https://clacdost.in/kg-to-lbs-converter.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 KG mein kitne Pounds (lbs) hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 Kilogram (kg) barabar lagbhag 2.20462 Pounds (lbs) hota hai. Quick mental calculation ke liye aap kg ko 2.2 se multiply kar sakte hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pounds (lbs) ko KG mein kaise convert karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 Pound (lb) barabar lagbhag 0.453592 Kilograms (kg) hota hai. Isliye lbs ko kg mein badalne ke liye 2.20462 se divide karein."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    td:last-child, th:last-child { text-align: right; font-weight: 600; }
+    th { background: #f8fafc; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>KG to LBS Converter (Kilograms ↔ Pounds)</h1>
+    <p class="subtitle">Wazan ko Kilograms (kg) se Pounds (lbs) ya Pounds se Kilograms mein turant convert karein — Grams, Ounces aur Stone ke saath.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabK2L" onclick="setMode('k2l')">KG → LBS (Pounds)</button>
+      <button type="button" class="tab-btn" id="tabL2K" onclick="setMode('l2k')">LBS → KG (Kilograms)</button>
+    </div>
+
+    <div>
+      <label for="inputVal" id="inputLabel">Enter Weight in Kilograms (kg)</label>
+      <input type="number" id="inputVal" step="any" min="0" value="70" oninput="convertWeight()" />
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="setVal(50)">50</button>
+        <button type="button" class="preset-btn" onclick="setVal(60)">60</button>
+        <button type="button" class="preset-btn" onclick="setVal(70)">70</button>
+        <button type="button" class="preset-btn" onclick="setVal(80)">80</button>
+        <button type="button" class="preset-btn" onclick="setVal(100)">100</button>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="convertWeight()">Convert Weight</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small id="resLabel">70 kg in Pounds (lbs)</small>
+        <div class="total-val" id="mainOut">154.32 lbs</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="gramsOut">70,000 g</span><small>Grams (g)</small></div>
+        <div class="stat-item"><span id="ozOut">2,469.18 oz</span><small>Ounces (oz)</small></div>
+        <div class="stat-item"><span id="stOut">11 st 0.3 lb</span><small>Stone & Pounds</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide & Chart -->
+  <div class="card">
+    <h2>KG to LBS Conversion Formula</h2>
+    <div class="formula-box">
+      • Pounds (lbs) = Kilograms (kg) × 2.20462<br>
+      • Kilograms (kg) = Pounds (lbs) ÷ 2.20462
+    </div>
+
+    <h2>Quick Weight Conversion Chart (KG to LBS)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Weight (kg)</th>
+          <th>Pounds (lbs)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 kg</td><td>2.20 lbs</td></tr>
+        <tr><td>10 kg</td><td>22.05 lbs</td></tr>
+        <tr><td>50 kg</td><td>110.23 lbs</td></tr>
+        <tr><td>60 kg</td><td>132.28 lbs</td></tr>
+        <tr><td>70 kg</td><td>154.32 lbs</td></tr>
+        <tr><td>80 kg</td><td>176.37 lbs</td></tr>
+        <tr><td>100 kg</td><td>220.46 lbs</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="bmi-calculator.html">BMI Calculator</a>
+      <a href="ideal-weight-calculator.html">Ideal Weight Calculator</a>
+      <a href="cm-to-feet-converter.html">CM to Feet Converter</a>
+      <a href="body-fat-calculator.html">Body Fat Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  const LBS_PER_KG = 2.20462262;
+  let mode = 'k2l';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tabK2L').classList.toggle('active', m === 'k2l');
+    document.getElementById('tabL2K').classList.toggle('active', m === 'l2k');
+    document.getElementById('inputLabel').innerText = m === 'k2l'
+      ? 'Enter Weight in Kilograms (kg)'
+      : 'Enter Weight in Pounds (lbs)';
+    convertWeight();
+  }
+
+  function setVal(v) {
+    document.getElementById('inputVal').value = v;
+    convertWeight();
+  }
+
+  function fmt(n, dec = 2) {
+    return n.toLocaleString('en-IN', { maximumFractionDigits: dec });
+  }
+
+  function convertWeight() {
+    const val = Math.max(0, parseFloat(document.getElementById('inputVal').value) || 0);
+    let kg = 0;
+    let lbs = 0;
+
+    if (mode === 'k2l') {
+      kg = val;
+      lbs = val * LBS_PER_KG;
+      document.getElementById('resLabel').innerText = `${fmt(kg, 3)} kg in Pounds (lbs)`;
+      document.getElementById('mainOut').innerText = `${fmt(lbs, 2)} lbs`;
+    } else {
+      lbs = val;
+      kg = val / LBS_PER_KG;
+      document.getElementById('resLabel').innerText = `${fmt(lbs, 3)} lbs in Kilograms (kg)`;
+      document.getElementById('mainOut').innerText = `${fmt(kg, 2)} kg`;
+    }
+
+    const grams = kg * 1000;
+    const oz = lbs * 16;
+    const stones = Math.floor(lbs / 14);
+    const remLbs = lbs - (stones * 14);
+
+    document.getElementById('gramsOut').innerText = `${fmt(grams, 1)} g`;
+    document.getElementById('ozOut').innerText = `${fmt(oz, 2)} oz`;
+    document.getElementById('stOut').innerText = `${stones} st ${remLbs.toFixed(1)} lb`;
+  }
+
+  convertWeight();
+</script>
+
+</body>
+</html>
 
