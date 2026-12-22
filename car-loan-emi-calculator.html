@@ -1,1 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Loan EMI Calculator India 2026 (New & Used Car) - CalcDost</title>
+  <meta name="description" content="Online Car Loan EMI Calculator se apni nayi ya purani car ka Monthly EMI, Down Payment, Total Interest aur Year-wise schedule calculate karein bilkul free." />
+  <meta name="keywords" content="car loan emi calculator, car loan emi calculator india, sbi hdfc car loan emi calculator, 10 lakh car loan emi for 5 years, auto loan calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/car-loan-emi-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "₹10 Lakh ke Car Loan par 9% interest se 5 saal ki EMI kitni hogi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "₹10,00,000 ke car loan par 9% annual interest rate ke saath 5 saal (60 months) ke liye aapki monthly EMI lagbhag ₹20,758 hogi aur total interest lagbhag ₹2,45,501 banega."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Car kharidte waqt kitna Down Payment dena sahi rehta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aam taur par car ki on-road price ka kam se kam 20% down payment dena sahi maana jaata hai, jisse loan amount, monthly EMI aur total interest kam rehta hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .emi-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .emi-highlight small { color: var(--muted); font-weight: 600; }
+    .emi-value { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: #f59e0b; overflow: hidden; display: flex; }
+    .bar-principal { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Car Loan EMI Calculator India (New & Used Car)</h1>
+    <p class="subtitle">Car ki On-Road Price aur Down Payment daal kar apna exact Loan Amount, Monthly EMI aur Total Interest calculate karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="carPrice">Car On-Road Price (₹)</label>
+        <input type="number" id="carPrice" value="1000000" oninput="calculateCarEMI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setPrice(600000)">₹6 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setPrice(1000000)">₹10 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setPrice(1500000)">₹15 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="downPayment">Down Payment (₹)</label>
+        <input type="number" id="downPayment" value="200000" oninput="calculateCarEMI()" />
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.1" value="9.0" oninput="calculateCarEMI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRate(8.7)">8.7%</button>
+          <button type="button" class="preset-btn" onclick="setRate(9.0)">9.0% (New)</button>
+          <button type="button" class="preset-btn" onclick="setRate(12.5)">12.5% (Used)</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="tenure">Loan Tenure (Years)</label>
+        <input type="number" id="tenure" value="5" min="1" max="8" oninput="calculateCarEMI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setTen(3)">3 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setTen(5)">5 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setTen(7)">7 Yrs</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateCarEMI()">Calculate Car Loan EMI</button>
+
+    <div class="result-box">
+      <div class="emi-highlight">
+        <small>Monthly Car Loan EMI</small>
+        <div class="emi-value" id="emiOut">₹16,607</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="loanOut">₹8,00,000</span><small>Loan Amount</small></div>
+        <div class="stat-item"><span id="interestOut">₹1,96,401</span><small>Total Interest</small></div>
+        <div class="stat-item"><span id="totalOut">₹9,96,401</span><small>Total Payment</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-principal" id="principalBar" style="width:80%"></div></div>
+        <div class="bar-legend">
+          <span id="pPct">🔵 Principal: 80%</span>
+          <span id="iPct">🟠 Interest: 20%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year-wise Schedule -->
+  <div class="card">
+    <h2>Year-Wise Car Loan Repayment Schedule</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Principal Paid</th>
+            <th>Interest Paid</th>
+            <th>Remaining Balance</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Car Loan Lene Se Pehle Dhyan Rakhne Wali Baatein</h2>
+    <ul>
+      <li><strong>20/4/10 Rule:</strong> Car kharidte waqt koshish karein ki kam se kam <strong>20% down payment</strong> dein, loan <strong>4 saal</strong> se zyada na lein, aur monthly EMI aapki monthly income ke <strong>10%</strong> se zyada na ho.</li>
+      <li><strong>New vs. Used Car Interest:</strong> Nayi car par aam taur par banks 8.5%–10% interest lete hain, jabki second-hand (used) car loan par interest rate 11%–15% tak ho sakta hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="bike-loan-emi-calculator.html">Bike Loan EMI Calculator</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="personal-loan-emi-calculator.html">Personal Loan EMI</a>
+      <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setPrice(v) { document.getElementById('carPrice').value = v; calculateCarEMI(); }
+  function setRate(v) { document.getElementById('rate').value = v; calculateCarEMI(); }
+  function setTen(v) { document.getElementById('tenure').value = v; calculateCarEMI(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateCarEMI() {
+    const price = parseFloat(document.getElementById('carPrice').value) || 0;
+    const dp = parseFloat(document.getElementById('downPayment').value) || 0;
+    const P = Math.max(0, price - dp);
+    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+    const years = parseInt(document.getElementById('tenure').value, 10) || 1;
+
+    if (P <= 0 || years <= 0) {
+      document.getElementById('emiOut').innerText = '₹0';
+      document.getElementById('loanOut').innerText = '₹0';
+      document.getElementById('interestOut').innerText = '₹0';
+      document.getElementById('totalOut').innerText = '₹0';
+      document.getElementById('scheduleBody').innerHTML = '';
+      return;
+    }
+
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+
+    let emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const totalPay = emi * n;
+    const totalInt = totalPay - P;
+
+    document.getElementById('emiOut').innerText = fmt(emi);
+    document.getElementById('loanOut').innerText = fmt(P);
+    document.getElementById('interestOut').innerText = fmt(totalInt);
+    document.getElementById('totalOut').innerText = fmt(totalPay);
+
+    const pPct = Math.round((P / totalPay) * 100);
+    const iPct = 100 - pPct;
+    document.getElementById('principalBar').style.width = pPct + '%';
+    document.getElementById('pPct').innerText = `🔵 Principal: ${pPct}%`;
+    document.getElementById('iPct').innerText = `🟠 Interest: ${iPct}%`;
+
+    let balance = P;
+    let rowsHtml = '';
+    for (let y = 1; y <= years; y++) {
+      let yPrin = 0, yInt = 0;
+      for (let m = 1; m <= 12; m++) {
+        const iPart = balance * r;
+        const pPart = emi - iPart;
+        yInt += iPart;
+        yPrin += pPart;
+        balance = Math.max(0, balance - pPart);
+      }
+      rowsHtml += `<tr>
+        <td>Year ${y}</td>
+        <td>${fmt(yPrin)}</td>
+        <td>${fmt(yInt)}</td>
+        <td>${fmt(balance)}</td>
+      </tr>`;
+    }
+    document.getElementById('scheduleBody').innerHTML = rowsHtml;
+  }
+
+  calculateCarEMI();
+</script>
+
+</body>
+</html>
 
