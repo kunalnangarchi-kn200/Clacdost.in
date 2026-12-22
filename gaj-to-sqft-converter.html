@@ -1,1 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaj to Square Feet Converter 2026 (100 Gaj Plot Size in Sq Ft) - CalcDost</title>
+  <meta name="description" content="Online Gaj to Square Feet (Sq Ft) Converter se 1 Gaj, 50 Gaj, 100 Gaj ya 200 Gaj plot ko exact Square Feet, Sq Meter, Bigha aur Acre mein turant convert karein bilkul free." />
+  <meta name="keywords" content="gaj to square feet, 100 gaj in square feet, 1 gaj barabar kitne square feet, sq ft to gaj converter india, plot size calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/gaj-to-square-feet-converter.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 Gaj mein kitne Square Feet (Sq Ft) hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 Gaj (1 Square Yard) barabar exact 9 Square Feet (3 ft × 3 ft) hota hai. Isliye Gaj ko Square Feet mein badalne ke liye 9 se multiply karte hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "100 Gaj ka plot kitne Square Feet ka hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "100 Gaj ka plot exact 900 Square Feet (100 × 9) ke barabar hota hai. Common dimensions 20×45 ft, 30×30 ft ya 18×50 ft ho sakti hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.02rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.75rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    td:last-child, th:last-child { text-align: right; font-weight: 600; }
+    th { background: #f8fafc; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Gaj to Square Feet Converter (Sq Yd ↔ Sq Ft)</h1>
+    <p class="subtitle">Plot ka size Gaj (Square Yard) ya Square Feet mein daalein aur turant Square Meter, Pucca Bigha aur Acre mein exact result dekhein.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabG2S" onclick="setMode('g2s')">Gaj → Square Feet</button>
+      <button type="button" class="tab-btn" id="tabS2G" onclick="setMode('s2g')">Square Feet → Gaj</button>
+    </div>
+
+    <div>
+      <label for="inputVal" id="inputLabel">Enter Area in Gaj (Sq Yard)</label>
+      <input type="number" id="inputVal" step="any" min="0" value="100" oninput="convertGaj()" />
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="setVal(50)">50</button>
+        <button type="button" class="preset-btn" onclick="setVal(100)">100</button>
+        <button type="button" class="preset-btn" onclick="setVal(150)">150</button>
+        <button type="button" class="preset-btn" onclick="setVal(200)">200</button>
+        <button type="button" class="preset-btn" onclick="setVal(250)">250</button>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="convertGaj()">Convert Plot Area</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small id="resLabel">100 Gaj in Square Feet</small>
+        <div class="total-val" id="mainOut">900 sq ft</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="otherOut">100 Gaj</span><small id="otherLbl">Area in Gaj</small></div>
+        <div class="stat-item"><span id="sqmOut">83.61 m²</span><small>Square Meter</small></div>
+        <div class="stat-item"><span id="bighaOut">0.0331 Bigha</span><small>Pucca Bigha</small></div>
+        <div class="stat-item"><span id="acreOut">0.0207 Acre</span><small>Acre</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide & Chart -->
+  <div class="card">
+    <h2>Gaj to Square Feet Conversion Formula</h2>
+    <div class="formula-box">
+      • Square Feet = Gaj × 9<br>
+      • Gaj = Square Feet ÷ 9
+    </div>
+
+    <h2>Popular Plot Sizes (Gaj to Sq Ft Chart)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Plot Size (Gaj)</th>
+          <th>Square Feet (Sq Ft)</th>
+          <th>Common Dimensions (Feet)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>50 Gaj</td><td>450 sq ft</td><td>15 × 30 ft</td></tr>
+        <tr><td>100 Gaj</td><td>900 sq ft</td><td>20 × 45 ft / 30 × 30 ft</td></tr>
+        <tr><td>150 Gaj</td><td>1,350 sq ft</td><td>30 × 45 ft</td></tr>
+        <tr><td>200 Gaj</td><td>1,800 sq ft</td><td>30 × 60 ft / 40 × 45 ft</td></tr>
+        <tr><td>250 Gaj</td><td>2,250 sq ft</td><td>45 × 50 ft</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="land-area-converter.html">Land Area Converter</a>
+      <a href="acre-to-bigha-converter.html">Acre to Bigha Converter</a>
+      <a href="construction-cost-calculator.html">Construction Cost Calculator</a>
+      <a href="tile-calculator.html">Tile Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let mode = 'g2s';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tabG2S').classList.toggle('active', m === 'g2s');
+    document.getElementById('tabS2G').classList.toggle('active', m === 's2g');
+    document.getElementById('inputLabel').innerText = m === 'g2s'
+      ? 'Enter Area in Gaj (Sq Yard)'
+      : 'Enter Area in Square Feet (sq ft)';
+    convertGaj();
+  }
+
+  function setVal(v) {
+    document.getElementById('inputVal').value = v;
+    convertGaj();
+  }
+
+  function fmt(n, dec = 2) {
+    return n.toLocaleString('en-IN', { maximumFractionDigits: dec });
+  }
+
+  function convertGaj() {
+    const val = Math.max(0, parseFloat(document.getElementById('inputVal').value) || 0);
+    let sqFt = 0;
+    let gaj = 0;
+
+    if (mode === 'g2s') {
+      gaj = val;
+      sqFt = val * 9;
+      document.getElementById('resLabel').innerText = `${fmt(gaj, 4)} Gaj in Square Feet`;
+      document.getElementById('mainOut').innerText = `${fmt(sqFt, 2)} sq ft`;
+      document.getElementById('otherOut').innerText = `${fmt(gaj, 2)} Gaj`;
+      document.getElementById('otherLbl').innerText = 'Area in Gaj';
+    } else {
+      sqFt = val;
+      gaj = val / 9;
+      document.getElementById('resLabel').innerText = `${fmt(sqFt, 4)} Sq Ft in Gaj`;
+      document.getElementById('mainOut').innerText = `${fmt(gaj, 2)} Gaj`;
+      document.getElementById('otherOut').innerText = `${fmt(sqFt, 2)} sq ft`;
+      document.getElementById('otherLbl').innerText = 'Area in Sq Ft';
+    }
+
+    const sqm = sqFt / 10.7639104;
+    const bigha = sqFt / 27225;
+    const acre = sqFt / 43560;
+
+    document.getElementById('sqmOut').innerText = `${fmt(sqm, 2)} m²`;
+    document.getElementById('bighaOut').innerText = `${fmt(bigha, 4)} Bigha`;
+    document.getElementById('acreOut').innerText = `${fmt(acre, 4)} Acre`;
+  }
+
+  convertGaj();
+</script>
+
+</body>
+</html>
 
