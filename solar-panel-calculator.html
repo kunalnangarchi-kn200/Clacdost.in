@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Panel Calculator India 2026 (System Size kW, Cost & Savings) - CalcDost</title>
+  <meta name="description" content="Online Solar Panel Calculator India se apne bijli bill ke hisab se kitne kW ka solar system chahiye, roof area, cost, payback period aur yearly savings turant calculate karein bilkul free." />
+  <meta name="keywords" content="solar panel calculator india, rooftop solar calculator, 3kw solar system cost savings, ghar ke liye kitna kw solar chahiye in hindi, solar electricity savings calculator" />
+  <link rel="canonical" href="https://clacdost.in/solar-panel-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ghar ke liye kitne kW ka Solar Panel system chahiye?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "India mein 1 kW solar system average lagbhag 4 se 4.5 units (kWh) per day (yaani ~120–135 units per month) generate karta hai. Agar aapka mahine ka bill 350–400 units hai, toh aam taur par 3 kW on-grid solar system upyukt maana jaata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 kW Solar Panel lagane ke liye chhat par kitni jagah (roof area) chahiye?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "High-efficiency mono-crystalline panels (500W–550W) ke liye aam taur par lagbhag 80 se 100 sq ft shadow-free roof area per kW ki zaroorat hoti hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--amber); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .g-col { color: var(--green); }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.88rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Solar Panel Calculator India (kW Size, Cost & Savings)</h1>
+    <p class="subtitle">Apna monthly bijli bill aur unit rate daal kar jaanein ki aapko kitne kW ka rooftop solar system lagwana chahiye, kitni jagah lagegi aur kitni bachat hogi.</p>
+
+    <div class="grid">
+      <div>
+        <label for="monthlyBill">Monthly Electricity Bill (₹)</label>
+        <input type="number" id="monthlyBill" min="200" step="100" value="3000" oninput="calcSolar()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setBill(1500)">₹1,500</button>
+          <button type="button" class="preset-btn" onclick="setBill(3000)">₹3,000</button>
+          <button type="button" class="preset-btn" onclick="setBill(5000)">₹5,000</button>
+          <button type="button" class="preset-btn" onclick="setBill(10000)">₹10,000</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="unitRate">Electricity Rate (₹ / Unit)</label>
+        <input type="number" id="unitRate" min="1" step="0.25" value="8" oninput="calcSolar()" />
+      </div>
+
+      <div>
+        <label for="genPerKw">Daily Generation per kW (Units)</label>
+        <select id="genPerKw" onchange="calcSolar()">
+          <option value="4.5">High Sun Area — Rajasthan / Gujarat (~4.5 u/day)</option>
+          <option value="4.0" selected>Average India (~4.0 u/day)</option>
+          <option value="3.5">Moderate / Cloudy Area (~3.5 u/day)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="costPerKw">Est. System Cost (₹ / kW)</label>
+        <input type="number" id="costPerKw" min="20000" step="1000" value="55000" oninput="calcSolar()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcSolar()">Calculate Solar System & Savings</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Recommended Rooftop Solar System Size</small>
+        <div class="total-val" id="kwOut">3 kW</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="roofOut">270 sq ft</span><small>Approx. Roof Area Needed</small></div>
+        <div class="stat-item"><span id="panelsOut">6 Panels</span><small>Est. Panels (550W each)</small></div>
+        <div class="stat-item"><span class="g-col" id="yearSaveOut">₹34,560/yr</span><small>Est. Annual Savings</small></div>
+        <div class="stat-item"><span id="paybackOut">4.8 Years</span><small>Est. Payback Period</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Rooftop Solar Estimate Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      • Monthly Units = Monthly Bill ÷ Rate per Unit<br>
+      • Required kW = Monthly Units ÷ (Daily Gen per kW × 30)<br>
+      • Roof Area ≈ System Size (kW) × 90 sq ft<br>
+      • Payback Period = Est. System Cost ÷ Annual Savings
+    </div>
+    <ul>
+      <li><strong>Subsidy & Final Cost:</strong> Yeh calculator system cost bina govt subsidy ke dikhata hai. Residential on-grid solar subsidy rules aur DISCOM net-metering charges alag-alag states mein badal sakte hain—local authorized vendor se final quotation zaroor lein.</li>
+      <li><strong>Disclaimer:</strong> Actual solar generation weather, panel tilt, shadow aur cleaning par nirbhar karta hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="electricity-bill-calculator.html">Electricity Bill Calculator</a>
+      <a href="ac-power-consumption-calculator.html">AC Power Consumption</a>
+      <a href="construction-cost-calculator.html">Construction Cost Calculator</a>
+      <a href="roi-calculator.html">ROI Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setBill(v) {
+    document.getElementById('monthlyBill').value = v;
+    calcSolar();
+  }
+
+  function calcSolar() {
+    const bill = Math.max(0, parseFloat(document.getElementById('monthlyBill').value) || 0);
+    const rate = Math.max(1, parseFloat(document.getElementById('unitRate').value) || 8);
+    const genPerKw = parseFloat(document.getElementById('genPerKw').value) || 4.0;
+    const costPerKw = Math.max(0, parseFloat(document.getElementById('costPerKw').value) || 55000);
+
+    const monthlyUnits = bill / rate;
+    const rawKw = monthlyUnits / (genPerKw * 30);
+    const recKw = Math.max(1, Math.ceil(rawKw));
+
+    const roofArea = recKw * 90;
+    const panels550 = Math.ceil((recKw * 1000) / 550);
+    const yearlyGen = recKw * genPerKw * 30 * 12;
+    const annualSavings = yearlyGen * rate;
+    const estCost = recKw * costPerKw;
+    const payback = annualSavings > 0 ? (estCost / annualSavings) : 0;
+
+    document.getElementById('kwOut').innerText = recKw + ' kW';
+    document.getElementById('roofOut').innerText = roofArea.toLocaleString('en-IN') + ' sq ft';
+    document.getElementById('panelsOut').innerText = panels550 + ' Panels';
+    document.getElementById('yearSaveOut').innerText = '₹' + Math.round(annualSavings).toLocaleString('en-IN') + '/yr';
+    document.getElementById('paybackOut').innerText = payback.toFixed(1) + ' Years';
+  }
+
+  calcSolar();
+</script>
+
+</body>
+</html>
 
