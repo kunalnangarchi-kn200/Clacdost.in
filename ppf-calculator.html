@@ -1,1 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPF Calculator India 2026 (Public Provident Fund 15-Year Maturity) - CalcDost</title>
+  <meta name="description" content="PPF Calculator India se 15, 20 aur 25 saal ka Public Provident Fund interest aur maturity amount calculate karein. 7.1% interest rate, EEE tax benefit aur year-by-year table." />
+  <meta name="keywords" content="ppf calculator, ppf calculator india 2026, post office ppf calculator, public provident fund interest calculator, 1.5 lakh per year ppf for 15 years" />
+  <link rel="canonical" href="https://clacdost.in/ppf-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "PPF (Public Provident Fund) mein saal mein minimum aur maximum kitna paisa jama kar sakte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PPF account mein ek financial year mein minimum ₹500 aur maximum ₹1,50,000 jama kiye ja sakte hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "15 saal tak har saal ₹1.5 Lakh PPF mein jama karne par kitna maturity amount milta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "7.1% annual interest rate (yearly compounding) ke hisab se 15 saal mein aapka total investment ₹22,50,000 hoga aur maturity value lagbhag ₹40,68,209 banegi."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: var(--green); overflow: hidden; display: flex; }
+    .bar-invested { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>PPF Calculator India (Public Provident Fund)</h1>
+    <p class="subtitle">15, 20 aur 25 saal ke PPF investment ka exact interest aur tax-free maturity amount calculate karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="yearlyInv">Yearly Investment (₹ / Year)</label>
+        <input type="number" id="yearlyInv" min="500" max="150000" value="150000" oninput="calculatePPF()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setInv(50000)">₹50,000</button>
+          <button type="button" class="preset-btn" onclick="setInv(100000)">₹1 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setInv(150000)">₹1.5 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="tenure">Time Period (Years)</label>
+        <select id="tenure" onchange="calculatePPF()">
+          <option value="15" selected>15 Years (Standard Lock-in)</option>
+          <option value="20">20 Years (1st 5-Yr Extension)</option>
+          <option value="25">25 Years (2nd 5-Yr Extension)</option>
+          <option value="30">30 Years (3rd 5-Yr Extension)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.1" value="7.1" oninput="calculatePPF()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculatePPF()">Calculate PPF Maturity</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Tax-Free Maturity Value (Estimated)</small>
+        <div class="total-val" id="maturityOut">₹40,68,209</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="invOut">₹22,50,000</span><small>Total Invested</small></div>
+        <div class="stat-item"><span id="intOut">₹18,18,209</span><small>Total Interest Earned</small></div>
+        <div class="stat-item"><span id="multOut">1.81x</span><small>Wealth Multiplier</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-invested" id="invBar" style="width:55%"></div></div>
+        <div class="bar-legend">
+          <span id="invPct">🔵 Invested: 55%</span>
+          <span id="intPct">🟢 Interest: 45%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year-by-year growth table -->
+  <div class="card">
+    <h2>Year-By-Year PPF Balance Table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Deposit This Year</th>
+            <th>Interest Earned</th>
+            <th>Closing Balance (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="ppfTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>PPF (Public Provident Fund) ke Mukhya Niyam</h2>
+    <ul>
+      <li><strong>Lock-in Period:</strong> PPF ka maturity period <strong>15 saal</strong> hota hai, jise baad mein 5-5 saal ke blocks mein aage badhaya ja sakta hai.</li>
+      <li><strong>Investment Limit:</strong> Har financial year mein minimum <strong>₹500</strong> aur maximum <strong>₹1,50,000</strong> jama kiye ja sakte hain.</li>
+      <li><strong>EEE Tax Benefit:</strong> Old Tax Regime mein PPF investment par Section 80C deduction milta hai, aur iska interest aur maturity amount poori tarah tax-free hote hain.</li>
+      <li><strong>Interest Rate:</strong> Sarkar har quarter mein PPF ka interest rate review karti hai (standard rate ~7.1% p.a. raha hai, jise aap upar box mein apne hisab se badal sakte hain).</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="epf-calculator.html">EPF / PF Calculator</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+      <a href="rd-calculator.html">RD Calculator</a>
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setInv(v) { document.getElementById('yearlyInv').value = v; calculatePPF(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculatePPF() {
+    let annualDeposit = parseFloat(document.getElementById('yearlyInv').value) || 0;
+    if (annualDeposit > 150000) annualDeposit = 150000;
+    const years = parseInt(document.getElementById('tenure').value, 10) || 15;
+    const rate = parseFloat(document.getElementById('rate').value) || 0;
+    const r = rate / 100;
+
+    if (annualDeposit <= 0) return;
+
+    let balance = 0;
+    let totalInvested = 0;
+    let rowsHtml = '';
+
+    for (let y = 1; y <= years; y++) {
+      totalInvested += annualDeposit;
+      const interest = (balance + annualDeposit) * r;
+      balance = balance + annualDeposit + interest;
+
+      rowsHtml += `<tr>
+        <td>Year ${y}</td>
+        <td>${fmt(annualDeposit)}</td>
+        <td>${fmt(interest)}</td>
+        <td>${fmt(balance)}</td>
+      </tr>`;
+    }
+
+    const totalInt = balance - totalInvested;
+    document.getElementById('maturityOut').innerText = fmt(balance);
+    document.getElementById('invOut').innerText = fmt(totalInvested);
+    document.getElementById('intOut').innerText = fmt(totalInt);
+    document.getElementById('multOut').innerText = (balance / totalInvested).toFixed(2) + 'x';
+
+    const invPct = Math.round((totalInvested / balance) * 100);
+    const intPct = 100 - invPct;
+    document.getElementById('invBar').style.width = invPct + '%';
+    document.getElementById('invPct').innerText = `🔵 Invested: ${invPct}%`;
+    document.getElementById('intPct').innerText = `🟢 Interest: ${intPct}%`;
+
+    document.getElementById('ppfTableBody').innerHTML = rowsHtml;
+  }
+
+  calculatePPF();
+</script>
+
+</body>
+</html>
 
