@@ -1,1 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMR & Daily Calorie Calculator 2026 (Weight Loss & Gain) - CalcDost</title>
+  <meta name="description" content="Online BMR aur Calorie Calculator se apni daily calorie requirement (Maintenance, Weight Loss, Weight Gain) calculate karein bilkul free. Hindi & English guide." />
+  <meta name="keywords" content="bmr calculator, calorie calculator india, daily calorie needs calculator, weight loss calorie calculator in hindi, tdee calculator" />
+  <link rel="canonical" href="https://clacdost.in/bmr-calorie-calculator.html" />
 
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "BMR (Basal Metabolic Rate) kya hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BMR woh minimum calories hain jo aapke sharir ko aaram (rest) ki avastha mein zinda rehne (saans lene, heart beat, body temperature maintain karne) ke liye har roz chahiye hoti hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Weight loss karne ke liye kitni calories kam karni chahiye?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aam taur par apni daily maintenance calories (TDEE) se lagbhag 500 kcal kam khane se hafte mein karib 0.5 kg safe weight loss ho sakta hai. Kisi bhi strict diet se pehle doctor ya nutritionist ki salah lein."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.1rem; font-weight: 800; color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .stat-item small { color: var(--muted); font-size: 0.78rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.88rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>BMR & Daily Calorie Calculator (TDEE)</h1>
+    <p class="subtitle">Apni Age, Gender, Weight, Height aur Activity Level daal kar jaanein ki aapko roz kitni calories ki zaroorat hai.</p>
+
+    <div class="grid">
+      <div>
+        <label for="gender">Gender</label>
+        <select id="gender" onchange="calcBMR()">
+          <option value="male" selected>Male (Purush)</option>
+          <option value="female">Female (Mahila)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="age">Age (Years)</label>
+        <input type="number" id="age" min="15" max="100" value="25" oninput="calcBMR()" />
+      </div>
+
+      <div>
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" step="0.5" min="30" max="250" value="70" oninput="calcBMR()" />
+      </div>
+
+      <div>
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" min="100" max="250" value="175" oninput="calcBMR()" />
+      </div>
+
+      <div style="grid-column: 1 / -1;">
+        <label for="activity">Daily Activity Level</label>
+        <select id="activity" onchange="calcBMR()">
+          <option value="1.2">Sedentary (Desk job, kam ya koi exercise nahi)</option>
+          <option value="1.375" selected>Lightly Active (Hafte mein 1–3 din halki exercise)</option>
+          <option value="1.55">Moderately Active (Hafte mein 3–5 din exercise)</option>
+          <option value="1.725">Very Active (Hafte mein 6–7 din hard exercise)</option>
+          <option value="1.9">Extra Active (Heavy physical job ya athlete)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcBMR()">Calculate BMR & Calories</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Maintenance Calories (TDEE — Weight Same Rakhne Ke Liye)</small>
+        <div class="total-val" id="tdeeOut">2,300 kcal/day</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="bmrOut">1,674 kcal</span><small>Basal Metabolic Rate (BMR)</small></div>
+        <div class="stat-item"><span id="lossOut">1,800 kcal</span><small>Weight Loss (−500 kcal)</small></div>
+        <div class="stat-item"><span id="gainOut">2,800 kcal</span><small>Weight Gain (+500 kcal)</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>BMR aur TDEE Kaise Calculate Hota Hai?</h2>
+    <p>Yeh calculator internationally popular <strong>Mifflin-St Jeor Equation</strong> use karta hai:</p>
+    <div class="formula-box">
+      • Male: BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) + 5<br>
+      • Female: BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) − 161<br>
+      • TDEE = BMR × Activity Multiplier
+    </div>
+    <p><em>Note:</em> Yeh ek general estimation tool hai. Kisi bhi medical condition ya extreme weight goal ke liye qualified doctor ya dietitian se salah zaroor lein.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="bmi-calculator.html">BMI Calculator</a>
+      <a href="water-intake-calculator.html">Daily Water Intake</a>
+      <a href="ideal-weight-calculator.html">Ideal Weight Calculator</a>
+      <a href="age-calculator.html">Age Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function fmt(num) {
+    return Math.round(num).toLocaleString('en-IN') + ' kcal';
+  }
+
+  function calcBMR() {
+    const gender = document.getElementById('gender').value;
+    const age = parseFloat(document.getElementById('age').value) || 25;
+    const weight = parseFloat(document.getElementById('weight').value) || 70;
+    const height = parseFloat(document.getElementById('height').value) || 175;
+    const act = parseFloat(document.getElementById('activity').value) || 1.375;
+
+    let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+    bmr = gender === 'male' ? bmr + 5 : bmr - 161;
+
+    const tdee = bmr * act;
+    const loss = Math.max(1200, tdee - 500);
+    const gain = tdee + 500;
+
+    document.getElementById('tdeeOut').innerText = fmt(tdee) + '/day';
+    document.getElementById('bmrOut').innerText = fmt(bmr);
+    document.getElementById('lossOut').innerText = fmt(loss);
+    document.getElementById('gainOut').innerText = fmt(gain);
+  }
+
+  calcBMR();
+</script>
+
+</body>
+</html>
