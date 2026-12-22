@@ -1,1 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retirement Calculator India 2026 (Corpus & Monthly SIP Planner) - CalcDost</title>
+  <meta name="description" content="Online Retirement Calculator India se jaanein ki aapko retirement ke liye kitna corpus (fund) chahiye aur aaj se kitni monthly SIP karni hogi. Inflation adjusted Hindi & English guide." />
+  <meta name="keywords" content="retirement calculator india, retirement corpus calculator, retirement planning sip calculator, retirement ke liye kitna paisa chahiye in hindi, inflation adjusted retirement calculator" />
+  <link rel="canonical" href="https://clacdost.in/retirement-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Retirement ke liye kitna corpus (fund) chahiye kaise calculate karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pehle aapke aaj ke monthly expenses ko inflation rate se retirement age tak badhakar dekha jaata hai. Phir retirement ke baad ke saalon (life expectancy tak) ke liye post-retirement return aur inflation ko dhyan mein rakhkar zaroori total corpus nikaala jaata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Retirement planning mein inflation (mehangai) kyun zaroori hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Agar aaj aapka mahine ka kharch ₹40,000 hai aur average inflation 6% rehta hai, toh 25–30 saal baad wahi lifestyle jeene ke liye aapko lagbhag ₹1.7 lakh se ₹2.3 lakh mahine chahiye ho sakte hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --purple: #7c3aed;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.1rem; font-weight: 800; color: var(--purple); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 550px) { .stats { grid-template-columns: 1fr; } }
+    .stat-item { background: #fff; padding: 12px 10px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.08rem; font-weight: 800; }
+    .stat-item small { color: var(--muted); font-size: 0.78rem; }
+    .g-col { color: var(--green); }
+    .p-col { color: var(--primary); }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.88rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Retirement Calculator India (Corpus & SIP Planner)</h1>
+    <p class="subtitle">Apni age, aaj ka monthly kharch, inflation aur expected return daal kar jaanein ki aapko retirement par kitna corpus chahiye aur aaj se kitni monthly SIP karni hogi.</p>
+
+    <div class="grid">
+      <div>
+        <label for="currentAge">Current Age (Years)</label>
+        <input type="number" id="currentAge" min="18" max="75" value="25" oninput="calcRetirement()" />
+      </div>
+
+      <div>
+        <label for="retireAge">Target Retirement Age</label>
+        <input type="number" id="retireAge" min="30" max="85" value="60" oninput="calcRetirement()" />
+      </div>
+
+      <div>
+        <label for="lifeExp">Life Expectancy (Years)</label>
+        <input type="number" id="lifeExp" min="60" max="105" value="85" oninput="calcRetirement()" />
+      </div>
+
+      <div>
+        <label for="monthlyExp">Current Monthly Expenses (₹)</label>
+        <input type="number" id="monthlyExp" min="1000" step="1000" value="30000" oninput="calcRetirement()" />
+      </div>
+
+      <div>
+        <label for="inflation">Expected Inflation Rate (% / yr)</label>
+        <input type="number" id="inflation" min="0" max="15" step="0.5" value="6" oninput="calcRetirement()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('inflation', 5)">5%</button>
+          <button type="button" class="preset-btn" onclick="setVal('inflation', 6)">6%</button>
+          <button type="button" class="preset-btn" onclick="setVal('inflation', 7)">7%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="preReturn">Pre-Retirement Return (% / yr)</label>
+        <input type="number" id="preReturn" min="1" max="25" step="0.5" value="12" oninput="calcRetirement()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('preReturn', 10)">10%</button>
+          <button type="button" class="preset-btn" onclick="setVal('preReturn', 12)">12%</button>
+          <button type="button" class="preset-btn" onclick="setVal('preReturn', 14)">14%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="postReturn">Post-Retirement Return (% / yr)</label>
+        <input type="number" id="postReturn" min="1" max="15" step="0.5" value="8" oninput="calcRetirement()" />
+      </div>
+
+      <div>
+        <label for="existing">Existing Retirement Savings (₹)</label>
+        <input type="number" id="existing" min="0" step="10000" value="0" oninput="calcRetirement()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcRetirement()">Calculate Retirement Plan</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Estimated Retirement Corpus Needed (at Age <span id="retAgeLbl">60</span>)</small>
+        <div class="total-val" id="corpusOut">₹0</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span class="p-col" id="futureExpOut">₹0/mo</span><small>Monthly Expense at Retirement</small></div>
+        <div class="stat-item"><span class="g-col" id="sipOut">₹0/mo</span><small>Monthly SIP Needed Today</small></div>
+        <div class="stat-item"><span id="yearsLeftOut">35 Years</span><small>Time Left to Invest</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Retirement Corpus Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      • Future Monthly Expense = Current Expense × (1 + Inflation)^YearsToRetire<br>
+      • Real Return (Post-Retirement) = ((1 + PostReturn) / (1 + Inflation)) − 1<br>
+      • Required Corpus = Inflation-Adjusted Annuity over Retirement Years
+    </div>
+    <ul>
+      <li><strong>Jaldi Shuru Karne ka Fayda:</strong> Agar aap 25 ki umar mein SIP shuru karte hain toh compounding ki wajah se aapko 40 ki umar mein shuru karne walon ke mukable kaafi kam monthly investment karna padta hai.</li>
+      <li><strong>Disclaimer:</strong> Yeh calculator sirf planning estimate aur educational purpose ke liye hai. Actual returns, inflation aur healthcare expenses alag ho sakte hain—investment decisions se pehle SEBI-registered financial advisor se salah lein.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="inflation-calculator.html">Inflation Calculator</a>
+      <a href="fd-calculator.html">FD Calculator</a>
+      <a href="compound-interest-calculator.html">Compound Interest</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setVal(id, v) {
+    document.getElementById(id).value = v;
+    calcRetirement();
+  }
+
+  function fmtINR(n) {
+    if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+    if (n >= 100000) return '₹' + (n / 100000).toFixed(2) + ' L';
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function calcRetirement() {
+    const curAge = parseFloat(document.getElementById('currentAge').value) || 25;
+    const retAge = Math.max(curAge + 1, parseFloat(document.getElementById('retireAge').value) || 60);
+    const lifeExp = Math.max(retAge + 1, parseFloat(document.getElementById('lifeExp').value) || 85);
+    const monthlyExp = Math.max(0, parseFloat(document.getElementById('monthlyExp').value) || 0);
+    const inf = Math.max(0, parseFloat(document.getElementById('inflation').value) || 0) / 100;
+    const preR = Math.max(0.1, parseFloat(document.getElementById('preReturn').value) || 12) / 100;
+    const postR = Math.max(0.1, parseFloat(document.getElementById('postReturn').value) || 8) / 100;
+    const existing = Math.max(0, parseFloat(document.getElementById('existing').value) || 0);
+
+    const yearsToRetire = retAge - curAge;
+    const retYears = lifeExp - retAge;
+
+    // Monthly expense at retirement age
+    const futureMonthlyExp = monthlyExp * Math.pow(1 + inf, yearsToRetire);
+    const futureAnnualExp = futureMonthlyExp * 12;
+
+    // Real annual rate of return post-retirement
+    const realAnnualRate = ((1 + postR) / (1 + inf)) - 1;
+    let corpusNeeded = 0;
+
+    if (Math.abs(realAnnualRate) < 0.0001) {
+      corpusNeeded = futureAnnualExp * retYears;
+    } else {
+      corpusNeeded = futureAnnualExp * ((1 - Math.pow(1 + realAnnualRate, -retYears)) / realAnnualRate) * (1 + realAnnualRate);
+    }
+
+    // Future value of existing savings
+    const fvExisting = existing * Math.pow(1 + preR, yearsToRetire);
+    const shortfall = Math.max(0, corpusNeeded - fvExisting);
+
+    // Monthly SIP needed
+    const months = yearsToRetire * 12;
+    const mRate = preR / 12;
+    const sipNeeded = shortfall > 0
+      ? shortfall / (((Math.pow(1 + mRate, months) - 1) / mRate) * (1 + mRate))
+      : 0;
+
+    document.getElementById('retAgeLbl').innerText = retAge;
+    document.getElementById('corpusOut').innerText = fmtINR(corpusNeeded);
+    document.getElementById('futureExpOut').innerText = '₹' + Math.round(futureMonthlyExp).toLocaleString('en-IN') + '/mo';
+    document.getElementById('sipOut').innerText = '₹' + Math.round(sipNeeded).toLocaleString('en-IN') + '/mo';
+    document.getElementById('yearsLeftOut').innerText = yearsToRetire + ' Years';
+  }
+
+  calcRetirement();
+</script>
+
+</body>
+</html>
 
