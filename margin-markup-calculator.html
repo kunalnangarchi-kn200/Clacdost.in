@@ -1,1 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Margin & Markup Calculator India 2026 (Profit % & Selling Price) - CalcDost</title>
+  <meta name="description" content="Online Margin & Markup Calculator se apna Gross Profit, Profit Margin %, Markup % aur sahi Selling Price turant calculate karein. Hindi & English guide ke saath bilkul free." />
+  <meta name="keywords" content="margin calculator, markup calculator, margin vs markup calculator india, profit margin kaise nikale in hindi, selling price calculator" />
+  <link rel="canonical" href="https://clacdost.in/margin-markup-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Profit Margin aur Markup mein kya antar hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Margin Selling Price ke percentage ke roop mein profit dikhata hai: Margin % = (Profit / Selling Price) × 100. Wahin Markup Cost Price ke percentage ke roop mein profit dikhata hai: Markup % = (Profit / Cost Price) × 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Agar Cost ₹100 hai aur Selling Price ₹125 hai, toh Margin aur Markup kitna hoga?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yahan Profit ₹25 hai. Markup = (25 / 100) × 100 = 25%, jabki Profit Margin = (25 / 125) × 100 = 20% hoga."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --purple: #7c3aed;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.1rem; font-weight: 800; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .m-col { color: var(--primary); }
+    .mk-col { color: var(--purple); }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: center; }
+    th { background: #f8fafc; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Margin & Markup Calculator (Profit & Selling Price)</h1>
+    <p class="subtitle">Apni Cost Price aur Selling Price (ya Target Margin/Markup %) daal kar exact Gross Profit, Margin % aur Markup % turant nikaalein.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabSP" onclick="setMode('sp')">Find Margin & Markup</button>
+      <button type="button" class="tab-btn" id="tabTarget" onclick="setMode('target')">Find Selling Price</button>
+    </div>
+
+    <!-- Mode 1: Find Margin & Markup -->
+    <div id="modeSP" class="grid">
+      <div>
+        <label for="cost1">Cost Price / Khareed (₹)</label>
+        <input type="number" id="cost1" min="0" step="0.01" value="100" oninput="calcMM()" />
+      </div>
+      <div>
+        <label for="sell1">Selling Price / Bikri (₹)</label>
+        <input type="number" id="sell1" min="0" step="0.01" value="125" oninput="calcMM()" />
+      </div>
+    </div>
+
+    <!-- Mode 2: Find Selling Price -->
+    <div id="modeTarget" class="grid" style="display:none;">
+      <div>
+        <label for="cost2">Cost Price / Khareed (₹)</label>
+        <input type="number" id="cost2" min="0" step="0.01" value="100" oninput="calcMM()" />
+      </div>
+      <div>
+        <label for="targetType">Calculate Using</label>
+        <select id="targetType" onchange="calcMM()">
+          <option value="margin" selected>Desired Margin %</option>
+          <option value="markup">Desired Markup %</option>
+        </select>
+      </div>
+      <div>
+        <label for="targetPct">Target Percentage (%)</label>
+        <input type="number" id="targetPct" min="0" max="99.9" step="0.1" value="20" oninput="calcMM()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcMM()">Calculate Profit, Margin & Markup</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small id="mainLbl">Gross Profit (Munafa)</small>
+        <div class="total-val" id="mainOut">₹25.00</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span class="m-col" id="marginOut">20.00%</span><small>Profit Margin (%)</small></div>
+        <div class="stat-item"><span class="mk-col" id="markupOut">25.00%</span><small>Markup (%)</small></div>
+        <div class="stat-item"><span id="spOut">₹125.00</span><small>Selling Price</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide & Comparison Table -->
+  <div class="card">
+    <h2>Margin aur Markup Formula</h2>
+    <div class="formula-box">
+      • Profit = Selling Price − Cost Price<br>
+      • Margin (%) = (Profit ÷ Selling Price) × 100<br>
+      • Markup (%) = (Profit ÷ Cost Price) × 100
+    </div>
+
+    <h2>Quick Margin vs Markup Chart</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Margin (%)</th>
+          <th>Equivalent Markup (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>10%</td><td>11.11%</td></tr>
+        <tr><td>20%</td><td>25.00%</td></tr>
+        <tr><td>25%</td><td>33.33%</td></tr>
+        <tr><td>30%</td><td>42.86%</td></tr>
+        <tr><td>50%</td><td>100.00%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="invoice-gst-calculator.html">Invoice GST Calculator</a>
+      <a href="discount-calculator.html">Discount Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="inflation-calculator.html">Inflation Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let mode = 'sp';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tabSP').classList.toggle('active', m === 'sp');
+    document.getElementById('tabTarget').classList.toggle('active', m === 'target');
+    document.getElementById('modeSP').style.display = m === 'sp' ? 'grid' : 'none';
+    document.getElementById('modeTarget').style.display = m === 'target' ? 'grid' : 'none';
+    calcMM();
+  }
+
+  function fmt(n) {
+    return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calcMM() {
+    let cost = 0, sp = 0, profit = 0, margin = 0, markup = 0;
+
+    if (mode === 'sp') {
+      cost = Math.max(0, parseFloat(document.getElementById('cost1').value) || 0);
+      sp = Math.max(0, parseFloat(document.getElementById('sell1').value) || 0);
+      profit = sp - cost;
+      margin = sp > 0 ? (profit / sp) * 100 : 0;
+      markup = cost > 0 ? (profit / cost) * 100 : 0;
+
+      document.getElementById('mainLbl').innerText = 'Gross Profit (Munafa)';
+      document.getElementById('mainOut').innerText = fmt(profit);
+    } else {
+      cost = Math.max(0, parseFloat(document.getElementById('cost2').value) || 0);
+      const tType = document.getElementById('targetType').value;
+      const tPct = Math.max(0, parseFloat(document.getElementById('targetPct').value) || 0);
+
+      if (tType === 'margin') {
+        const clamped = Math.min(99.9, tPct);
+        sp = cost / (1 - clamped / 100);
+      } else {
+        sp = cost * (1 + tPct / 100);
+      }
+
+      profit = sp - cost;
+      margin = sp > 0 ? (profit / sp) * 100 : 0;
+      markup = cost > 0 ? (profit / cost) * 100 : 0;
+
+      document.getElementById('mainLbl').innerText = 'Recommended Selling Price';
+      document.getElementById('mainOut').innerText = fmt(sp);
+    }
+
+    document.getElementById('marginOut').innerText = margin.toFixed(2) + '%';
+    document.getElementById('markupOut').innerText = markup.toFixed(2) + '%';
+    document.getElementById('spOut').innerText = fmt(sp);
+  }
+
+  calcMM();
+</script>
+
+</body>
+</html>
 
