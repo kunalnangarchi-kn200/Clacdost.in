@@ -1,1 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC Power Consumption Calculator India 2026 (Units & Monthly Bill) - CalcDost</title>
+  <meta name="description" content="Online AC Power Consumption Calculator India se apne 1 Ton, 1.5 Ton ya 2 Ton (3-Star / 5-Star Inverter) AC ka daily aur monthly bijli bill (units kWh aur ₹) turant calculate karein bilkul free." />
+  <meta name="keywords" content="ac power consumption calculator, 1.5 ton ac bijli bill calculator, ac units per hour india, inverter ac electricity cost calculator in hindi, 3 star vs 5 star ac bill" />
+  <link rel="canonical" href="https://clacdost.in/ac-power-consumption-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1.5 Ton AC 1 ghante mein kitne unit bijli khata hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ek standard 1.5 Ton 3-Star AC aam taur par lagbhag 1.2 se 1.5 unit (kWh) per hour bijli kharch karta hai. Wahin 5-Star Inverter AC room thanda hone ke baad compressor speed kam karke lagbhag 0.7 se 1.0 unit per hour le sakta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AC ka monthly bijli bill kaise calculate karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: Monthly Units (kWh) = (AC Power in Watts x Daily Running Hours x Days in Month x Load Factor) / 1000. Phir Monthly Units ko apne area ke per-unit bijli rate se multiply karke estimate bill nikaal sakte hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --cyan: #0891b2;
+      --green: #10b981;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .presets-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .preset-btn:hover { background: #dbeafe; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--amber); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .tip-box { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #ecfeff; border: 1px solid #a5f3fc; color: #155e75; font-size: 0.9rem; font-weight: 600; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>AC Power Consumption Calculator India</h1>
+    <p class="subtitle">Apne 1 Ton, 1.5 Ton ya 2 Ton AC ki Wattage, Star Rating (Inverter / Non-Inverter), Daily Hours aur Bijli Rate daal kar monthly units aur bill estimate karein.</p>
+
+    <div class="presets-top">
+      <button type="button" class="preset-btn" onclick="setAC(950, 0.70)">1 Ton 5★ Inverter (~950W)</button>
+      <button type="button" class="preset-btn" onclick="setAC(1450, 0.75)">1.5 Ton 5★ Inverter (~1450W)</button>
+      <button type="button" class="preset-btn" onclick="setAC(1600, 0.85)">1.5 Ton 3★ (~1600W)</button>
+      <button type="button" class="preset-btn" onclick="setAC(2100, 0.85)">2 Ton Split (~2100W)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="watts">AC Rated Power (Watts)</label>
+        <input type="number" id="watts" min="300" max="5000" value="1450" oninput="calcAC()" />
+      </div>
+
+      <div>
+        <label for="acType">Compressor Load Factor</label>
+        <select id="acType" onchange="calcAC()">
+          <option value="0.70">Inverter AC — Moderate Room (~70% load)</option>
+          <option value="0.75" selected>Inverter AC — Hot Summer (~75% load)</option>
+          <option value="0.85">Fixed-Speed / Non-Inverter (~85% load)</option>
+          <option value="1.00">Full Continuous Load (100%)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="hours">Daily Usage (Hours / Day)</label>
+        <input type="number" id="hours" min="0.5" max="24" step="0.5" value="8" oninput="calcAC()" />
+      </div>
+
+      <div>
+        <label for="days">Days per Month</label>
+        <input type="number" id="days" min="1" max="31" value="30" oninput="calcAC()" />
+      </div>
+
+      <div>
+        <label for="rate">Electricity Rate (₹ / Unit)</label>
+        <input type="number" id="rate" min="1" step="0.25" value="8" oninput="calcAC()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcAC()">Calculate AC Electricity Bill</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Estimated Monthly AC Electricity Bill</small>
+        <div class="total-val" id="monthBillOut">₹2,088</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="monthUnitsOut">261.0 Units</span><small>Monthly Consumption</small></div>
+        <div class="stat-item"><span id="dailyBillOut">₹69.60</span><small>Cost per Day</small></div>
+        <div class="stat-item"><span id="hourlyUnitsOut">1.09 Units</span><small>Avg. Units / Hour</small></div>
+      </div>
+
+      <div class="tip-box" id="tipBox">
+        💡 AC ko 24°C–26°C par chalane aur ceiling fan saath use karne se bijli bill mein lagbhag 15%–25% tak ki bachat ho sakti hai.
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>AC ka Bijli Bill Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      • Avg. Units / Hour = (Rated Watts × Load Factor) ÷ 1000<br>
+      • Monthly Units (kWh) = Avg. Units / Hour × Daily Hours × Days<br>
+      • Monthly Bill (₹) = Monthly Units × Rate per Unit (₹)
+    </div>
+    <ul>
+      <li><strong>Compressor Cut-off & Inverter Mode:</strong> AC hamesha 100% wattage par nahi chalta. Room temperature set point par pahunchne ke baad compressor slow (inverter) ya cut-off (fixed-speed) ho jaata hai, isliye Load Factor (70%–85%) use kiya jaata hai.</li>
+      <li><strong>Garmi ka Asar:</strong> Rajasthan aur North India ki tez garmi (42°C–46°C) mein compressor ko zyada mehnat karni padti hai, jisse actual consumption thoda badh sakta hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="electricity-bill-calculator.html">Electricity Bill Calculator</a>
+      <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a>
+      <a href="mileage-calculator.html">Mileage Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setAC(watts, loadFactor) {
+    document.getElementById('watts').value = watts;
+    document.getElementById('acType').value = loadFactor.toFixed(2);
+    calcAC();
+  }
+
+  function calcAC() {
+    const watts = Math.max(100, parseFloat(document.getElementById('watts').value) || 0);
+    const loadFactor = parseFloat(document.getElementById('acType').value) || 0.75;
+    const hours = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
+    const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 30);
+    const rate = Math.max(0, parseFloat(document.getElementById('rate').value) || 0);
+
+    const hourlyUnits = (watts * loadFactor) / 1000;
+    const dailyUnits = hourlyUnits * hours;
+    const monthlyUnits = dailyUnits * days;
+    const dailyBill = dailyUnits * rate;
+    const monthlyBill = monthlyUnits * rate;
+
+    document.getElementById('monthBillOut').innerText = '₹' + Math.round(monthlyBill).toLocaleString('en-IN');
+    document.getElementById('monthUnitsOut').innerText = monthlyUnits.toFixed(1) + ' Units';
+    document.getElementById('dailyBillOut').innerText = '₹' + dailyBill.toFixed(2);
+    document.getElementById('hourlyUnitsOut').innerText = hourlyUnits.toFixed(2) + ' Units';
+  }
+
+  calcAC();
+</script>
+
+</body>
+</html>
 
