@@ -1,1 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electricity Bill Calculator India 2026 (Unit & Appliance Cost) - CalcDost</title>
+  <meta name="description" content="Online Electricity Bill Calculator se apne ghar ya dukaan ka bijli bill units (kWh), meter reading ya appliance wattage ke hisab se turant calculate karein bilkul free. Hindi & English guide." />
+  <meta name="keywords" content="electricity bill calculator, bijli bill calculator india, unit to rupees calculator, ac electricity consumption calculator, bijli ka bill kaise nikale in hindi" />
+  <link rel="canonical" href="https://clacdost.in/electricity-bill-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 Unit (kWh) Bijli ka matlab kya hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 Unit ya 1 kWh (Kilowatt-hour) ka matlab hai jab koi 1000 Watt (1 kW) ka electrical appliance lagatar 1 ghante tak chalta hai. Jaise 100 Watt ka bulb 10 ghante chalne par 1 unit bijli kharch karta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ghar ke kisi appliance ka monthly bijli bill kaise nikaalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: Monthly Units (kWh) = (Wattage x Rozana Ghante x 30) / 1000. Phir Monthly Units ko apne area ke per-unit rate se multiply karke estimate bill nikaal sakte hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.1rem; font-weight: 800; color: var(--amber); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Electricity Bill Calculator India (2026)</h1>
+    <p class="subtitle">Apne Meter Units ya kisi Appliance (AC, Cooler, Fan, Fridge) ki Wattage ke hisab se monthly bijli bill turant calculate karein.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabUnit" onclick="switchMode('unit')">By Units / Meter Reading</button>
+      <button type="button" class="tab-btn" id="tabApp" onclick="switchMode('app')">By Appliance (Wattage)</button>
+    </div>
+
+    <!-- Mode 1: Units -->
+    <div id="unitMode" class="grid">
+      <div>
+        <label for="units">Total Units Consumed (kWh)</label>
+        <input type="number" id="units" min="0" value="200" oninput="calcBill()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setUnits(100)">100</button>
+          <button type="button" class="preset-btn" onclick="setUnits(200)">200</button>
+          <button type="button" class="preset-btn" onclick="setUnits(350)">350</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rateUnit">Rate per Unit (₹ / kWh)</label>
+        <input type="number" id="rateUnit" step="0.25" min="0" value="7.0" oninput="calcBill()" />
+      </div>
+
+      <div>
+        <label for="fixedCharge">Fixed / Meter Charge (₹) — Optional</label>
+        <input type="number" id="fixedCharge" min="0" value="100" oninput="calcBill()" />
+      </div>
+    </div>
+
+    <!-- Mode 2: Appliance -->
+    <div id="appMode" class="grid" style="display:none;">
+      <div>
+        <label for="watts">Appliance Power (Watts)</label>
+        <input type="number" id="watts" min="1" value="1500" oninput="calcBill()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setWatts(75)">Fan (75W)</button>
+          <button type="button" class="preset-btn" onclick="setWatts(200)">Cooler (200W)</button>
+          <button type="button" class="preset-btn" onclick="setWatts(1500)">1.5T AC (1500W)</button>
+          <button type="button" class="preset-btn" onclick="setWatts(2000)">Geyser (2000W)</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="hours">Daily Usage (Hours / Day)</label>
+        <input type="number" id="hours" step="0.5" min="0" max="24" value="6" oninput="calcBill()" />
+      </div>
+
+      <div>
+        <label for="rateApp">Rate per Unit (₹ / kWh)</label>
+        <input type="number" id="rateApp" step="0.25" min="0" value="7.0" oninput="calcBill()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcBill()">Calculate Electricity Bill</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Estimated Monthly Electricity Bill</small>
+        <div class="total-val" id="billOut">₹1,500</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="unitsOut">200 Units</span><small>Monthly Consumption</small></div>
+        <div class="stat-item"><span id="energyOut">₹1,400</span><small>Energy Charge</small></div>
+        <div class="stat-item"><span id="dailyOut">₹46.67</span><small>Avg. Cost / Day</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Bijli ka Bill Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      • Energy Charge = Total Units (kWh) × Rate per Unit (₹)<br>
+      • Appliance Units (Monthly) = (Watts × Daily Hours × 30) ÷ 1000
+    </div>
+    <p><em>Note:</em> Alag-alag states aur electricity boards (DISCOMs) mein slab-wise rates, electricity duty aur fuel surcharge alag ho sakte hain. Yeh tool quick estimation aur monthly budget planning ke liye hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a>
+      <a href="mileage-calculator.html">Mileage Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="discount-calculator.html">Discount Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let mode = 'unit';
+
+  function switchMode(m) {
+    mode = m;
+    document.getElementById('tabUnit').classList.toggle('active', m === 'unit');
+    document.getElementById('tabApp').classList.toggle('active', m === 'app');
+    document.getElementById('unitMode').style.display = m === 'unit' ? 'grid' : 'none';
+    document.getElementById('appMode').style.display = m === 'app' ? 'grid' : 'none';
+    calcBill();
+  }
+
+  function setUnits(v) { document.getElementById('units').value = v; calcBill(); }
+  function setWatts(v) { document.getElementById('watts').value = v; calcBill(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calcBill() {
+    let totalUnits = 0;
+    let energyCost = 0;
+    let fixed = 0;
+
+    if (mode === 'unit') {
+      totalUnits = Math.max(0, parseFloat(document.getElementById('units').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('rateUnit').value) || 0);
+      fixed = Math.max(0, parseFloat(document.getElementById('fixedCharge').value) || 0);
+      energyCost = totalUnits * rate;
+    } else {
+      const watts = Math.max(0, parseFloat(document.getElementById('watts').value) || 0);
+      const hours = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('rateApp').value) || 0);
+      totalUnits = (watts * hours * 30) / 1000;
+      energyCost = totalUnits * rate;
+    }
+
+    const totalBill = energyCost + fixed;
+    const dailyCost = energyCost / 30;
+
+    document.getElementById('billOut').innerText = fmt(totalBill);
+    document.getElementById('unitsOut').innerText = totalUnits.toFixed(1) + ' Units';
+    document.getElementById('energyOut').innerText = fmt(energyCost);
+    document.getElementById('dailyOut').innerText = '₹' + dailyCost.toFixed(2);
+  }
+
+  calcBill();
+</script>
+
+</body>
+</html>
 
