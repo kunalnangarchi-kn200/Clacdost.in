@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discount Calculator (Sale Price & Savings - Hindi & English) - CalcDost</title>
+  <meta name="description" content="Online Discount Calculator se shopping sale price, percentage discount, extra coupon discount aur total bachat (savings) turant calculate karein bilkul free." />
+  <meta name="keywords" content="discount calculator, percentage discount calculator, sale price calculator in hindi, discount kaise nikale, double discount calculator" />
+  <link rel="canonical" href="https://clacdost.in/discount-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "MRP par Discount kaise calculate karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Discount nikaalne ka formula hai: Savings = (Original Price x Discount %) / 100. Final Price = Original Price - Savings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "50% + 20% Extra Discount ka matlab 70% hota hai kya?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nahi, double discount (successive discount) mein dusra discount ghati hui keemat par lagta hai. Isliye 50% + 20% extra discount asal mein 60% effective discount hota hai, 70% nahi."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Discount & Sale Price Calculator</h1>
+    <p class="subtitle">Original Price (MRP), Discount (%) aur Extra Coupon Discount daal kar final sale price aur apni total bachat turant jaanein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="price">Original Price / MRP (₹)</label>
+        <input type="number" id="price" value="2000" oninput="calculateDiscount()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setPrice(500)">₹500</button>
+          <button type="button" class="preset-btn" onclick="setPrice(1000)">₹1,000</button>
+          <button type="button" class="preset-btn" onclick="setPrice(5000)">₹5,000</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="disc1">Discount (%)</label>
+        <input type="number" id="disc1" value="20" min="0" max="100" oninput="calculateDiscount()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setD1(10)">10%</button>
+          <button type="button" class="preset-btn" onclick="setD1(25)">25%</button>
+          <button type="button" class="preset-btn" onclick="setD1(50)">50%</button>
+          <button type="button" class="preset-btn" onclick="setD1(70)">70%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="disc2">Extra / Coupon Discount (%) — Optional</label>
+        <input type="number" id="disc2" value="0" min="0" max="100" oninput="calculateDiscount()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setD2(0)">0%</button>
+          <button type="button" class="preset-btn" onclick="setD2(10)">+10%</button>
+          <button type="button" class="preset-btn" onclick="setD2(20)">+20%</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateDiscount()">Calculate Final Price</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Final Price After Discount</small>
+        <div class="total-val" id="finalOut">₹1,600.00</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="savedOut">₹400.00</span><small>You Save</small></div>
+        <div class="stat-item"><span id="effPctOut">20.00%</span><small>Effective Discount</small></div>
+        <div class="stat-item"><span id="mrpOut">₹2,000.00</span><small>Original MRP</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Discount (Chhoot) Kaise Calculate Karein?</h2>
+    <p>Shopping malls aur online sales mein <strong>Discount</strong> nikaalna bahut aasaan hai:</p>
+
+    <div class="formula-box">
+      Savings = (Original Price × Discount %) ÷ 100<br>
+      Final Price = Original Price − Savings
+    </div>
+
+    <h2>Double Discount (Successive Discount) Formula</h2>
+    <p>Agar kisi product par <strong>"50% + 20% Extra Off"</strong> likha hai, toh iska matlab 70% nahi hota. Pehle 50% discount lagta hai, aur phir bachi hui keemat par 20% extra discount lagta hai. Is hisab se actual discount <strong>60%</strong> hota hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="profit-loss-calculator.html">Profit & Loss Calculator</a>
+      <a href="gst-calculator.html">GST Calculator</a>
+      <a href="invoice-gst-calculator.html">Invoice GST Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setPrice(v) { document.getElementById('price').value = v; calculateDiscount(); }
+  function setD1(v) { document.getElementById('disc1').value = v; calculateDiscount(); }
+  function setD2(v) { document.getElementById('disc2').value = v; calculateDiscount(); }
+
+  function fmt(num) {
+    return '₹' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calculateDiscount() {
+    const mrp = Math.max(0, parseFloat(document.getElementById('price').value) || 0);
+    const d1 = Math.min(100, Math.max(0, parseFloat(document.getElementById('disc1').value) || 0));
+    const d2 = Math.min(100, Math.max(0, parseFloat(document.getElementById('disc2').value) || 0));
+
+    const afterD1 = mrp * (1 - d1 / 100);
+    const finalPrice = afterD1 * (1 - d2 / 100);
+    const saved = mrp - finalPrice;
+    const effPct = mrp > 0 ? (saved / mrp) * 100 : 0;
+
+    document.getElementById('finalOut').innerText = fmt(finalPrice);
+    document.getElementById('savedOut').innerText = fmt(saved);
+    document.getElementById('effPctOut').innerText = effPct.toFixed(2) + '%';
+    document.getElementById('mrpOut').innerText = fmt(mrp);
+  }
+
+  calculateDiscount();
+</script>
+
+</body>
+</html>
 
