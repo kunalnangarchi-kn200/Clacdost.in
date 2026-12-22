@@ -1,1 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compound Interest Calculator (Chakravriddhi Byaj - Hindi & English) - CalcDost</title>
+  <meta name="description" content="Online Compound Interest Calculator se Chakravriddhi Byaj, Total Amount aur Year-by-Year growth calculate karein. Yearly, Half-Yearly, Quarterly aur Monthly compounding bilkul free." />
+  <meta name="keywords" content="compound interest calculator, chakravriddhi byaj calculator, compound interest formula in hindi, daily monthly quarterly compound interest calculator india" />
+  <link rel="canonical" href="https://clacdost.in/compound-interest-calculator.html" />
 
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Compound Interest (Chakravriddhi Byaj) calculate karne ka formula kya hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compound Interest ka formula hai: A = P x (1 + r/n)^(n*t), jahan A = Total Maturity Amount, P = Principal, r = Annual Interest Rate (decimal mein), n = ek saal mein compounding ki sankhya, aur t = samay (Years) hota hai. Compound Interest (CI) = A - P."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Simple Interest aur Compound Interest mein kya antar hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simple Interest (Sadharan Byaj) sirf mool (Principal) rashi par lagta hai, jabki Compound Interest (Chakravriddhi Byaj) mool ke saath-saath pichle saal ke jude hue byaj par bhi lagta hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: var(--green); overflow: hidden; display: flex; }
+    .bar-principal { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Compound Interest Calculator (Chakravriddhi Byaj)</h1>
+    <p class="subtitle">Apne Principal Amount, Interest Rate aur Time ke hisab se Compound Interest aur Year-by-Year growth turant nikaalein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="principal">Principal Amount (Mool Rashi) (₹)</label>
+        <input type="number" id="principal" value="100000" oninput="calculateCI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setP(50000)">₹50,000</button>
+          <button type="button" class="preset-btn" onclick="setP(100000)">₹1 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setP(500000)">₹5 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Annual Interest Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.1" value="10" oninput="calculateCI()" />
+      </div>
+
+      <div>
+        <label for="years">Time Period (Years)</label>
+        <input type="number" id="years" value="10" oninput="calculateCI()" />
+      </div>
+
+      <div>
+        <label for="freq">Compounding Frequency</label>
+        <select id="freq" onchange="calculateCI()">
+          <option value="1" selected>Yearly (Salana)</option>
+          <option value="2">Half-Yearly (Chhamahi)</option>
+          <option value="4">Quarterly (Timahi)</option>
+          <option value="12">Monthly (Masik)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateCI()">Calculate Compound Interest</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Total Maturity Amount (A)</small>
+        <div class="total-val" id="totalOut">₹2,59,374</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="pOut">₹1,00,000</span><small>Principal (P)</small></div>
+        <div class="stat-item"><span id="ciOut">₹1,59,374</span><small>Compound Interest</small></div>
+        <div class="stat-item"><span id="multOut">2.59x</span><small>Money Multiplier</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-principal" id="pBar" style="width:39%"></div></div>
+        <div class="bar-legend">
+          <span id="pPct">🔵 Principal: 39%</span>
+          <span id="iPct">🟢 Interest: 61%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year-wise Breakdown -->
+  <div class="card">
+    <h2>Year-By-Year Compound Growth Table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Interest This Year</th>
+            <th>Total Interest</th>
+            <th>End Balance (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="ciTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Chakravriddhi Byaj (Compound Interest) Kaise Kaam Karta Hai?</h2>
+    <p><strong>Compound Interest</strong> ka matlab hai <em>"byaj par byaj"</em>. Har period ke end mein jo interest milta hai, woh mool rashi (Principal) mein jud jaata hai aur agle period mein is badi hui rashi par interest milta hai.</p>
+
+    <div class="formula-box">
+      A = P × (1 + r / n)^(n × t) &nbsp;|&nbsp; CI = A − P
+    </div>
+    <ul>
+      <li><strong>A:</strong> Maturity ke baad total amount</li>
+      <li><strong>P:</strong> Shuruati Principal amount</li>
+      <li><strong>r:</strong> Annual Interest Rate (decimal mein)</li>
+      <li><strong>n:</strong> Ek saal mein kitni baar interest compound hota hai</li>
+      <li><strong>t:</strong> Total samay (Years)</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+      <a href="ppf-calculator.html">PPF Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setP(v) { document.getElementById('principal').value = v; calculateCI(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateCI() {
+    const P = parseFloat(document.getElementById('principal').value) || 0;
+    const rate = parseFloat(document.getElementById('rate').value) || 0;
+    const years = parseInt(document.getElementById('years').value, 10) || 1;
+    const n = parseInt(document.getElementById('freq').value, 10) || 1;
+
+    if (P <= 0 || years <= 0) return;
+
+    const r = rate / 100;
+    const total = P * Math.pow(1 + r / n, n * years);
+    const ci = total - P;
+
+    document.getElementById('totalOut').innerText = fmt(total);
+    document.getElementById('pOut').innerText = fmt(P);
+    document.getElementById('ciOut').innerText = fmt(ci);
+    document.getElementById('multOut').innerText = (total / P).toFixed(2) + 'x';
+
+    const pPct = Math.round((P / total) * 100);
+    const iPct = 100 - pPct;
+    document.getElementById('pBar').style.width = pPct + '%';
+    document.getElementById('pPct').innerText = `🔵 Principal: ${pPct}%`;
+    document.getElementById('iPct').innerText = `🟢 Interest: ${iPct}%`;
+
+    let prevBal = P;
+    let rowsHtml = '';
+    for (let y = 1; y <= years; y++) {
+      const endBal = P * Math.pow(1 + r / n, n * y);
+      const yrInt = endBal - prevBal;
+      const totInt = endBal - P;
+      prevBal = endBal;
+      rowsHtml += `<tr>
+        <td>Year ${y}</td>
+        <td>${fmt(yrInt)}</td>
+        <td>${fmt(totInt)}</td>
+        <td>${fmt(endBal)}</td>
+      </tr>`;
+    }
+    document.getElementById('ciTableBody').innerHTML = rowsHtml;
+  }
+
+  calculateCI();
+</script>
+
+</body>
+</html>
