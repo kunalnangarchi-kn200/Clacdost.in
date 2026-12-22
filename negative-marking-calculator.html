@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negative Marking Calculator 2026 (SSC, RRB, UPSC, NEET, JEE) - CalcDost</title>
+  <meta name="description" content="Online Negative Marking Calculator se SSC CGL, CHSL, Railway RRB, UPSC, JEE aur NEET exams ka exact final raw score, penalty deduction aur accuracy % calculate karein bilkul free." />
+  <meta name="keywords" content="negative marking calculator, ssc negative marking calculator, 1/3 negative marking calculator, 1/4 negative marking calculator, raw score calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/negative-marking-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Negative Marking ke saath final score kaise calculate karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: Final Score = (Sahi Jawab x Marks per Right) - (Galat Jawab x Negative Marks per Wrong). Jaise SSC CGL Tier-1 mein sahi par +2 aur galat par -0.5 milte hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1/3 aur 1/4 negative marking ka kya matlab hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1/4 negative marking ka matlab hai 4 galat sawal karne par 1 sahi sawal ke barabar marks katna (0.25 penalty). 1/3 negative marking ka matlab hai 3 galat sawal karne par 1 sahi sawal ke barabar marks katna (0.33 penalty)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --red: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .preset-btn:hover { background: #dbeafe; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.08rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Negative Marking Calculator (SSC, RRB, UPSC, NEET)</h1>
+    <p class="subtitle">Apna exam preset chunein ya Right/Wrong marks manually daal kar exact Final Raw Score aur Accuracy % calculate karein.</p>
+
+    <div class="presets">
+      <button type="button" class="preset-btn" onclick="applyPreset(2, 0.5)">SSC CGL Tier-1 (+2 / −0.5)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(3, 1)">SSC Tier-2 (+3 / −1)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(1, 0.3333)">Railway RRB (+1 / −1/3)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(4, 1)">NEET / JEE (+4 / −1)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(1, 0.25)">1/4 Rule (+1 / −0.25)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="rightQ">Correct Answers (Sahi Sawal)</label>
+        <input type="number" id="rightQ" value="80" min="0" oninput="calcNegative()" />
+      </div>
+
+      <div>
+        <label for="wrongQ">Wrong Answers (Galat Sawal)</label>
+        <input type="number" id="wrongQ" value="12" min="0" oninput="calcNegative()" />
+      </div>
+
+      <div>
+        <label for="posMarks">Marks per Right Answer (+)</label>
+        <input type="number" id="posMarks" step="0.25" value="2" min="0" oninput="calcNegative()" />
+      </div>
+
+      <div>
+        <label for="negMarks">Penalty per Wrong Answer (−)</label>
+        <input type="number" id="negMarks" step="0.01" value="0.5" min="0" oninput="calcNegative()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcNegative()">Calculate Final Score</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Net Raw Score (Final Marks)</small>
+        <div class="total-val" id="finalScoreOut">154.00</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span class="green" id="posOut">+160.00</span><small>Positive Marks</small></div>
+        <div class="stat-item"><span class="red" id="negOut">−6.00</span><small>Negative Deduction</small></div>
+        <div class="stat-item"><span id="accOut">86.96%</span><small>Accuracy %</small></div>
+        <div class="stat-item"><span id="attOut">92</span><small>Total Attempted</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Negative Marking Score Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      Final Score = (Correct × Positive Marks) − (Wrong × Negative Marks)<br>
+      Accuracy % = (Correct ÷ Total Attempted) × 100
+    </div>
+    <ul>
+      <li><strong>1/4 Negative Marking:</strong> Har 4 galat jawabo par 1 sahi jawab ke barabar marks kat-te hain (jaise SSC CGL Tier-1 mein +2 par −0.50).</li>
+      <li><strong>1/3 Negative Marking:</strong> Har 3 galat jawabo par 1 sahi jawab ke barabar marks kat-te hain (jaise Railway RRB mein +1 par −0.33, ya SSC Tier-2 mein +3 par −1).</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="ssc-marks-percentage-calculator.html">SSC Marks % Calculator</a>
+      <a href="ssc-age-calculator.html">SSC Age Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="attendance-percentage-calculator.html">Attendance % Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function applyPreset(pos, neg) {
+    document.getElementById('posMarks').value = pos;
+    document.getElementById('negMarks').value = neg;
+    calcNegative();
+  }
+
+  function calcNegative() {
+    const right = Math.max(0, parseFloat(document.getElementById('rightQ').value) || 0);
+    const wrong = Math.max(0, parseFloat(document.getElementById('wrongQ').value) || 0);
+    const posM = Math.max(0, parseFloat(document.getElementById('posMarks').value) || 0);
+    const negM = Math.max(0, parseFloat(document.getElementById('negMarks').value) || 0);
+
+    const posScore = right * posM;
+    const negScore = wrong * negM;
+    const finalScore = posScore - negScore;
+    const attempted = right + wrong;
+    const accuracy = attempted > 0 ? (right / attempted) * 100 : 0;
+
+    document.getElementById('finalScoreOut').innerText = finalScore.toFixed(2);
+    document.getElementById('posOut').innerText = '+' + posScore.toFixed(2);
+    document.getElementById('negOut').innerText = '−' + negScore.toFixed(2);
+    document.getElementById('accOut').innerText = accuracy.toFixed(2) + '%';
+    document.getElementById('attOut').innerText = attempted;
+  }
+
+  calcNegative();
+</script>
+
+</body>
+</html>
 
