@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tile Calculator India 2026 (Floor & Wall Tiles Quantity, Boxes & Cost) - CalcDost</title>
+  <meta name="description" content="Online Tile Calculator India se apne kamre (room), kitchen ya bathroom ke liye kitni tiles, kitne boxes aur kitna kharch aayega (10% wastage ke saath) turant calculate karein bilkul free." />
+  <meta name="keywords" content="tile calculator india, floor tile calculator sq ft, wall tiles box calculator, 2x2 tiles calculation formula, room me kitni tiles lagegi in hindi" />
+  <link rel="canonical" href="https://clacdost.in/tile-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Room ke liye kitni Tiles lagengi kaise calculate karein?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: Total Tiles = (Room Area in Sq Ft / Single Tile Area in Sq Ft). Hamesha cutting aur breakage ke liye 5% se 10% extra wastage joda jaata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2x2 ft (600x600mm) tile ke 1 box mein kitni tiles hoti hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aam taur par 2x2 ft vitrified tiles ke 1 box mein 4 tiles hoti hain jo lagbhag 16 sq ft area cover karti hain. Hamesha apne tile box par likhi exact quantity zaroor check karein."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .presets-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .preset-btn:hover { background: #dbeafe; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--teal); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.08rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Tile Calculator India (Floor & Wall Tiles)</h1>
+    <p class="subtitle">Room ka size (Feet) aur Tile ka size daal kar exact Tiles quantity, Boxes aur total kharch (wastage ke saath) turant calculate karein.</p>
+
+    <div class="presets-top">
+      <button type="button" class="preset-btn" onclick="setTile(24, 24, 4)">2×2 ft (600×600mm)</button>
+      <button type="button" class="preset-btn" onclick="setTile(24, 48, 2)">2×4 ft (600×1200mm)</button>
+      <button type="button" class="preset-btn" onclick="setTile(12, 12, 8)">1×1 ft (Bathroom)</button>
+      <button type="button" class="preset-btn" onclick="setTile(12, 18, 6)">12×18 in (Wall Tile)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="roomL">Room Length (Feet)</label>
+        <input type="number" id="roomL" min="1" step="0.5" value="12" oninput="calcTiles()" />
+      </div>
+
+      <div>
+        <label for="roomW">Room Width (Feet)</label>
+        <input type="number" id="roomW" min="1" step="0.5" value="10" oninput="calcTiles()" />
+      </div>
+
+      <div>
+        <label for="tileL">Tile Length (Inches)</label>
+        <input type="number" id="tileL" min="1" step="0.5" value="24" oninput="calcTiles()" />
+      </div>
+
+      <div>
+        <label for="tileW">Tile Width (Inches)</label>
+        <input type="number" id="tileW" min="1" step="0.5" value="24" oninput="calcTiles()" />
+      </div>
+
+      <div>
+        <label for="wastage">Wastage Allowance (%)</label>
+        <input type="number" id="wastage" min="0" max="30" value="10" oninput="calcTiles()" />
+      </div>
+
+      <div>
+        <label for="perBox">Tiles per Box</label>
+        <input type="number" id="perBox" min="1" value="4" oninput="calcTiles()" />
+      </div>
+
+      <div>
+        <label for="rateSqft">Tile Price (₹ / Sq Ft) — Optional</label>
+        <input type="number" id="rateSqft" min="0" value="55" oninput="calcTiles()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcTiles()">Calculate Tiles & Boxes</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Total Tiles Needed (Incl. Wastage)</small>
+        <div class="total-val" id="tilesOut">33 Tiles</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="boxesOut">9 Boxes</span><small>Boxes to Buy (Rounded Up)</small></div>
+        <div class="stat-item"><span id="areaOut">132 sq ft</span><small>Area Incl. Wastage</small></div>
+        <div class="stat-item"><span id="costOut">₹7,260</span><small>Est. Tile Material Cost</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Tiles Quantity Kaise Calculate Karte Hain?</h2>
+    <div class="formula-box">
+      • Room Area (Sq Ft) = Length (ft) × Width (ft)<br>
+      • Single Tile Area (Sq Ft) = (Tile Length in × Tile Width in) ÷ 144<br>
+      • Total Tiles = (Room Area × (1 + Wastage%)) ÷ Single Tile Area
+    </div>
+    <ul>
+      <li><strong>10% Wastage Rule:</strong> Cutting aur corners mein tiles tootne ka risk rehta hai, isliye 5%–10% extra tiles lena surakshit maana jaata hai.</li>
+      <li><strong>Extra Costs:</strong> Is estimate mein sirf tiles ki keemat shamil hai; tile adhesive/cement, grouting, aur mistri (labour) charges alag se honge.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="paint-calculator.html">Wall Paint Calculator</a>
+      <a href="construction-cost-calculator.html">Construction Cost Calculator</a>
+      <a href="land-area-converter.html">Land Area Converter</a>
+      <a href="discount-calculator.html">Discount Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setTile(l, w, box) {
+    document.getElementById('tileL').value = l;
+    document.getElementById('tileW').value = w;
+    document.getElementById('perBox').value = box;
+    calcTiles();
+  }
+
+  function calcTiles() {
+    const rL = Math.max(0, parseFloat(document.getElementById('roomL').value) || 0);
+    const rW = Math.max(0, parseFloat(document.getElementById('roomW').value) || 0);
+    const tL = Math.max(1, parseFloat(document.getElementById('tileL').value) || 24);
+    const tW = Math.max(1, parseFloat(document.getElementById('tileW').value) || 24);
+    const wastage = Math.max(0, parseFloat(document.getElementById('wastage').value) || 0);
+    const perBox = Math.max(1, parseInt(document.getElementById('perBox').value, 10) || 4);
+    const rate = Math.max(0, parseFloat(document.getElementById('rateSqft').value) || 0);
+
+    const roomArea = rL * rW;
+    const areaWithWastage = roomArea * (1 + wastage / 100);
+    const singleTileArea = (tL * tW) / 144;
+
+    const tilesNeeded = Math.ceil(areaWithWastage / singleTileArea);
+    const boxesNeeded = Math.ceil(tilesNeeded / perBox);
+    const estCost = areaWithWastage * rate;
+
+    document.getElementById('tilesOut').innerText = tilesNeeded.toLocaleString('en-IN') + ' Tiles';
+    document.getElementById('boxesOut').innerText = boxesNeeded.toLocaleString('en-IN') + ' Boxes';
+    document.getElementById('areaOut').innerText = Math.round(areaWithWastage).toLocaleString('en-IN') + ' sq ft';
+    document.getElementById('costOut').innerText = '₹' + Math.round(estCost).toLocaleString('en-IN');
+  }
+
+  calcTiles();
+</script>
+
+</body>
+</html>
