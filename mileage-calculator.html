@@ -1,1 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mileage Calculator India 2026 (Bike & Car Average km/l) - CalcDost</title>
+  <meta name="description" content="Online Mileage Calculator se apni bike, scooter ya car ka exact fuel average (km/l) aur cost per km turant calculate karein. Distance aur Odometer reading dono modes ke saath." />
+  <meta name="keywords" content="mileage calculator, bike mileage calculator india, car average calculator km per liter, odometer mileage calculator, gadi ka average kaise nikale in hindi" />
+  <link rel="canonical" href="https://clacdost.in/mileage-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Bike ya Car ka Mileage (Average) kaise nikaalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mileage nikaalne ka formula hai: Mileage (km/l) = Chali gayi doori (Distance in km) / Bharwaya gaya fuel (Liters mein). Jaise agar 2 liter petrol mein bike 110 km chali, toh mileage = 110 / 2 = 55 km/l."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tank-to-Tank method se sahi mileage kaise check karein?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tank ko full karwake trip meter 0 kar dein (ya odometer reading note karein). Kuch 100–200 km chalane ke baad tank phir se full karwayein. Jitne liters petrol aaya usse distance ko divide kar dein—yeh sabse accurate tareeka maana jaata hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Mileage Calculator (Bike, Scooter & Car)</h1>
+    <p class="subtitle">Distance ya Odometer Reading aur Fuel (Liters) daal kar apni gaadi ka exact average (km/l) aur cost per km turant nikaalein.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabDist" onclick="switchMode('dist')">By Distance (km)</button>
+      <button type="button" class="tab-btn" id="tabOdo" onclick="switchMode('odo')">By Odometer Reading</button>
+    </div>
+
+    <div class="grid">
+      <!-- Direct Distance Mode -->
+      <div id="distField">
+        <label for="distance">Distance Driven (km)</label>
+        <input type="number" id="distance" min="1" value="150" oninput="calcMileage()" />
+      </div>
+
+      <!-- Odometer Mode -->
+      <div id="odoStartField" style="display:none;">
+        <label for="odoStart">Start Odometer Reading (km)</label>
+        <input type="number" id="odoStart" min="0" value="12000" oninput="calcMileage()" />
+      </div>
+      <div id="odoEndField" style="display:none;">
+        <label for="odoEnd">End Odometer Reading (km)</label>
+        <input type="number" id="odoEnd" min="0" value="12150" oninput="calcMileage()" />
+      </div>
+
+      <div>
+        <label for="fuel">Fuel Consumed (Liters)</label>
+        <input type="number" id="fuel" step="0.1" min="0.1" value="3" oninput="calcMileage()" />
+      </div>
+
+      <div>
+        <label for="price">Fuel Price (₹ / Liter) — Optional</label>
+        <input type="number" id="price" step="0.5" min="0" value="105" oninput="calcMileage()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcMileage()">Calculate Mileage</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Exact Vehicle Mileage (Average)</small>
+        <div class="total-val" id="mileageOut">50.00 km/l</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="distOut">150 km</span><small>Total Distance</small></div>
+        <div class="stat-item"><span id="perKmOut">₹2.10/km</span><small>Fuel Cost per km</small></div>
+        <div class="stat-item"><span id="totalCostOut">₹315</span><small>Total Fuel Cost</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Gaadi ka Average (Mileage) Kaise Nikaalte Hain?</h2>
+    <div class="formula-box">
+      • Mileage (km/l) = Total Distance (km) ÷ Fuel Used (Liters)<br>
+      • Cost per km (₹/km) = Total Fuel Cost ÷ Total Distance
+    </div>
+    <ul>
+      <li><strong>Sahi Tyre Pressure Rakhein:</strong> Kam hawa wale tyres se mileage 5%–10% tak kam ho sakta hai.</li>
+      <li><strong>Smooth Riding:</strong> Achanak brake aur tez acceleration se bachkar aur sahi gear mein chala kar fuel bachaya ja sakta hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a>
+      <a href="bike-loan-emi-calculator.html">Bike Loan EMI</a>
+      <a href="car-loan-emi-calculator.html">Car Loan EMI</a>
+      <a href="electricity-bill-calculator.html">Electricity Bill Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let mode = 'dist';
+
+  function switchMode(m) {
+    mode = m;
+    document.getElementById('tabDist').classList.toggle('active', m === 'dist');
+    document.getElementById('tabOdo').classList.toggle('active', m === 'odo');
+    document.getElementById('distField').style.display = m === 'dist' ? 'block' : 'none';
+    document.getElementById('odoStartField').style.display = m === 'odo' ? 'block' : 'none';
+    document.getElementById('odoEndField').style.display = m === 'odo' ? 'block' : 'none';
+    calcMileage();
+  }
+
+  function calcMileage() {
+    let dist = 0;
+    if (mode === 'dist') {
+      dist = Math.max(0, parseFloat(document.getElementById('distance').value) || 0);
+    } else {
+      const start = parseFloat(document.getElementById('odoStart').value) || 0;
+      const end = parseFloat(document.getElementById('odoEnd').value) || 0;
+      dist = Math.max(0, end - start);
+    }
+
+    const fuel = Math.max(0.01, parseFloat(document.getElementById('fuel').value) || 0.01);
+    const price = Math.max(0, parseFloat(document.getElementById('price').value) || 0);
+
+    const mileage = dist / fuel;
+    const totalCost = fuel * price;
+    const costPerKm = dist > 0 ? totalCost / dist : 0;
+
+    document.getElementById('mileageOut').innerText = mileage.toFixed(2) + ' km/l';
+    document.getElementById('distOut').innerText = dist.toLocaleString('en-IN') + ' km';
+    document.getElementById('perKmOut').innerText = '₹' + costPerKm.toFixed(2) + '/km';
+    document.getElementById('totalCostOut').innerText = '₹' + Math.round(totalCost).toLocaleString('en-IN');
+  }
+
+  calcMileage();
+</script>
+
+</body>
+</html>
 
