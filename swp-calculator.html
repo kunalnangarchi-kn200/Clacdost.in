@@ -1,1 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWP Calculator India 2026 (Systematic Withdrawal Plan Monthly Income) - CalcDost</title>
+  <meta name="description" content="Online SWP Calculator se apne Mutual Fund investment se har mahine milne wali fixed income (Systematic Withdrawal Plan) aur bacha hua final balance calculate karein bilkul free." />
+  <meta name="keywords" content="swp calculator, swp calculator india, systematic withdrawal plan calculator, monthly income from mutual fund calculator, swp calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/swp-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "SWP (Systematic Withdrawal Plan) kya hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SWP (Systematic Withdrawal Plan) SIP ka bilkul ulta hota hai. Ismein aap apne Mutual Fund corpus mein se har mahine ek fixed rashi (jaise ₹10,000 ya ₹25,000) regular income ke taur par nikaalte hain, jabki bacha hua paisa invest reh kar return deta rehta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SWP ke liye kitna withdrawal rate safe maana jaata hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Long-term mein aapka paisa jaldi khatam na ho, iske liye aam taur par har saal apne total corpus ka 6% se 8% tak hi withdraw karna safe rule of thumb maana jaata hai (market returns aur inflation ke hisab se)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --amber: #d97706;
+      --red: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .alert-box { margin-top: 12px; padding: 11px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; display: none; }
+    .alert-warn { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+    .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>SWP Calculator India (Systematic Withdrawal Plan)</h1>
+    <p class="subtitle">Apne total investment se har mahine fixed rashi nikaalne par total withdrawal aur aakhir mein bacha hua balance calculate karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="corpus">Total Investment (₹)</label>
+        <input type="number" id="corpus" value="1000000" oninput="calculateSWP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setCorpus(500000)">₹5 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setCorpus(1000000)">₹10 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setCorpus(5000000)">₹50 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="withdrawal">Withdrawal Per Month (₹)</label>
+        <input type="number" id="withdrawal" value="10000" oninput="calculateSWP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setW(5000)">₹5,000</button>
+          <button type="button" class="preset-btn" onclick="setW(10000)">₹10,000</button>
+          <button type="button" class="preset-btn" onclick="setW(25000)">₹25,000</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Expected Return Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.5" value="8" oninput="calculateSWP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRate(7)">7%</button>
+          <button type="button" class="preset-btn" onclick="setRate(8)">8%</button>
+          <button type="button" class="preset-btn" onclick="setRate(10)">10%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="years">Time Period (Years)</label>
+        <input type="number" id="years" value="10" min="1" max="40" oninput="calculateSWP()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setYrs(5)">5 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setYrs(10)">10 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setYrs(20)">20 Yrs</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateSWP()">Calculate SWP Plan</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Final Remaining Balance</small>
+        <div class="total-val" id="finalOut">₹4,34,765</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="invOut">₹10,00,000</span><small>Total Investment</small></div>
+        <div class="stat-item"><span id="withdrawnOut">₹12,00,000</span><small>Total Withdrawal</small></div>
+        <div class="stat-item"><span id="earnedOut">₹6,34,765</span><small>Est. Return Earned</small></div>
+      </div>
+
+      <div class="alert-box" id="statusAlert"></div>
+    </div>
+  </div>
+
+  <!-- Year-wise Breakdown -->
+  <div class="card">
+    <h2>Year-By-Year SWP Withdrawal & Balance Table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Withdrawn This Year</th>
+            <th>Interest / Return</th>
+            <th>Ending Balance (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="swpTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>SWP (Systematic Withdrawal Plan) Kaise Kaam Karta Hai?</h2>
+    <p><strong>SWP</strong> un logon ke liye ek practical option hai jo retirement ke baad ya kisi lump-sum amount se <strong>monthly income</strong> banana chahte hain. Ismein har mahine aapke chosen amount ko nikaalne ke baad bache hue corpus par market return judta rehta hai.</p>
+    <ul>
+      <li><strong>Monthly Cash Flow:</strong> Aap apni zaroorat ke hisab se fixed monthly withdrawal amount set kar sakte hain.</li>
+      <li><strong>Balance Longevity:</strong> Agar aapka monthly withdrawal rate fund ke return rate se kam hai, toh aapka corpus lambe samay tak bana reh sakta hai ya badh bhi sakta hai.</li>
+    </ul>
+    <p><em>Note:</em> Mutual fund returns market-linked hote hain aur yeh estimates sirf financial planning ke liye hain.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+      <a href="lumpsum-calculator.html">Lumpsum Calculator</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+      <a href="retirement-calculator.html">Retirement Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setCorpus(v) { document.getElementById('corpus').value = v; calculateSWP(); }
+  function setW(v) { document.getElementById('withdrawal').value = v; calculateSWP(); }
+  function setRate(v) { document.getElementById('rate').value = v; calculateSWP(); }
+  function setYrs(v) { document.getElementById('years').value = v; calculateSWP(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateSWP() {
+    const P = parseFloat(document.getElementById('corpus').value) || 0;
+    const W = parseFloat(document.getElementById('withdrawal').value) || 0;
+    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+    const years = parseInt(document.getElementById('years').value, 10) || 1;
+
+    if (P <= 0 || years <= 0) return;
+
+    const r = annualRate / 12 / 100;
+    let balance = P;
+    let totalWithdrawn = 0;
+    let totalInterest = 0;
+    let depletedMonth = null;
+    let rowsHtml = '';
+
+    for (let y = 1; y <= years; y++) {
+      let yWithdrawn = 0;
+      let yInterest = 0;
+
+      for (let m = 1; m <= 12; m++) {
+        if (balance <= 0) {
+          balance = 0;
+          break;
+        }
+        const interest = balance * r;
+        balance += interest;
+        yInterest += interest;
+        totalInterest += interest;
+
+        if (balance >= W) {
+          balance -= W;
+          yWithdrawn += W;
+          totalWithdrawn += W;
+        } else {
+          yWithdrawn += balance;
+          totalWithdrawn += balance;
+          balance = 0;
+          if (depletedMonth === null) {
+            depletedMonth = (y - 1) * 12 + m;
+          }
+        }
+      }
+
+      rowsHtml += `<tr>
+        <td>Year ${y}</td>
+        <td>${fmt(yWithdrawn)}</td>
+        <td>${fmt(yInterest)}</td>
+        <td>${fmt(balance)}</td>
+      </tr>`;
+
+      if (balance <= 0 && y < years) {
+        break;
+      }
+    }
+
+    document.getElementById('finalOut').innerText = fmt(balance);
+    document.getElementById('invOut').innerText = fmt(P);
+    document.getElementById('withdrawnOut').innerText = fmt(totalWithdrawn);
+    document.getElementById('earnedOut').innerText = fmt(totalInterest);
+    document.getElementById('swpTableBody').innerHTML = rowsHtml;
+
+    const alertEl = document.getElementById('statusAlert');
+    alertEl.style.display = 'block';
+    if (depletedMonth !== null) {
+      const depY = Math.floor(depletedMonth / 12);
+      const depM = depletedMonth % 12;
+      alertEl.className = 'alert-box alert-warn';
+      alertEl.innerText = `⚠️ Is withdrawal rate par aapka corpus lagbhag ${depY} saal ${depM} mahine mein khatam ho jayega.`;
+    } else {
+      alertEl.className = 'alert-box alert-ok';
+      alertEl.innerText = `✅ Aapka corpus ${years} saal poore hone ke baad bhi positive balance (${fmt(balance)}) ke saath surakshit hai.`;
+    }
+  }
+
+  calculateSWP();
+</script>
+
+</body>
+</html>
 
