@@ -1,1 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Loan EMI & Interest Calculator India 2026 (Bullet & Monthly) - CalcDost</title>
+  <meta name="description" content="Online Gold Loan Calculator se Monthly EMI, Interest-Only payment aur Bullet Repayment interest calculate karein. Muthoot, SBI aur HDFC gold loan rules ke saath free tool." />
+  <meta name="keywords" content="gold loan emi calculator, gold loan interest calculator india, bullet repayment gold loan calculator, muthoot sbi gold loan calculator, sona loan byaj calculator" />
+  <link rel="canonical" href="https://clacdost.in/gold-loan-emi-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Gold par kitna loan mil sakta hai (LTV Ratio)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RBI ke standard guidelines ke anusar banks aur NBFCs aapke gold (22K ya 18K jewellery) ki market value ka aam taur par maximum 75% tak loan (LTV ratio) de sakte hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gold Loan mein Bullet Repayment kya hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bullet Repayment mein aapko har mahine EMI ya interest nahi dena padta, balki loan tenure poora hone par ek hi baar mein poora principal aur total interest jama karna hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --gold: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .emi-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .emi-highlight small { color: var(--muted); font-weight: 600; }
+    .emi-value { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .note-box { margin-top: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 11px 14px; border-radius: 8px; font-size: 0.88rem; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Gold Loan EMI & Interest Calculator (2026)</h1>
+    <p class="subtitle">Monthly EMI, Interest-Only payment ya Bullet Repayment ke hisab se apne Gold Loan ka exact interest aur total payable amount nikaalein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="amount">Gold Loan Amount (₹)</label>
+        <input type="number" id="amount" value="200000" oninput="calculateGoldLoan()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setAmt(50000)">₹50k</button>
+          <button type="button" class="preset-btn" onclick="setAmt(200000)">₹2 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setAmt(500000)">₹5 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.1" value="10.5" oninput="calculateGoldLoan()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRate(9.0)">9% (Bank)</button>
+          <button type="button" class="preset-btn" onclick="setRate(10.5)">10.5%</button>
+          <button type="button" class="preset-btn" onclick="setRate(14.0)">14% (NBFC)</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="months">Tenure (Months)</label>
+        <input type="number" id="months" value="12" min="1" max="36" oninput="calculateGoldLoan()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setMo(6)">6 Mo</button>
+          <button type="button" class="preset-btn" onclick="setMo(12)">12 Mo</button>
+          <button type="button" class="preset-btn" onclick="setMo(24)">24 Mo</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="repayType">Repayment Type</label>
+        <select id="repayType" onchange="calculateGoldLoan()">
+          <option value="emi" selected>Standard Monthly EMI</option>
+          <option value="interest_only">Interest-Only Monthly + Principal at End</option>
+          <option value="bullet">Bullet Repayment (All at Maturity)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateGoldLoan()">Calculate Gold Loan</button>
+
+    <div class="result-box">
+      <div class="emi-highlight">
+        <small id="mainLabel">Monthly Gold Loan EMI</small>
+        <div class="emi-value" id="mainOut">₹17,630</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="loanOut">₹2,00,000</span><small>Principal Loan</small></div>
+        <div class="stat-item"><span id="interestOut">₹11,556</span><small>Total Interest</small></div>
+        <div class="stat-item"><span id="totalOut">₹2,11,556</span><small>Total Payment</small></div>
+      </div>
+
+      <div class="note-box" id="ltvNote"></div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Gold Loan Repayment ke 3 Tareeke</h2>
+    <ul>
+      <li><strong>Standard Monthly EMI:</strong> Ismein har mahine principal aur interest dono ka ek fixed hissa kat-ta hai. Yeh aam taur par sabse sasta padta hai kyunki balance har mahine ghatta hai.</li>
+      <li><strong>Interest-Only Monthly:</strong> Har mahine sirf interest dena hota hai, aur tenure khatam hone par poora principal ek saath jama karna padta hai.</li>
+      <li><strong>Bullet Repayment:</strong> Tenure ke dauran kuch nahi dena hota—seedha maturity par principal aur interest ek saath chukana hota hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="gold-price-calculator.html">Gold Price Calculator</a>
+      <a href="personal-loan-emi-calculator.html">Personal Loan EMI</a>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setAmt(v) { document.getElementById('amount').value = v; calculateGoldLoan(); }
+  function setRate(v) { document.getElementById('rate').value = v; calculateGoldLoan(); }
+  function setMo(v) { document.getElementById('months').value = v; calculateGoldLoan(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateGoldLoan() {
+    const P = parseFloat(document.getElementById('amount').value) || 0;
+    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+    const n = parseInt(document.getElementById('months').value, 10) || 12;
+    const mode = document.getElementById('repayType').value;
+
+    if (P <= 0 || n <= 0) return;
+
+    const r = annualRate / 12 / 100;
+    let mainPay = 0, totalInt = 0, totalPay = 0, label = '';
+
+    if (mode === 'emi') {
+      label = 'Monthly Gold Loan EMI';
+      mainPay = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      totalPay = mainPay * n;
+      totalInt = totalPay - P;
+    } else if (mode === 'interest_only') {
+      label = 'Monthly Interest Payable';
+      mainPay = P * r;
+      totalInt = mainPay * n;
+      totalPay = P + totalInt;
+    } else {
+      label = 'Total Bullet Payment at Maturity';
+      totalInt = P * (annualRate / 100) * (n / 12);
+      totalPay = P + totalInt;
+      mainPay = totalPay;
+    }
+
+    document.getElementById('mainLabel').innerText = label;
+    document.getElementById('mainOut').innerText = fmt(mainPay);
+    document.getElementById('loanOut').innerText = fmt(P);
+    document.getElementById('interestOut').innerText = fmt(totalInt);
+    document.getElementById('totalOut').innerText = fmt(totalPay);
+
+    const approxGoldNeeded = P / 0.75;
+    document.getElementById('ltvNote').innerHTML = `💡 <strong>LTV Tip:</strong> 75% LTV rule ke hisab se ${fmt(P)} ka loan lene ke liye lagbhag <strong>${fmt(approxGoldNeeded)}</strong> value ke gold jewellery ki zaroorat padegi.`;
+  }
+
+  calculateGoldLoan();
+</script>
+
+</body>
+</html>
 
