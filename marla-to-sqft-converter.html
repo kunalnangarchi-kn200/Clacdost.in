@@ -1,1 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marla to Sq Ft Converter India 2026 (1 Marla = 272.25 / 225 Sq Ft) - CalcDost</title>
+  <meta name="description" content="Online Marla to Square Feet (Sq Ft) Converter se 1 Marla, 5 Marla, 10 Marla ya 1 Kanal plot ko exact Square Feet, Gaj aur Sq Meter mein turant convert karein bilkul free." />
+  <meta name="keywords" content="marla to sq ft, 1 marla in square feet, 5 marla plot size in sq ft, marla to gaj converter, kanal to marla calculator india, marla to sqft in hindi" />
+  <link rel="canonical" href="https://clacdost.in/marla-to-sqft-converter.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 Marla mein kitne Square Feet (Sq Ft) hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "India ke standard revenue records (Punjab, Haryana, Himachal, J&K) mein 1 Marla = 272.25 Square Feet (30.25 Gaj) hota hai. Kuch urban housing societies mein 1 Marla = 225 Square Feet (25 Gaj) bhi use kiya jaata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 Kanal mein kitne Marla aur Square Feet hote hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 Kanal barabar 20 Marla hota hai. Standard 272.25 sq ft/marla ke hisab se 1 Kanal = 5,445 Square Feet (605 Gaj) hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.02rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.75rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.88rem; margin: 12px 0; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    td:last-child, th:last-child { text-align: right; font-weight: 600; }
+    th { background: #f8fafc; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Marla to Square Feet Converter (Marla ↔ Sq Ft)</h1>
+    <p class="subtitle">Standard (272.25 sq ft) ya Urban (225 sq ft) Marla select karein aur turant Square Feet, Gaj, Square Meter aur Kanal mein conversion dekhein.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabM2S" onclick="setMode('m2s')">Marla → Square Feet</button>
+      <button type="button" class="tab-btn" id="tabS2M" onclick="setMode('s2m')">Square Feet → Marla</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="inputVal" id="inputLabel">Enter Area in Marla</label>
+        <input type="number" id="inputVal" step="any" min="0" value="5" oninput="convertMarla()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal(3)">3 Marla</button>
+          <button type="button" class="preset-btn" onclick="setVal(5)">5 Marla</button>
+          <button type="button" class="preset-btn" onclick="setVal(10)">10 Marla</button>
+          <button type="button" class="preset-btn" onclick="setVal(20)">20 (1 Kanal)</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="marlaSize">Marla Standard Size</label>
+        <select id="marlaSize" onchange="convertMarla()">
+          <option value="272.25" selected>Standard Revenue (1 Marla = 272.25 Sq Ft)</option>
+          <option value="225">Urban / Society Plot (1 Marla = 225 Sq Ft)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="convertMarla()">Convert Marla & Sq Ft</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small id="resLabel">5 Marla in Square Feet</small>
+        <div class="total-val" id="mainOut">1,361.25 sq ft</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="marlaOut">5.00 Marla</span><small>Total Marla</small></div>
+        <div class="stat-item"><span id="gajOut">151.25 Gaj</span><small>Gaj (Sq Yard)</small></div>
+        <div class="stat-item"><span id="sqmOut">126.46 m²</span><small>Square Meter</small></div>
+        <div class="stat-item"><span id="kanalOut">0.25 Kanal</span><small>Kanal (20 Marla)</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide & Chart -->
+  <div class="card">
+    <h2>Marla to Sq Ft Conversion Formula</h2>
+    <div class="formula-box">
+      • Standard Revenue: 1 Marla = 272.25 Sq Ft = 30.25 Gaj<br>
+      • Urban Society: 1 Marla = 225 Sq Ft = 25 Gaj<br>
+      • 1 Kanal = 20 Marla
+    </div>
+
+    <h2>Quick Marla to Sq Ft Chart (272.25 Standard)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Area (Marla)</th>
+          <th>Square Feet (Sq Ft)</th>
+          <th>Gaj (Sq Yard)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 Marla</td><td>272.25 sq ft</td><td>30.25 Gaj</td></tr>
+        <tr><td>3 Marla</td><td>816.75 sq ft</td><td>90.75 Gaj</td></tr>
+        <tr><td>5 Marla</td><td>1,361.25 sq ft</td><td>151.25 Gaj</td></tr>
+        <tr><td>10 Marla</td><td>2,722.50 sq ft</td><td>302.50 Gaj</td></tr>
+        <tr><td>20 Marla (1 Kanal)</td><td>5,445.00 sq ft</td><td>605.00 Gaj</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="gaj-to-square-feet-converter.html">Gaj to Square Feet</a>
+      <a href="acre-to-bigha-converter.html">Acre to Bigha Converter</a>
+      <a href="land-area-converter.html">Land Area Converter</a>
+      <a href="construction-cost-calculator.html">Construction Cost Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let mode = 'm2s';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tabM2S').classList.toggle('active', m === 'm2s');
+    document.getElementById('tabS2M').classList.toggle('active', m === 's2m');
+    document.getElementById('inputLabel').innerText = m === 'm2s'
+      ? 'Enter Area in Marla'
+      : 'Enter Area in Square Feet (sq ft)';
+    convertMarla();
+  }
+
+  function setVal(v) {
+    document.getElementById('inputVal').value = v;
+    convertMarla();
+  }
+
+  function fmt(n, dec = 2) {
+    return n.toLocaleString('en-IN', { maximumFractionDigits: dec });
+  }
+
+  function convertMarla() {
+    const val = Math.max(0, parseFloat(document.getElementById('inputVal').value) || 0);
+    const sqftPerMarla = parseFloat(document.getElementById('marlaSize').value) || 272.25;
+
+    let marla = 0;
+    let sqFt = 0;
+
+    if (mode === 'm2s') {
+      marla = val;
+      sqFt = val * sqftPerMarla;
+      document.getElementById('resLabel').innerText = `${fmt(marla, 3)} Marla in Square Feet`;
+      document.getElementById('mainOut').innerText = `${fmt(sqFt, 2)} sq ft`;
+    } else {
+      sqFt = val;
+      marla = val / sqftPerMarla;
+      document.getElementById('resLabel').innerText = `${fmt(sqFt, 2)} Sq Ft in Marla`;
+      document.getElementById('mainOut').innerText = `${fmt(marla, 3)} Marla`;
+    }
+
+    const gaj = sqFt / 9;
+    const sqm = sqFt / 10.7639104;
+    const kanal = marla / 20;
+
+    document.getElementById('marlaOut').innerText = `${fmt(marla, 2)} Marla`;
+    document.getElementById('gajOut').innerText = `${fmt(gaj, 2)} Gaj`;
+    document.getElementById('sqmOut').innerText = `${fmt(sqm, 2)} m²`;
+    document.getElementById('kanalOut').innerText = `${fmt(kanal, 3)} Kanal`;
+  }
+
+  convertMarla();
+</script>
+
+</body>
+</html>
 
