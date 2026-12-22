@@ -1,1 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profit & Loss Calculator Online (Labh Hani & Margin % - Hindi & English) - CalcDost</title>
+  <meta name="description" content="Online Profit & Loss Calculator se kisi bhi product ya business ka Labh/Hani (Profit/Loss), Profit Percentage, aur Selling Margin calculate karein bilkul free. Hindi & English guide." />
+  <meta name="keywords" content="profit and loss calculator, labh hani calculator, profit percentage formula, cp sp calculator in hindi, business margin calculator india" />
+  <link rel="canonical" href="https://clacdost.in/profit-loss-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Profit aur Loss Percentage calculate karne ka formula kya hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Profit % = ((Selling Price - Cost Price) / Cost Price) x 100. Loss % = ((Cost Price - Selling Price) / Cost Price) x 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Markup Percentage aur Profit Margin mein kya antar hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Markup Percentage (ya standard Profit %) Cost Price par calculate hota hai, jabki Profit Margin hamesha Selling Price par calculate hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --red: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Profit & Loss Calculator (Labh aur Hani)</h1>
+    <p class="subtitle">Product ki Kharid Keemat (CP), Extra Kharch aur Bikri Keemat (SP) daal kar exact Labh/Hani, Profit % aur Margin % turant nikaalein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="cp">Cost Price / Kharid Moolya (₹)</label>
+        <input type="number" id="cp" value="1000" oninput="calculatePL()" />
+      </div>
+
+      <div>
+        <label for="extra">Extra Expense (Shipping / Packing) (₹)</label>
+        <input type="number" id="extra" value="0" oninput="calculatePL()" />
+      </div>
+
+      <div>
+        <label for="sp">Selling Price / Vikray Moolya (₹)</label>
+        <input type="number" id="sp" value="1250" oninput="calculatePL()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculatePL()">Calculate Profit / Loss</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small id="statusLabel">Net Profit (Shuddh Labh)</small>
+        <div class="total-val" id="diffOut">₹250.00</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="totalCostOut">₹1,000.00</span><small>Total Cost (CP+Exp)</small></div>
+        <div class="stat-item"><span id="pctOut">25.00%</span><small id="pctLabel">Profit % (Markup)</small></div>
+        <div class="stat-item"><span id="marginOut">20.00%</span><small>Net Margin % (on SP)</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Labh aur Hani (Profit & Loss) Kaise Nikaalte Hain?</h2>
+    <p>Vyapar (business) aur competitive exams dono mein <strong>Profit aur Loss</strong> nikaalne ke basic formulas yeh hain:</p>
+
+    <div class="formula-box">
+      • Profit (Labh) = SP − Total CP<br>
+      • Profit % = (Profit ÷ Total CP) × 100<br>
+      • Loss (Hani) = Total CP − SP<br>
+      • Loss % = (Loss ÷ Total CP) × 100
+    </div>
+    <ul>
+      <li><strong>Total Cost Price (CP):</strong> Kharid keemat + Transport, Packing ya Repair ka kharch.</li>
+      <li><strong>Profit Margin vs Markup:</strong> <em>Markup %</em> hamesha Cost Price par nikaala jaata hai, jabki <em>Profit Margin %</em> hamesha Selling Price par calculate hota hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="discount-calculator.html">Discount Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="margin-markup-calculator.html">Margin vs Markup Calculator</a>
+      <a href="gst-calculator.html">GST Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function fmt(num) {
+    return '₹' + Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calculatePL() {
+    const cp = Math.max(0, parseFloat(document.getElementById('cp').value) || 0);
+    const extra = Math.max(0, parseFloat(document.getElementById('extra').value) || 0);
+    const sp = Math.max(0, parseFloat(document.getElementById('sp').value) || 0);
+
+    const totalCost = cp + extra;
+    const diff = sp - totalCost;
+    const markupPct = totalCost > 0 ? (diff / totalCost) * 100 : 0;
+    const marginPct = sp > 0 ? (diff / sp) * 100 : 0;
+
+    const statusLabel = document.getElementById('statusLabel');
+    const diffOut = document.getElementById('diffOut');
+    const pctLabel = document.getElementById('pctLabel');
+
+    document.getElementById('totalCostOut').innerText = fmt(totalCost);
+    document.getElementById('marginOut').innerText = marginPct.toFixed(2) + '%';
+
+    if (diff > 0) {
+      statusLabel.innerText = 'Net Profit (Shuddh Labh)';
+      diffOut.style.color = 'var(--green)';
+      diffOut.innerText = '+' + fmt(diff);
+      pctLabel.innerText = 'Profit % (Markup)';
+      document.getElementById('pctOut').innerText = '+' + markupPct.toFixed(2) + '%';
+    } else if (diff < 0) {
+      statusLabel.innerText = 'Net Loss (Shuddh Hani)';
+      diffOut.style.color = 'var(--red)';
+      diffOut.innerText = '−' + fmt(diff);
+      pctLabel.innerText = 'Loss %';
+      document.getElementById('pctOut').innerText = markupPct.toFixed(2) + '%';
+    } else {
+      statusLabel.innerText = 'No Profit, No Loss (Break-Even)';
+      diffOut.style.color = 'var(--primary)';
+      diffOut.innerText = '₹0.00';
+      pctLabel.innerText = 'Profit / Loss %';
+      document.getElementById('pctOut').innerText = '0.00%';
+    }
+  }
+
+  calculatePL();
+</script>
+
+</body>
+</html>
 
