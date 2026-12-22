@@ -1,1 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGPA to SGPA Calculator 2026 (Target CGPA Planner) - CalcDost</title>
+  <meta name="description" content="Online CGPA to SGPA Calculator se jaanein ki apna target CGPA pane ke liye agle semester mein kitna SGPA chahiye. All Indian universities (10-point scale) ke liye free tool." />
+  <meta name="keywords" content="cgpa to sgpa calculator, target cgpa calculator, next semester sgpa calculator, cgpa se sgpa kaise nikale in hindi, college cgpa planner" />
+  <link rel="canonical" href="https://clacdost.in/cgpa-to-sgpa-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "CGPA se agle semester ka Required SGPA kaise nikaalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Agar sabhi semesters ke credits barabar hon, toh formula hai: Required SGPA = (Target CGPA x (Completed Semesters + 1)) - (Current CGPA x Completed Semesters)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kya CGPA ko seedha SGPA mein convert kiya ja sakta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sabhi semesters mein barabar credits hone par aapka average SGPA aapke CGPA ke barabar hi hota hai. Yeh tool aapko aapka target CGPA achieve karne ke liye next semester ka exact required SGPA batata hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --red: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+    .note-box { padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-align: center; }
+    .note-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .note-warn { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>CGPA to SGPA Calculator (Target Planner)</h1>
+    <p class="subtitle">Apna Current CGPA aur Target CGPA daalein aur dekhein ki agle semester (ya remaining semesters) mein aapko kitna SGPA lana hoga.</p>
+
+    <div class="grid">
+      <div>
+        <label for="currCgpa">Current CGPA (0.0 – 10.0)</label>
+        <input type="number" id="currCgpa" step="0.01" min="0" max="10" value="7.8" oninput="calcTargetSGPA()" />
+      </div>
+
+      <div>
+        <label for="doneSem">Completed Semesters</label>
+        <input type="number" id="doneSem" min="1" max="10" value="3" oninput="calcTargetSGPA()" />
+      </div>
+
+      <div>
+        <label for="targetCgpa">Target CGPA (0.0 – 10.0)</label>
+        <input type="number" id="targetCgpa" step="0.01" min="0" max="10" value="8.0" oninput="calcTargetSGPA()" />
+      </div>
+
+      <div>
+        <label for="remSem">Remaining Semesters to Achieve</label>
+        <input type="number" id="remSem" min="1" max="8" value="1" oninput="calcTargetSGPA()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcTargetSGPA()">Calculate Required SGPA</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Required Average SGPA per Remaining Semester</small>
+        <div class="total-val" id="reqOut">8.60</div>
+      </div>
+
+      <div id="statusNote" class="note-box note-ok"></div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>CGPA se Required SGPA Kaise Calculate Hota Hai?</h2>
+    <p>Yeh tool maanta hai ki sabhi semesters ke <strong>credits barabar</strong> hain. Isse aap aasani se apna study target set kar sakte hain:</p>
+
+    <div class="formula-box">
+      Required SGPA = [(Target CGPA × Total Semesters) − (Current CGPA × Completed Semesters)] ÷ Remaining Semesters
+    </div>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="sgpa-to-percentage-calculator.html">SGPA to Percentage</a>
+      <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a>
+      <a href="attendance-percentage-calculator.html">Attendance % Calculator</a>
+      <a href="ssc-marks-percentage-calculator.html">SSC Marks % Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function calcTargetSGPA() {
+    const curr = parseFloat(document.getElementById('currCgpa').value) || 0;
+    const done = parseInt(document.getElementById('doneSem').value, 10) || 1;
+    const target = parseFloat(document.getElementById('targetCgpa').value) || 0;
+    const rem = parseInt(document.getElementById('remSem').value, 10) || 1;
+
+    const totalSem = done + rem;
+    const req = ((target * totalSem) - (curr * done)) / rem;
+
+    const outEl = document.getElementById('reqOut');
+    const noteEl = document.getElementById('statusNote');
+
+    outEl.innerText = req.toFixed(2);
+
+    if (req > 10) {
+      outEl.style.color = 'var(--red)';
+      noteEl.className = 'note-box note-warn';
+      noteEl.innerText = `⚠️ ${rem} semester mein ${target.toFixed(2)} CGPA pana sambhav nahi hai (10.0 se zyada SGPA chahiye). Remaining semesters badha kar check karein.`;
+    } else if (req < 0) {
+      outEl.style.color = 'var(--green)';
+      outEl.innerText = '0.00';
+      noteEl.className = 'note-box note-ok';
+      noteEl.innerText = `✅ Badhai ho! Aapka current CGPA pehle hi aapke target se kaafi upar hai.`;
+    } else {
+      outEl.style.color = 'var(--primary)';
+      noteEl.className = 'note-box note-ok';
+      noteEl.innerText = `🎯 Target ${target.toFixed(2)} CGPA paane ke liye aapko agle ${rem} semester mein kam se kam ${req.toFixed(2)} average SGPA lana hoga.`;
+    }
+  }
+
+  calcTargetSGPA();
+</script>
+
+</body>
+</html>
 
