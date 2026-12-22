@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brick Calculator India 2026 (Eent, Cement & Sand Estimate) - CalcDost</title>
+  <meta name="description" content="Online Brick Calculator India se kisi bhi deewar (4.5 inch ya 9 inch wall) mein lagne wali exact eent (bricks), cement bags, sand (ret) aur cost turant calculate karein bilkul free." />
+  <meta name="keywords" content="brick calculator india, eent calculation formula, 9 inch wall brick quantity, 4 inch wall bricks per sq ft, deewar me kitni eent lagegi in hindi" />
+  <link rel="canonical" href="https://clacdost.in/brick-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "100 sq ft ki 9 inch deewar mein kitni eent (bricks) lagti hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aam taur par 100 sq ft ki 9 inch (full brick) deewar mein lagbhag 950 se 1,000 standard bricks (mortar ke saath) lagti hain, jabki 4.5 inch (partition) deewar mein lagbhag 480 se 500 bricks lagti hain."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 cubic meter brickwork mein kitni eent lagti hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard Indian modular brick (190 x 90 x 90 mm) aur 10 mm mortar joint ke hisab se 1 cubic meter (m³) brickwork mein lagbhag 500 bricks lagti hain."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --brick: #b45309;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--brick); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.08rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Brick Calculator India (Eent, Cement & Sand)</h1>
+    <p class="subtitle">Deewar ki Lambai, Unchai aur Motai (4.5 in / 9 in) daal kar exact Eent (Bricks), Cement Bags aur Sand (Ret) ka estimate turant nikaalein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="wallL">Wall Length (Feet)</label>
+        <input type="number" id="wallL" min="1" step="0.5" value="10" oninput="calcBricks()" />
+      </div>
+
+      <div>
+        <label for="wallH">Wall Height (Feet)</label>
+        <input type="number" id="wallH" min="1" step="0.5" value="10" oninput="calcBricks()" />
+      </div>
+
+      <div>
+        <label for="wallT">Wall Thickness</label>
+        <select id="wallT" onchange="calcBricks()">
+          <option value="0.375">4.5 Inch (Single / Partition Wall)</option>
+          <option value="0.75" selected>9 Inch (Double / Main Wall)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="deduct">Door/Window Deduction (Sq Ft)</label>
+        <input type="number" id="deduct" min="0" value="0" oninput="calcBricks()" />
+      </div>
+
+      <div>
+        <label for="wastage">Wastage Allowance (%)</label>
+        <input type="number" id="wastage" min="0" max="20" value="5" oninput="calcBricks()" />
+      </div>
+
+      <div>
+        <label for="brickRate">Price per Brick (₹) — Optional</label>
+        <input type="number" id="brickRate" min="0" step="0.5" value="8" oninput="calcBricks()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcBricks()">Calculate Bricks & Mortar</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Estimated Total Bricks Required (Incl. Wastage)</small>
+        <div class="total-val" id="bricksOut">1,000 Bricks</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="cementOut">4.2 Bags</span><small>Approx. Cement (1:6 Ratio)</small></div>
+        <div class="stat-item"><span id="sandOut">25 cu ft</span><small>Approx. Sand (Ret)</small></div>
+        <div class="stat-item"><span id="costOut">₹8,000</span><small>Est. Brick Material Cost</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Deewar mein Eent (Bricks) Kaise Calculate Karte Hain?</h2>
+    <div class="formula-box">
+      • Net Wall Area (sq ft) = (Length × Height) − Door/Window Area<br>
+      • Wall Volume (cu ft) = Net Wall Area × Thickness (0.375 ft ya 0.75 ft)<br>
+      • 1 m³ (35.31 cu ft) Brickwork ≈ 500 Standard Bricks
+    </div>
+    <p><em>Note:</em> Yeh estimate standard Indian red bricks aur 1:6 cement-sand mortar ratio par aadharit hai. Local brick size aur mistri ke mortar thickness ke hisab se actual quantity thodi alag ho sakti hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="tile-calculator.html">Tile Calculator</a>
+      <a href="paint-calculator.html">Wall Paint Calculator</a>
+      <a href="construction-cost-calculator.html">Construction Cost Calculator</a>
+      <a href="land-area-converter.html">Land Area Converter</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function calcBricks() {
+    const l = Math.max(0, parseFloat(document.getElementById('wallL').value) || 0);
+    const h = Math.max(0, parseFloat(document.getElementById('wallH').value) || 0);
+    const t = parseFloat(document.getElementById('wallT').value) || 0.75;
+    const deduct = Math.max(0, parseFloat(document.getElementById('deduct').value) || 0);
+    const wastage = Math.max(0, parseFloat(document.getElementById('wastage').value) || 0);
+    const rate = Math.max(0, parseFloat(document.getElementById('brickRate').value) || 0);
+
+    const netArea = Math.max(0, (l * h) - deduct);
+    const volCuFt = netArea * t;
+    const volM3 = volCuFt / 35.3147;
+
+    // 500 modular bricks per m3
+    const baseBricks = volM3 * 500;
+    const totalBricks = Math.ceil(baseBricks * (1 + wastage / 100));
+
+    // Mortar approx 30% wet volume, dry factor 1.33 -> 1:6 ratio
+    const dryMortarM3 = volM3 * 0.30 * 1.33;
+    const cementM3 = dryMortarM3 / 7;
+    const cementBags = cementM3 / 0.0347; // 1 bag (50kg) = 0.0347 m3
+    const sandCuFt = (cementM3 * 6) * 35.3147;
+    const brickCost = totalBricks * rate;
+
+    document.getElementById('bricksOut').innerText = totalBricks.toLocaleString('en-IN') + ' Bricks';
+    document.getElementById('cementOut').innerText = cementBags.toFixed(1) + ' Bags';
+    document.getElementById('sandOut').innerText = Math.round(sandCuFt) + ' cu ft';
+    document.getElementById('costOut').innerText = '₹' + Math.round(brickCost).toLocaleString('en-IN');
+  }
+
+  calcBricks();
+</script>
+
+</body>
+</html>
