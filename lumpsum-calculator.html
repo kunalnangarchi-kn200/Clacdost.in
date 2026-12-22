@@ -1,1 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumpsum Calculator India 2026 (Mutual Fund One-Time Return) - CalcDost</title>
+  <meta name="description" content="Online Lumpsum Calculator se Mutual Fund one-time investment ka future value, wealth gain aur year-by-year growth calculate karein bilkul free. Hindi & English guide." />
+  <meta name="keywords" content="lumpsum calculator, mutual fund lumpsum calculator india, one time investment calculator, 1 lakh lumpsum for 10 years, lumpsum vs sip calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/lumpsum-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Lumpsum investment return kaise calculate hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lumpsum investment compound interest formula par kaam karta hai: A = P x (1 + r)^t, jahan P = One-time investment amount, r = expected annual return rate (decimal mein), aur t = investment ka samay (years mein)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Lumpsum aur SIP mein kya behtar hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Agar aapke paas ek saath bada paisa (jaise bonus ya property sale ka paisa) hai aur aap lambe samay ke liye invest kar sakte hain, toh Lumpsum sahi rehta hai. Agar aap har mahine salary se thoda-thoda invest karna chahte hain aur market volatility ka risk kam rakhna chahte hain, toh SIP behtar option maana jaata hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: var(--green); overflow: hidden; display: flex; }
+    .bar-invested { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Lumpsum Calculator India (Mutual Fund One-Time Return)</h1>
+    <p class="subtitle">Ek baar (One-Time) invest ki gayi rashi par expected return aur future maturity value turant calculate karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="amount">Total Investment Amount (₹)</label>
+        <input type="number" id="amount" value="100000" oninput="calculateLumpsum()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setAmt(50000)">₹50,000</button>
+          <button type="button" class="preset-btn" onclick="setAmt(100000)">₹1 Lakh</button>
+          <button type="button" class="preset-btn" onclick="setAmt(500000)">₹5 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Expected Return Rate (% p.a.)</label>
+        <input type="number" id="rate" step="0.5" value="12" oninput="calculateLumpsum()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRate(10)">10%</button>
+          <button type="button" class="preset-btn" onclick="setRate(12)">12%</button>
+          <button type="button" class="preset-btn" onclick="setRate(15)">15%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="years">Time Period (Years)</label>
+        <input type="number" id="years" value="10" min="1" max="40" oninput="calculateLumpsum()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setYrs(5)">5 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setYrs(10)">10 Yrs</button>
+          <button type="button" class="preset-btn" onclick="setYrs(20)">20 Yrs</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateLumpsum()">Calculate Lumpsum Return</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Estimated Future Value</small>
+        <div class="total-val" id="totalOut">₹3,10,585</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="invOut">₹1,00,000</span><small>Total Invested</small></div>
+        <div class="stat-item"><span id="gainOut">₹2,10,585</span><small>Est. Wealth Gain</small></div>
+        <div class="stat-item"><span id="multOut">3.11x</span><small>Money Multiplier</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-invested" id="invBar" style="width:32%"></div></div>
+        <div class="bar-legend">
+          <span id="invPct">🔵 Invested: 32%</span>
+          <span id="gainPct">🟢 Est. Returns: 68%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year-wise Breakdown -->
+  <div class="card">
+    <h2>Year-By-Year Growth Table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Invested (₹)</th>
+            <th>Est. Profit (₹)</th>
+            <th>Total Value (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="lumpsumTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Mutual Fund Lumpsum Formula Kaise Kaam Karta Hai?</h2>
+    <p><strong>Lumpsum</strong> ka matlab hota hai ek saath badi rashi invest karna. Ismein market returns annual compounding ke hisab se estimate kiye jaate hain:</p>
+
+    <div class="formula-box">
+      A = P × (1 + r)^t
+    </div>
+    <ul>
+      <li><strong>A:</strong> Estimated future maturity value</li>
+      <li><strong>P:</strong> One-time investment amount</li>
+      <li><strong>r:</strong> Expected annual return rate (decimal mein, jaise 0.12)</li>
+      <li><strong>t:</strong> Investment time period (Years mein)</li>
+    </ul>
+    <p><em>Note:</em> Mutual fund returns market-linked hote hain aur yeh estimates sirf financial planning ke liye hain.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="sip-calculator.html">SIP Return Calculator</a>
+      <a href="swp-calculator.html">SWP Calculator</a>
+      <a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setAmt(v) { document.getElementById('amount').value = v; calculateLumpsum(); }
+  function setRate(v) { document.getElementById('rate').value = v; calculateLumpsum(); }
+  function setYrs(v) { document.getElementById('years').value = v; calculateLumpsum(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateLumpsum() {
+    const P = parseFloat(document.getElementById('amount').value) || 0;
+    const rate = parseFloat(document.getElementById('rate').value) || 0;
+    const years = parseInt(document.getElementById('years').value, 10) || 1;
+
+    if (P <= 0 || years <= 0) return;
+
+    const r = rate / 100;
+    const total = P * Math.pow(1 + r, years);
+    const gain = total - P;
+
+    document.getElementById('totalOut').innerText = fmt(total);
+    document.getElementById('invOut').innerText = fmt(P);
+    document.getElementById('gainOut').innerText = fmt(gain);
+    document.getElementById('multOut').innerText = (total / P).toFixed(2) + 'x';
+
+    const invPct = Math.round((P / total) * 100);
+    const gainPct = 100 - invPct;
+    document.getElementById('invBar').style.width = invPct + '%';
+    document.getElementById('invPct').innerText = `🔵 Invested: ${invPct}%`;
+    document.getElementById('gainPct').innerText = `🟢 Est. Returns: ${gainPct}%`;
+
+    let rowsHtml = '';
+    for (let y = 1; y <= years; y++) {
+      const val = P * Math.pow(1 + r, y);
+      const profit = val - P;
+      rowsHtml += `<tr>
+        <td>Year ${y}</td>
+        <td>${fmt(P)}</td>
+        <td>${fmt(profit)}</td>
+        <td>${fmt(val)}</td>
+      </tr>`;
+    }
+    document.getElementById('lumpsumTableBody').innerHTML = rowsHtml;
+  }
+
+  calculateLumpsum();
+</script>
+
+</body>
+</html>
 
