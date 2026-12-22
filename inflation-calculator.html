@@ -1,1 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inflation Calculator India 2026 (Future Value & Purchasing Power) - CalcDost</title>
+  <meta name="description" content="Online Inflation Calculator India se mehangai (inflation) ka asar calculate karein. Jaanein ki aaj ke ₹1 lakh ki keemat 10 ya 20 saal baad kitni reh jayegi aur future cost kya hogi." />
+  <meta name="keywords" content="inflation calculator india, mehangai calculator, future value inflation calculator, purchasing power calculator in hindi, rupee value after 10 years" />
+  <link rel="canonical" href="https://clacdost.in/inflation-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Inflation (Mehangai) kaise calculate karte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Future Cost nikaalne ka formula hai: Future Value = Present Value × (1 + r/100)^n, jahan r annual inflation rate (%) aur n number of years hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "India mein average inflation rate kitna maana jaata hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Long-term financial planning ke liye India mein aam taur par 5% se 7% annual inflation rate ka estimate liya jaata hai. Education aur healthcare inflation isse zyada ho sakta hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --red: #dc2626;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.1rem; font-weight: 800; color: var(--red); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    th { background: #f8fafc; font-weight: 700; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Inflation Calculator India (Mehangai Calculator)</h1>
+    <p class="subtitle">Aaj ki keemat (Present Cost), Annual Inflation Rate (%) aur Time Period (Years) daal kar jaanein ki future mein wahi cheez kitne ki hogi.</p>
+
+    <div class="grid">
+      <div>
+        <label for="amount">Current Cost / Amount (₹)</label>
+        <input type="number" id="amount" min="1" value="100000" oninput="calcInflation()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setAmt(50000)">₹50K</button>
+          <button type="button" class="preset-btn" onclick="setAmt(100000)">₹1L</button>
+          <button type="button" class="preset-btn" onclick="setAmt(1000000)">₹10L</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Annual Inflation Rate (%)</label>
+        <input type="number" id="rate" min="0" max="30" step="0.1" value="6" oninput="calcInflation()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRate(5)">5%</button>
+          <button type="button" class="preset-btn" onclick="setRate(6)">6%</button>
+          <button type="button" class="preset-btn" onclick="setRate(7)">7%</button>
+          <button type="button" class="preset-btn" onclick="setRate(8)">8%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="years">Time Period (Years)</label>
+        <input type="number" id="years" min="1" max="50" value="10" oninput="calcInflation()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setYears(5)">5 Yr</button>
+          <button type="button" class="preset-btn" onclick="setYears(10)">10 Yr</button>
+          <button type="button" class="preset-btn" onclick="setYears(15)">15 Yr</button>
+          <button type="button" class="preset-btn" onclick="setYears(20)">20 Yr</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcInflation()">Calculate Inflation Impact</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Future Cost after <span id="yrLbl">10</span> Years</small>
+        <div class="total-val" id="futureOut">₹1,79,085</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="extraOut">₹79,085</span><small>Total Inflation Increase</small></div>
+        <div class="stat-item"><span id="powerOut">₹55,839</span><small>Future Purchasing Power</small></div>
+        <div class="stat-item"><span id="pctOut">+79.1%</span><small>Total Cost Rise (%)</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Future Cost (₹)</th>
+              <th>Value of Today's Money (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="yearBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Inflation (Mehangai) Kaise Calculate Hoti Hai?</h2>
+    <div class="formula-box">
+      • Future Cost = Present Cost × (1 + r / 100)^n<br>
+      • Purchasing Power = Present Amount ÷ (1 + r / 100)^n
+    </div>
+    <ul>
+      <li><strong>Purchasing Power ka Matlab:</strong> Agar aap ₹1,00,000 bina invest kiye cash mein rakhte hain aur average inflation 6% rehta hai, toh 10 saal baad usse utni hi cheezein khareedi ja sakengi jitni aaj lagbhag ₹55,839 se khareedi ja sakti hain.</li>
+      <li><strong>Disclaimer:</strong> Yeh tool sirf educational aur planning estimate ke liye hai. Actual inflation saal dar saal aur sector (food, education, healthcare) ke hisab se alag ho sakta hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="fd-calculator.html">FD Calculator</a>
+      <a href="compound-interest-calculator.html">Compound Interest</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setAmt(v) { document.getElementById('amount').value = v; calcInflation(); }
+  function setRate(v) { document.getElementById('rate').value = v; calcInflation(); }
+  function setYears(v) { document.getElementById('years').value = v; calcInflation(); }
+
+  function fmt(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function calcInflation() {
+    const amt = Math.max(0, parseFloat(document.getElementById('amount').value) || 0);
+    const rate = Math.max(0, parseFloat(document.getElementById('rate').value) || 0) / 100;
+    const years = Math.max(1, Math.min(50, parseInt(document.getElementById('years').value, 10) || 10));
+
+    const factor = Math.pow(1 + rate, years);
+    const futureCost = amt * factor;
+    const extra = futureCost - amt;
+    const purchasingPower = factor > 0 ? amt / factor : amt;
+    const pctRise = amt > 0 ? (extra / amt) * 100 : 0;
+
+    document.getElementById('yrLbl').innerText = years;
+    document.getElementById('futureOut').innerText = fmt(futureCost);
+    document.getElementById('extraOut').innerText = fmt(extra);
+    document.getElementById('powerOut').innerText = fmt(purchasingPower);
+    document.getElementById('pctOut').innerText = '+' + pctRise.toFixed(1) + '%';
+
+    let rows = '';
+    const step = years > 20 ? 5 : years > 10 ? 2 : 1;
+    for (let y = step; y <= years; y += step) {
+      const f = Math.pow(1 + rate, y);
+      rows += `<tr><td>Year ${y}</td><td>${fmt(amt * f)}</td><td>${fmt(amt / f)}</td></tr>`;
+    }
+    if (years % step !== 0) {
+      rows += `<tr><td>Year ${years}</td><td>${fmt(futureCost)}</td><td>${fmt(purchasingPower)}</td></tr>`;
+    }
+    document.getElementById('yearBody').innerHTML = rows;
+  }
+
+  calcInflation();
+</script>
+
+</body>
+</html>
 
