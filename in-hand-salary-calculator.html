@@ -1,1 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In-Hand Salary Calculator India (CTC to Monthly Take Home FY 2026-27) - CalcDost</title>
+  <meta name="description" content="Apne Annual CTC se exact Monthly In-Hand (Take Home) Salary calculate karein. PF, Professional Tax, Bonus aur New Tax Regime (FY 2026-27) TDS ke saath free tool." />
+  <meta name="keywords" content="in hand salary calculator india, ctc to in hand salary calculator, monthly take home salary calculator 2026-27, 12 lpa in hand salary, salary calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/in-hand-salary-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "CTC aur In-Hand Salary mein kya antar hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CTC (Cost to Company) woh total package hota hai jo company aap par kharch karti hai, jismein Basic, HRA, Bonus, aur Employer PF/Gratuity shamil hote hain. In-Hand (Take Home) salary woh asli paisa hai jo PF, Professional Tax aur Income Tax (TDS) katne ke baad har mahine aapke bank account mein aata hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "12 LPA package par monthly in-hand salary kitni milti hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FY 2026-27 ke New Tax Regime mein ₹12.75 Lakh tak ki gross salary par zero income tax lagta hai. Isliye 12 LPA CTC par PF aur Professional Tax katne ke baad aapki monthly in-hand salary lagbhag ₹88,000 se ₹92,000 ke beech ho sakti hai (salary structure par nirbhar)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .inhand-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .inhand-highlight small { color: var(--muted); font-weight: 600; }
+    .inhand-value { font-size: 1.95rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.02rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    td:last-child, th:last-child { text-align: right; }
+    th { background: #f1f5f9; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>In-Hand Salary Calculator India (CTC to Take Home)</h1>
+    <p class="subtitle">Annual CTC daal kar PF, Professional Tax, Bonus aur FY 2026–27 New Tax Regime TDS ke baad exact Monthly In-Hand Salary jaanein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="ctc">Annual CTC (₹ / Year)</label>
+        <input type="number" id="ctc" value="1200000" oninput="calculateSalary()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setCTC(600000)">6 LPA</button>
+          <button type="button" class="preset-btn" onclick="setCTC(1200000)">12 LPA</button>
+          <button type="button" class="preset-btn" onclick="setCTC(1800000)">18 LPA</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="bonus">Annual Bonus / Variable Pay (₹)</label>
+        <input type="number" id="bonus" value="0" oninput="calculateSalary()" />
+      </div>
+
+      <div>
+        <label for="pfType">PF Deduction Option</label>
+        <select id="pfType" onchange="calculateSalary()">
+          <option value="1800" selected>Standard ₹1,800/month (Capped)</option>
+          <option value="12pct">12% of Basic Salary (40% of Gross)</option>
+          <option value="0">No PF Deduction</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="profTax">Professional Tax (₹ / Month)</label>
+        <input type="number" id="profTax" value="200" oninput="calculateSalary()" />
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateSalary()">Calculate In-Hand Salary</button>
+
+    <div class="result-box">
+      <div class="inhand-highlight">
+        <small>Estimated Monthly In-Hand (Take Home) Salary</small>
+        <div class="inhand-value" id="monthlyInHand">₹96,200</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="annualInHand">₹11,54,400</span><small>Yearly Take Home</small></div>
+        <div class="stat-item"><span id="monthlyDed">₹2,000</span><small>Total Monthly Deductions</small></div>
+        <div class="stat-item"><span id="monthlyTax">₹0</span><small>Monthly Income Tax (TDS)</small></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Salary Component</th>
+            <th>Monthly (₹)</th>
+            <th>Yearly (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gross Salary (Excl. Bonus)</td><td id="mGross">₹1,00,000</td><td id="yGross">₹12,00,000</td></tr>
+          <tr><td>Employee PF Deduction</td><td id="mPf">−₹1,800</td><td id="yPf">−₹21,600</td></tr>
+          <tr><td>Professional Tax</td><td id="mPt">−₹200</td><td id="yPt">−₹2,400</td></tr>
+          <tr><td>Income Tax (New Regime TDS)</td><td id="mTax">₹0</td><td id="yTax">₹0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>CTC se In-Hand Salary Kaise Calculate Hoti Hai?</h2>
+    <p>Bahut baar offer letter par likhe <strong>CTC (Cost to Company)</strong> aur bank account mein aane wali <strong>In-Hand Salary</strong> mein kafi farq hota hai. Yeh farq in 3 main deductions ki wajah se hota hai:</p>
+    <ul>
+      <li><strong>Provident Fund (EPF):</strong> Employee aur Employer dono har mahine PF account mein ₹1,800 (ya Basic ka 12%) jama karte hain.</li>
+      <li><strong>Professional Tax (PT):</strong> Kai Indian states mein mahine ka ₹200 tak Professional Tax kat-ta hai.</li>
+      <li><strong>Income Tax (TDS):</strong> New Tax Regime (FY 2026–27) ke anusar <strong>₹75,000 Standard Deduction</strong> aur <strong>₹12 Lakh taxable income tak rebate</strong> milne se ₹12.75 Lakh tak ki gross salary par zero tax lagta hai.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. Kya Bonus har mahine salary mein jud kar aata hai?</strong><br>
+    Nahi, Variable Pay ya Performance Bonus aam taur par saal mein ek ya do baar alag se diya jaata hai, isliye is calculator mein use fixed monthly gross se alag rakha gaya hai.</p>
+
+    <p><strong>Q2. Agar mera CTC ₹18 Lakh hai toh mujhe kitna tax dena hoga?</strong><br>
+    New Tax Regime (FY 2026–27) ke tahat ₹75,000 standard deduction ke baad tax slabs lagu hote hain. Exact tax breakup dekhne ke liye humara <a href="income-tax-calculator.html" style="color:var(--primary); font-weight:600;">Income Tax Calculator</a> use karein.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="income-tax-calculator.html">Income Tax Calculator</a>
+      <a href="epf-calculator.html">EPF / PF Calculator</a>
+      <a href="hra-calculator.html">HRA Exemption Calculator</a>
+      <a href="gratuity-calculator.html">Gratuity Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setCTC(val) {
+    document.getElementById('ctc').value = val;
+    calculateSalary();
+  }
+
+  function calcNewTax(taxable) {
+    if (taxable <= 1200000) return 0; // Section 87A Rebate up to 12L
+    let tax = 0;
+    if (taxable > 2400000) { tax += (taxable - 2400000) * 0.30; taxable = 2400000; }
+    if (taxable > 2000000) { tax += (taxable - 2000000) * 0.25; taxable = 2000000; }
+    if (taxable > 1600000) { tax += (taxable - 1600000) * 0.20; taxable = 1600000; }
+    if (taxable > 1200000) { tax += (taxable - 1200000) * 0.15; taxable = 1200000; }
+    if (taxable > 800000)  { tax += (taxable - 800000)  * 0.10; taxable = 800000; }
+    if (taxable > 400000)  { tax += (taxable - 400000)  * 0.05; }
+    return tax * 1.04; // Including 4% Health & Edu Cess
+  }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateSalary() {
+    const ctc = parseFloat(document.getElementById('ctc').value) || 0;
+    const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+    const pfType = document.getElementById('pfType').value;
+    const monthlyPT = parseFloat(document.getElementById('profTax').value) || 0;
+
+    const fixedAnnual = Math.max(0, ctc - bonus);
+    const fixedMonthly = fixedAnnual / 12;
+    const basicAnnual = fixedAnnual * 0.40;
+
+    let annualPF = 0;
+    if (pfType === '1800') annualPF = 1800 * 12;
+    else if (pfType === '12pct') annualPF = basicAnnual * 0.12;
+    const monthlyPF = annualPF / 12;
+
+    const annualPT = monthlyPT * 12;
+    const taxableIncome = Math.max(0, ctc - 75000);
+    const annualTax = calcNewTax(taxableIncome);
+    const monthlyTax = annualTax / 12;
+
+    const totalMonthlyDed = monthlyPF + monthlyPT + monthlyTax;
+    const monthlyInHand = Math.max(0, fixedMonthly - totalMonthlyDed);
+    const annualInHand = monthlyInHand * 12;
+
+    document.getElementById('monthlyInHand').innerText = fmt(monthlyInHand);
+    document.getElementById('annualInHand').innerText = fmt(annualInHand);
+    document.getElementById('monthlyDed').innerText = fmt(totalMonthlyDed);
+    document.getElementById('monthlyTax').innerText = fmt(monthlyTax);
+
+    document.getElementById('mGross').innerText = fmt(fixedMonthly);
+    document.getElementById('yGross').innerText = fmt(fixedAnnual);
+    document.getElementById('mPf').innerText = '−' + fmt(monthlyPF);
+    document.getElementById('yPf').innerText = '−' + fmt(annualPF);
+    document.getElementById('mPt').innerText = '−' + fmt(monthlyPT);
+    document.getElementById('yPt').innerText = '−' + fmt(annualPT);
+    document.getElementById('mTax').innerText = '−' + fmt(monthlyTax);
+    document.getElementById('yTax').innerText = '−' + fmt(annualTax);
+  }
+
+  calculateSalary();
+</script>
+
+</body>
+</html>
 
