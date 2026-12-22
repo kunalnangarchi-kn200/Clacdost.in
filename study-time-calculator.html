@@ -1,1 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Time Calculator 2026 (Daily Study Plan & Revision Hours) - CalcDost</title>
+  <meta name="description" content="Online Study Time Calculator se apna exam syllabus, bache hue din aur revision time daal kar roz kitne ghante padhna hai (Daily Study Hours) turant calculate karein bilkul free. Hindi & English guide." />
+  <meta name="keywords" content="study time calculator, daily study hours calculator, exam study planner india, syllabus completion calculator, roz kitne ghante padhna chahiye in hindi" />
+  <link rel="canonical" href="https://clacdost.in/study-time-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Exam ke liye roz kitne ghante padhna chahiye kaise calculate karein?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: Daily Study Hours = (Total Chapters × Hours per Chapter) ÷ Available Study Days. Agar aap week mein 1 din off ya revision ke liye rakhte hain, toh use bache hue dino se ghatakar calculate karein."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Study time mein revision buffer kyun zaroori hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aam taur par 15% se 25% samay revision, short notes aur mock tests ke liye reserve rakhna accha maana jaata hai, taaki exam se pehle syllabus jaldi yaad rahe."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+    .sub-out { color: var(--green); font-weight: 700; font-size: 0.95rem; margin-top: 4px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .tip-box { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-size: 0.9rem; font-weight: 600; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.88rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Study Time Calculator (Daily Exam Planner)</h1>
+    <p class="subtitle">Apne total chapters/topics, per chapter time aur bache hue din daal kar jaanein ki aapko roz kitne ghante padhai karni hogi (revision time ke saath).</p>
+
+    <div class="grid">
+      <div>
+        <label for="chapters">Total Chapters / Topics Left</label>
+        <input type="number" id="chapters" min="1" value="30" oninput="calcStudy()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('chapters', 15)">15</button>
+          <button type="button" class="preset-btn" onclick="setVal('chapters', 30)">30</button>
+          <button type="button" class="preset-btn" onclick="setVal('chapters', 50)">50</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="hrsPerChap">Avg. Hours per Chapter</label>
+        <input type="number" id="hrsPerChap" min="0.5" step="0.5" value="4" oninput="calcStudy()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('hrsPerChap', 2)">2 hr</button>
+          <button type="button" class="preset-btn" onclick="setVal('hrsPerChap', 4)">4 hr</button>
+          <button type="button" class="preset-btn" onclick="setVal('hrsPerChap', 6)">6 hr</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="daysLeft">Days Left Until Exam</label>
+        <input type="number" id="daysLeft" min="1" value="30" oninput="calcStudy()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setVal('daysLeft', 15)">15 Days</button>
+          <button type="button" class="preset-btn" onclick="setVal('daysLeft', 30)">30 Days</button>
+          <button type="button" class="preset-btn" onclick="setVal('daysLeft', 60)">60 Days</button>
+          <button type="button" class="preset-btn" onclick="setVal('daysLeft', 90)">90 Days</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="offDays">Rest / Off Days per Week</label>
+        <select id="offDays" onchange="calcStudy()">
+          <option value="0">0 Days (Study every day)</option>
+          <option value="1" selected>1 Day off / week (e.g. Sunday)</option>
+          <option value="2">2 Days off / week</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="revBuffer">Revision & Mock Test Buffer</label>
+        <select id="revBuffer" onchange="calcStudy()">
+          <option value="0">0% (No extra buffer)</option>
+          <option value="15">15% Extra for Revision</option>
+          <option value="20" selected>20% Extra for Revision</option>
+          <option value="30">30% Extra (Heavy Revision)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcStudy()">Calculate Daily Study Plan</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Recommended Daily Study Time</small>
+        <div class="total-val" id="dailyOut">5 hr 36 min / day</div>
+        <div class="sub-out" id="sessionsOut">Approx. 6 Pomodoro sessions (50 min focus + 10 min break)</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="totalHrsOut">144 hrs</span><small>Total Hours (Incl. Rev.)</small></div>
+        <div class="stat-item"><span id="activeDaysOut">26 Days</span><small>Active Study Days</small></div>
+        <div class="stat-item"><span id="weeklyHrsOut">33.6 hrs</span><small>Hours per Week</small></div>
+        <div class="stat-item"><span id="chapPerDayOut">1.2 / day</span><small>Chapters per Day</small></div>
+      </div>
+
+      <div class="tip-box" id="tipBox">
+        💡 Tip: Lambi sitting ke bajay 50 minute study + 10 minute break follow karne se focus aur memory retention behtar rehta hai.
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Study Time Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      • Base Hours = Total Chapters × Hours per Chapter<br>
+      • Total Hours = Base Hours × (1 + Revision Buffer %)<br>
+      • Active Days = Total Days − Weekly Rest Days<br>
+      • Daily Study Time = Total Hours ÷ Active Days
+    </div>
+    <ul>
+      <li><strong>Consistent Pace:</strong> Aakhiri hafte mein jaldbazi karne ke bajay roz ek realistic target (jaise 4–6 ghante) rakhna zyada effective hota hai.</li>
+      <li><strong>Note:</strong> Hard subjects ko zyada average hours dein aur mock tests/PYQs ko revision buffer mein shaamil rakhein.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="date-difference-calculator.html">Date Difference Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="attendance-percentage-calculator.html">Attendance % Calculator</a>
+      <a href="age-calculator.html">Age Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setVal(id, v) {
+    document.getElementById(id).value = v;
+    calcStudy();
+  }
+
+  function formatHrsMin(decimalHours) {
+    const totalMin = Math.round(decimalHours * 60);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return `${h} hr ${m} min`;
+  }
+
+  function calcStudy() {
+    const chapters = Math.max(1, parseFloat(document.getElementById('chapters').value) || 1);
+    const hrsPerChap = Math.max(0.25, parseFloat(document.getElementById('hrsPerChap').value) || 1);
+    const daysLeft = Math.max(1, parseInt(document.getElementById('daysLeft').value, 10) || 1);
+    const offPerWeek = parseInt(document.getElementById('offDays').value, 10) || 0;
+    const revBuffer = parseFloat(document.getElementById('revBuffer').value) || 0;
+
+    const baseHours = chapters * hrsPerChap;
+    const totalHours = baseHours * (1 + revBuffer / 100);
+
+    const offDaysTotal = Math.floor((daysLeft / 7) * offPerWeek);
+    const activeDays = Math.max(1, daysLeft - offDaysTotal);
+
+    const dailyHours = totalHours / activeDays;
+    const activePerWeek = 7 - offPerWeek;
+    const weeklyHours = dailyHours * activePerWeek;
+    const chapPerDay = chapters / activeDays;
+    const sessions50 = Math.ceil((dailyHours * 60) / 50);
+
+    document.getElementById('dailyOut').innerText = formatHrsMin(dailyHours) + ' / day';
+    document.getElementById('sessionsOut').innerText = `Approx. ${sessions50} focused sessions (50 min study + 10 min break)`;
+    document.getElementById('totalHrsOut').innerText = Math.round(totalHours) + ' hrs';
+    document.getElementById('activeDaysOut').innerText = activeDays + ' Days';
+    document.getElementById('weeklyHrsOut').innerText = weeklyHours.toFixed(1) + ' hrs';
+    document.getElementById('chapPerDayOut').innerText = chapPerDay.toFixed(1) + ' / day';
+  }
+
+  calcStudy();
+</script>
+
+</body>
+</html>
 
