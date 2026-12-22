@@ -1,1 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Loan EMI Calculator India 2026 (Two-Wheeler & Scooter) - CalcDost</title>
+  <meta name="description" content="Online Bike Loan EMI Calculator se apni nayi bike ya scooter ka Monthly EMI, Down Payment aur Total Interest calculate karein bilkul free. Fast two-wheeler loan calculator." />
+  <meta name="keywords" content="bike loan emi calculator, two wheeler loan emi calculator india, scooter loan emi calculator, 1 lakh bike loan emi for 2 years, bike finance calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/bike-loan-emi-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "₹1 Lakh ke Bike Loan par 2 saal (24 months) ki EMI kitni hogi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Agar interest rate 12% reducing balance ho, toh ₹1,00,000 ke bike loan par 24 mahine (2 saal) ke liye monthly EMI lagbhag ₹4,707 hogi aur total interest lagbhag ₹12,976 banega."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bike loan mein Flat Rate aur Reducing Rate mein kya farq hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reducing Balance rate mein interest har mahine bache hue loan balance par lagta hai. Flat rate mein poore loan amount par shuru se aakhir tak interest lagta hai, jo dikhne mein kam lagta hai lekin asal mein mehenga padta hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .emi-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .emi-highlight small { color: var(--muted); font-weight: 600; }
+    .emi-value { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: #f59e0b; overflow: hidden; display: flex; }
+    .bar-principal { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Bike / Two-Wheeler Loan EMI Calculator</h1>
+    <p class="subtitle">Bike ya Scooter ki On-Road Price aur Down Payment daal kar exact Monthly EMI aur Total Interest turant check karein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="bikePrice">Bike On-Road Price (₹)</label>
+        <input type="number" id="bikePrice" value="125000" oninput="calculateBikeEMI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setPrice(95000)">₹95k</button>
+          <button type="button" class="preset-btn" onclick="setPrice(125000)">₹1.25L</button>
+          <button type="button" class="preset-btn" onclick="setPrice(220000)">₹2.2L</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="downPayment">Down Payment (₹)</label>
+        <input type="number" id="downPayment" value="25000" oninput="calculateBikeEMI()" />
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (% p.a. Reducing)</label>
+        <input type="number" id="rate" step="0.1" value="12.0" oninput="calculateBikeEMI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setRate(10.5)">10.5%</button>
+          <button type="button" class="preset-btn" onclick="setRate(12.0)">12.0%</button>
+          <button type="button" class="preset-btn" onclick="setRate(15.0)">15.0%</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="months">Loan Tenure (Months)</label>
+        <input type="number" id="months" value="24" min="6" max="60" oninput="calculateBikeEMI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setMonths(12)">12 Mo</button>
+          <button type="button" class="preset-btn" onclick="setMonths(24)">24 Mo</button>
+          <button type="button" class="preset-btn" onclick="setMonths(36)">36 Mo</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateBikeEMI()">Calculate Bike EMI</button>
+
+    <div class="result-box">
+      <div class="emi-highlight">
+        <small>Monthly Two-Wheeler EMI</small>
+        <div class="emi-value" id="emiOut">₹4,707</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="loanOut">₹1,00,000</span><small>Loan Amount</small></div>
+        <div class="stat-item"><span id="interestOut">₹12,976</span><small>Total Interest</small></div>
+        <div class="stat-item"><span id="totalOut">₹1,12,976</span><small>Total Payment</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-principal" id="principalBar" style="width:89%"></div></div>
+        <div class="bar-legend">
+          <span id="pPct">🔵 Principal: 89%</span>
+          <span id="iPct">🟠 Interest: 11%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Bike Loan Finance Karwate Waqt Zaroori Baatein</h2>
+    <ul>
+      <li><strong>Processing Fee & Hypothecation:</strong> Showroom ya bank finance mein aam taur par processing fee aur RC par hypothecation (HP) charges alag se lagte hain.</li>
+      <li><strong>Reducing vs. Flat Rate:</strong> Dealer agar "8%–9% Flat Rate" bole, toh uska actual reducing interest rate lagbhag <strong>15%–17% p.a.</strong> ke barabar hota hai—isliye hamesha total payable amount compare karein.</li>
+      <li><strong>Chhota Tenure Rakhein:</strong> Two-wheeler loan ko 12 se 24 mahinon ke andar khatam karna aam taur par sasta padta hai.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="car-loan-emi-calculator.html">Car Loan EMI Calculator</a>
+      <a href="personal-loan-emi-calculator.html">Personal Loan EMI</a>
+      <a href="mileage-calculator.html">Bike Mileage Calculator</a>
+      <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setPrice(v) { document.getElementById('bikePrice').value = v; calculateBikeEMI(); }
+  function setRate(v) { document.getElementById('rate').value = v; calculateBikeEMI(); }
+  function setMonths(v) { document.getElementById('months').value = v; calculateBikeEMI(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateBikeEMI() {
+    const price = parseFloat(document.getElementById('bikePrice').value) || 0;
+    const dp = parseFloat(document.getElementById('downPayment').value) || 0;
+    const P = Math.max(0, price - dp);
+    const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+    const n = parseInt(document.getElementById('months').value, 10) || 12;
+
+    if (P <= 0 || n <= 0) {
+      document.getElementById('emiOut').innerText = '₹0';
+      document.getElementById('loanOut').innerText = '₹0';
+      document.getElementById('interestOut').innerText = '₹0';
+      document.getElementById('totalOut').innerText = '₹0';
+      return;
+    }
+
+    const r = annualRate / 12 / 100;
+    const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const totalPay = emi * n;
+    const totalInt = totalPay - P;
+
+    document.getElementById('emiOut').innerText = fmt(emi);
+    document.getElementById('loanOut').innerText = fmt(P);
+    document.getElementById('interestOut').innerText = fmt(totalInt);
+    document.getElementById('totalOut').innerText = fmt(totalPay);
+
+    const pPct = Math.round((P / totalPay) * 100);
+    const iPct = 100 - pPct;
+    document.getElementById('principalBar').style.width = pPct + '%';
+    document.getElementById('pPct').innerText = `🔵 Principal: ${pPct}%`;
+    document.getElementById('iPct').innerText = `🟠 Interest: ${iPct}%`;
+  }
+
+  calculateBikeEMI();
+</script>
+
+</body>
+</html>
 
