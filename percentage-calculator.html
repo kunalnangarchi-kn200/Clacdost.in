@@ -1,1 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percentage Calculator Online (Marks % & Increase/Decrease - Hindi & English) - CalcDost</title>
+  <meta name="description" content="Free 3-in-1 Percentage Calculator se kisi bhi number ka percentage, exam marks percentage, aur percentage increase/decrease turant calculate karein. Hindi & English guide." />
+  <meta name="keywords" content="percentage calculator, marks percentage calculator, pratishat kaise nikale, percentage increase decrease calculator, percentage calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/percentage-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Exam Marks ka Percentage kaise nikaalte hain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Marks percentage nikaalne ka formula hai: Percentage = (Prapt Ank / Kul Ank) x 100. Jaise agar aapko 500 mein se 420 marks mile hain, toh (420 / 500) x 100 = 84%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kisi number ka X percent kaise calculate karein?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Formula hai: (Number x Percent) / 100. Jaise 2000 ka 18% nikaalne ke liye: (2000 x 18) / 100 = 360."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --red: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .calc-block { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .calc-block h2 { font-size: 1.08rem; margin: 0 0 12px; color: var(--text); }
+    .inline-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .inline-row span { font-weight: 600; color: var(--muted); font-size: 0.95rem; }
+    .inline-row input { width: 130px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .res-pill { margin-left: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 9px 16px; font-weight: 800; font-size: 1.15rem; color: var(--primary); min-width: 120px; text-align: center; }
+    .res-green { color: var(--green); }
+    .res-red { color: var(--red); }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2.sec-title { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 600px) {
+      .res-pill { margin-left: 0; width: 100%; }
+      .inline-row input { width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Percentage Calculator (Pratishat Calculator)</h1>
+    <p class="subtitle">Kisi bhi number ka percentage, exam marks percentage aur % increase/decrease turant calculate karein.</p>
+
+    <!-- Tool 1: What is X% of Y? -->
+    <div class="calc-block">
+      <h2>1. Kisi Number ka Percentage Nikaalein (What is X% of Y?)</h2>
+      <div class="inline-row">
+        <span>What is</span>
+        <input type="number" id="t1Pct" value="18" oninput="calc1()" />
+        <span>% of</span>
+        <input type="number" id="t1Val" value="2000" oninput="calc1()" />
+        <div class="res-pill" id="t1Out">360</div>
+      </div>
+    </div>
+
+    <!-- Tool 2: X is what % of Y? (Marks Percentage) -->
+    <div class="calc-block">
+      <h2>2. Marks / Share Percentage Nikaalein (X is what % of Y?)</h2>
+      <div class="inline-row">
+        <input type="number" id="t2Part" value="420" oninput="calc2()" />
+        <span>is what % of</span>
+        <input type="number" id="t2Total" value="500" oninput="calc2()" />
+        <div class="res-pill" id="t2Out">84%</div>
+      </div>
+    </div>
+
+    <!-- Tool 3: Percentage Increase / Decrease -->
+    <div class="calc-block">
+      <h2>3. Percentage Increase / Decrease (% Badhotari ya Kami)</h2>
+      <div class="inline-row">
+        <span>From</span>
+        <input type="number" id="t3From" value="800" oninput="calc3()" />
+        <span>to</span>
+        <input type="number" id="t3To" value="1000" oninput="calc3()" />
+        <div class="res-pill res-green" id="t3Out">+25%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2 class="sec-title">Pratishat (Percentage) Kaise Nikaalte Hain?</h2>
+    <p>Percentage ka matlab hota hai <strong>"prati 100"</strong>. Neeche diye gaye 3 formulas se aap rozmarra ki har calculation aasani se kar sakte hain:</p>
+
+    <div class="formula-box">
+      1. X% of Y = (X × Y) ÷ 100<br>
+      2. Marks % = (Prapt Ank ÷ Kul Ank) × 100<br>
+      3. % Change = ((New Value − Old Value) ÷ Old Value) × 100
+    </div>
+
+    <h2 class="sec-title">Related Calculators</h2>
+    <div class="related">
+      <a href="discount-calculator.html">Discount Calculator</a>
+      <a href="profit-loss-calculator.html">Profit & Loss Calculator</a>
+      <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a>
+      <a href="ssc-marks-percentage-calculator.html">SSC Marks % Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function formatNum(n) {
+    return Number(n.toFixed(2)).toLocaleString('en-IN');
+  }
+
+  function calc1() {
+    const pct = parseFloat(document.getElementById('t1Pct').value) || 0;
+    const val = parseFloat(document.getElementById('t1Val').value) || 0;
+    document.getElementById('t1Out').innerText = formatNum((pct * val) / 100);
+  }
+
+  function calc2() {
+    const part = parseFloat(document.getElementById('t2Part').value) || 0;
+    const total = parseFloat(document.getElementById('t2Total').value) || 0;
+    document.getElementById('t2Out').innerText = total === 0 ? '0%' : formatNum((part / total) * 100) + '%';
+  }
+
+  function calc3() {
+    const fromVal = parseFloat(document.getElementById('t3From').value) || 0;
+    const toVal = parseFloat(document.getElementById('t3To').value) || 0;
+    const out = document.getElementById('t3Out');
+    if (fromVal === 0) {
+      out.className = 'res-pill';
+      out.innerText = '0%';
+      return;
+    }
+    const diffPct = ((toVal - fromVal) / fromVal) * 100;
+    if (diffPct > 0) {
+      out.className = 'res-pill res-green';
+      out.innerText = '+' + formatNum(diffPct) + '%';
+    } else if (diffPct < 0) {
+      out.className = 'res-pill res-red';
+      out.innerText = formatNum(diffPct) + '%';
+    } else {
+      out.className = 'res-pill';
+      out.innerText = '0%';
+    }
+  }
+
+  calc1();
+  calc2();
+  calc3();
+</script>
+
+</body>
+</html>
 
