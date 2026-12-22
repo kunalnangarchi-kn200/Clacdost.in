@@ -1,1 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice GST Calculator India 2026 (Multi-Item Bill, CGST/SGST & IGST) - CalcDost</title>
+  <meta name="description" content="Online Invoice GST Calculator India se multi-item GST bill (CGST, SGST, IGST) aur total amount turant calculate karein. Print/PDF support aur Hindi/English guide ke saath bilkul free." />
+  <meta name="keywords" content="invoice gst calculator, gst bill calculator india, cgst sgst igst calculator, multi item gst invoice calculator, gst bill kaise banaye in hindi" />
+  <link rel="canonical" href="https://clacdost.in/invoice-gst-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Invoice par CGST, SGST aur IGST kab lagta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Jab seller aur buyer ek hi state ke andar hon (Intra-State), toh GST ko aadha-aadha baant kar CGST aur SGST lagaya jaata hai. Jab dono alag-alag states mein hon (Inter-State), toh poora GST ek saath IGST ke roop mein lagta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "GST Inclusive aur Exclusive invoice mein kya antar hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GST Exclusive mein item price par alag se GST joda jaata hai. GST Inclusive mein item ke bataye gaye rate mein pehle se GST shamil hota hai, isliye Base Price = Total Price / (1 + GST%/100) nikaala jaata hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --red: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 960px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+    .num { text-align: right; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-add { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-print { background: var(--green); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-del { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .summary-box { margin-top: 20px; margin-left: auto; max-width: 360px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .sum-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.94rem; }
+    .sum-total { border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+    @media print {
+      header, .no-print, .seo-card, footer { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Invoice GST Calculator (Multi-Item Bill)</h1>
+    <p class="subtitle">Items add karein, GST slab (0%–28%) aur Tax Type (CGST+SGST ya IGST) select karein aur instant bill summary dekhein ya print/PDF save karein.</p>
+
+    <div class="controls">
+      <div>
+        <label for="supplyType">Supply Type (Tax Split)</label>
+        <select id="supplyType" onchange="calcInvoice()">
+          <option value="intra" selected>Intra-State (CGST + SGST)</option>
+          <option value="inter">Inter-State (IGST)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="priceMode">Price Mode</label>
+        <select id="priceMode" onchange="calcInvoice()">
+          <option value="excl" selected>GST Exclusive (Price + GST)</option>
+          <option value="incl">GST Inclusive (Tax Included)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="partyName">Customer / Business Name (Optional)</label>
+        <input type="text" id="partyName" placeholder="e.g. Sharma Traders" />
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Item / Service</th>
+            <th style="width:12%;">Qty</th>
+            <th style="width:16%;">Rate (₹)</th>
+            <th style="width:14%;">GST %</th>
+            <th style="width:18%;" class="num">Line Total (₹)</th>
+            <th style="width:12%;" class="no-print">Action</th>
+          </tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="btn-row no-print">
+      <button type="button" class="btn-add" onclick="addRow('', 1, 500, 18)">+ Add Item</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="summary-box">
+      <div class="sum-line"><span>Taxable Subtotal</span><strong id="subOut">₹0.00</strong></div>
+      <div id="intraRows">
+        <div class="sum-line"><span>CGST</span><strong id="cgstOut">₹0.00</strong></div>
+        <div class="sum-line"><span>SGST</span><strong id="sgstOut">₹0.00</strong></div>
+      </div>
+      <div id="interRow" style="display:none;">
+        <div class="sum-line"><span>IGST</span><strong id="igstOut">₹0.00</strong></div>
+      </div>
+      <div class="sum-line"><span>Total GST</span><strong id="taxOut">₹0.00</strong></div>
+      <div class="sum-line sum-total"><span>Grand Total</span><span id="grandOut">₹0.00</span></div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card seo-card">
+    <h2>GST Invoice Kaise Calculate Hoti Hai?</h2>
+    <ul>
+      <li><strong>Intra-State Sale (Same State):</strong> Agar total GST 18% hai, toh 9% CGST aur 9% SGST alag-alag dikhaya jaata hai.</li>
+      <li><strong>Inter-State Sale (Different State):</strong> Poora 18% ek saath IGST ke roop mein lagta hai.</li>
+      <li><strong>Note:</strong> Yeh tool quick bill estimation aur rough invoice calculation ke liye hai; official tax filing ke liye GST-compliant software aur apne CA se verify karein.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="discount-calculator.html">Discount Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+      <a href="inflation-calculator.html">Inflation Calculator</a>
+      <a href="electricity-bill-calculator.html">Electricity Bill Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  let rowCount = 0;
+
+  function fmt(n) {
+    return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function addRow(name = '', qty = 1, rate = 0, gst = 18) {
+    rowCount++;
+    const tr = document.createElement('tr');
+    tr.id = 'row-' + rowCount;
+    tr.innerHTML = `
+      <td><input type="text" placeholder="Item ${rowCount}" value="${name}" /></td>
+      <td><input type="number" class="qty" min="0" step="1" value="${qty}" oninput="calcInvoice()" /></td>
+      <td><input type="number" class="rate" min="0" step="0.01" value="${rate}" oninput="calcInvoice()" /></td>
+      <td>
+        <select class="gst" onchange="calcInvoice()">
+          <option value="0" ${gst==0?'selected':''}>0%</option>
+          <option value="5" ${gst==5?'selected':''}>5%</option>
+          <option value="12" ${gst==12?'selected':''}>12%</option>
+          <option value="18" ${gst==18?'selected':''}>18%</option>
+          <option value="28" ${gst==28?'selected':''}>28%</option>
+        </select>
+      </td>
+      <td class="num line-total">₹0.00</td>
+      <td class="no-print"><button type="button" class="btn-del" onclick="removeRow('${tr.id}')">Remove</button></td>
+    `;
+    document.getElementById('itemsBody').appendChild(tr);
+    calcInvoice();
+  }
+
+  function removeRow(id) {
+    const tbody = document.getElementById('itemsBody');
+    if (tbody.children.length > 1) {
+      document.getElementById(id).remove();
+      calcInvoice();
+    }
+  }
+
+  function calcInvoice() {
+    const supply = document.getElementById('supplyType').value;
+    const mode = document.getElementById('priceMode').value;
+    const rows = document.querySelectorAll('#itemsBody tr');
+
+    let taxableTotal = 0;
+    let totalGst = 0;
+
+    rows.forEach(tr => {
+      const qty = Math.max(0, parseFloat(tr.querySelector('.qty').value) || 0);
+      const rate = Math.max(0, parseFloat(tr.querySelector('.rate').value) || 0);
+      const gstRate = parseFloat(tr.querySelector('.gst').value) || 0;
+
+      const baseAmount = qty * rate;
+      let taxable = 0;
+      let gstAmt = 0;
+      let lineTotal = 0;
+
+      if (mode === 'excl') {
+        taxable = baseAmount;
+        gstAmt = taxable * (gstRate / 100);
+        lineTotal = taxable + gstAmt;
+      } else {
+        lineTotal = baseAmount;
+        taxable = lineTotal / (1 + gstRate / 100);
+        gstAmt = lineTotal - taxable;
+      }
+
+      taxableTotal += taxable;
+      totalGst += gstAmt;
+      tr.querySelector('.line-total').innerText = fmt(lineTotal);
+    });
+
+    const grandTotal = taxableTotal + totalGst;
+
+    document.getElementById('subOut').innerText = fmt(taxableTotal);
+    document.getElementById('taxOut').innerText = fmt(totalGst);
+    document.getElementById('grandOut').innerText = fmt(grandTotal);
+
+    if (supply === 'intra') {
+      document.getElementById('intraRows').style.display = 'block';
+      document.getElementById('interRow').style.display = 'none';
+      document.getElementById('cgstOut').innerText = fmt(totalGst / 2);
+      document.getElementById('sgstOut').innerText = fmt(totalGst / 2);
+    } else {
+      document.getElementById('intraRows').style.display = 'none';
+      document.getElementById('interRow').style.display = 'block';
+      document.getElementById('igstOut').innerText = fmt(totalGst);
+    }
+  }
+
+  // Default 2 sample rows
+  addRow('Product A', 2, 1000, 18);
+  addRow('Service B', 1, 500, 12);
+</script>
+
+</body>
+</html>
 
