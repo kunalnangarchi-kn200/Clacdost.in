@@ -1,1 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Interest Calculator (Sadharan Byaj - Hindi & English) - CalcDost</title>
+  <meta name="description" content="Online Simple Interest Calculator se Sadharan Byaj (Years, Months, Days) aur monthly saikda byaj turant calculate karein bilkul free. Formula aur examples in Hindi & English." />
+  <meta name="keywords" content="simple interest calculator, sadharan byaj calculator, byaj kaise nikale calculator, monthly interest calculator in hindi, simple interest formula" />
+  <link rel="canonical" href="https://clacdost.in/simple-interest-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Simple Interest (Sadharan Byaj) calculate karne ka formula kya hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simple Interest ka formula hai: SI = (P x R x T) / 100, jahan P = Principal Amount (Mool Rashi), R = Annual Interest Rate (%), aur T = Time (Years mein). Total Amount = P + SI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2 rupaye saikda (2% monthly) ka salana interest rate kitna hota hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2% per month ka matlab saal ka 24% (2 x 12) annual interest rate hota hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .inline-group { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 1.9rem; font-weight: 800; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .bar-wrap { margin-top: 14px; }
+    .bar { height: 12px; border-radius: 999px; background: var(--green); overflow: hidden; display: flex; }
+    .bar-principal { background: var(--primary); height: 100%; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.92rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Simple Interest Calculator (Sadharan Byaj)</h1>
+    <p class="subtitle">Principal Amount, Interest Rate (Salana ya Masik/Saikda) aur Time (Years, Months, Days) daal kar exact Sadharan Byaj nikaalein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="principal">Principal Amount (Mool Rashi) (₹)</label>
+        <input type="number" id="principal" value="50000" oninput="calculateSI()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setP(10000)">₹10,000</button>
+          <button type="button" class="preset-btn" onclick="setP(50000)">₹50,000</button>
+          <button type="button" class="preset-btn" onclick="setP(100000)">₹1 Lakh</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="rate">Interest Rate (%)</label>
+        <div class="inline-group">
+          <input type="number" id="rate" step="0.1" value="8" oninput="calculateSI()" />
+          <select id="rateType" onchange="calculateSI()">
+            <option value="yearly" selected>Per Year (% p.a.)</option>
+            <option value="monthly">Per Month (Saikda)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="time">Time Period</label>
+        <div class="inline-group">
+          <input type="number" id="time" step="0.5" value="2" oninput="calculateSI()" />
+          <select id="timeUnit" onchange="calculateSI()">
+            <option value="years" selected>Years (Saal)</option>
+            <option value="months">Months (Mahine)</option>
+            <option value="days">Days (Din)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculateSI()">Calculate Simple Interest</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Total Amount (Principal + Interest)</small>
+        <div class="total-val" id="totalOut">₹58,000</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="pOut">₹50,000</span><small>Principal (P)</small></div>
+        <div class="stat-item"><span id="siOut">₹8,000</span><small>Simple Interest (SI)</small></div>
+        <div class="stat-item"><span id="monthlyOut">₹333</span><small>Monthly Interest</small></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar"><div class="bar-principal" id="pBar" style="width:86%"></div></div>
+        <div class="bar-legend">
+          <span id="pPct">🔵 Principal: 86%</span>
+          <span id="iPct">🟢 Interest: 14%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Sadharan Byaj (Simple Interest) Kaise Nikaalein?</h2>
+    <p><strong>Simple Interest</strong> mein har saal ya har mahine byaj sirf shuruati mool rashi (Principal) par hi lagta hai. Ismein byaj par byaj nahi judta.</p>
+
+    <div class="formula-box">
+      SI = (P × R × T) ÷ 100 &nbsp;|&nbsp; Total Amount = P + SI
+    </div>
+    <ul>
+      <li><strong>P:</strong> Principal Amount (Mool Rashi)</li>
+      <li><strong>R:</strong> Annual Interest Rate (% per year)</li>
+      <li><strong>T:</strong> Samay (Years mein; agar months hon to ÷ 12, aur days hon to ÷ 365 karein)</li>
+    </ul>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <p><strong>Q1. Agar kisi se ₹1,00,000 "2% mahine (2 rupaye saikda)" par liye hon to 1 mahine ka byaj kitna hoga?</strong><br>
+    ₹1,00,000 par 2% per month ke hisab se ek mahine ka byaj <strong>₹2,000</strong> aur poore saal (12 mahine) ka byaj <strong>₹24,000</strong> hoga.</p>
+
+    <p><strong>Q2. Simple Interest aur Compound Interest mein kya behtar hai?</strong><br>
+    Agar aap paisa invest kar rahe hain toh <strong>Compound Interest</strong> behtar hai kyunki usmein zyada return milta hai. Agar aap loan le rahe hain toh <strong>Simple Interest</strong> sasta padta hai.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+      <a href="fd-calculator.html">FD Maturity Calculator</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setP(v) { document.getElementById('principal').value = v; calculateSI(); }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateSI() {
+    const P = parseFloat(document.getElementById('principal').value) || 0;
+    const rateVal = parseFloat(document.getElementById('rate').value) || 0;
+    const rateType = document.getElementById('rateType').value;
+    const timeVal = parseFloat(document.getElementById('time').value) || 0;
+    const timeUnit = document.getElementById('timeUnit').value;
+
+    if (P <= 0 || timeVal <= 0) return;
+
+    const annualRate = rateType === 'monthly' ? rateVal * 12 : rateVal;
+    let timeYears = timeVal;
+    if (timeUnit === 'months') timeYears = timeVal / 12;
+    else if (timeUnit === 'days') timeYears = timeVal / 365;
+
+    const si = (P * annualRate * timeYears) / 100;
+    const total = P + si;
+    const monthlyInt = (P * annualRate) / 100 / 12;
+
+    document.getElementById('totalOut').innerText = fmt(total);
+    document.getElementById('pOut').innerText = fmt(P);
+    document.getElementById('siOut').innerText = fmt(si);
+    document.getElementById('monthlyOut').innerText = fmt(monthlyInt);
+
+    const pPct = Math.round((P / total) * 100);
+    const iPct = 100 - pPct;
+    document.getElementById('pBar').style.width = pPct + '%';
+    document.getElementById('pPct').innerText = `🔵 Principal: ${pPct}%`;
+    document.getElementById('iPct').innerText = `🟢 Interest: ${iPct}%`;
+  }
+
+  calculateSI();
+</script>
+
+</body>
+</html>
 
