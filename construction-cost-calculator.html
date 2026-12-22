@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Construction Cost Calculator India 2026 (Per Sq Ft Estimate) - CalcDost</title>
+  <meta name="description" content="Online House Construction Cost Calculator India se apne ghar banane ka total kharch, cement bags, steel (sariya), bricks aur labour cost per sq ft ke hisab se calculate karein bilkul free." />
+  <meta name="keywords" content="house construction cost calculator india, ghar banane ka kharch calculator, construction cost per sq ft 2026, cement steel brick quantity calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/construction-cost-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "India mein 1000 Sq Ft ghar banane ka average kharch kitna aata hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 mein city aur material quality ke hisab se aam taur par ghar banane ka average rate ₹1,400 se ₹2,200+ per sq ft rehta hai. Is hisab se 1000 sq ft standard quality construction ka kharch lagbhag ₹16 lakh se ₹18 lakh tak ho sakta hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ghar banane mein Cement aur Steel (Sariya) kitna lagta hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ek standard thumb rule ke anusar har 1 sq ft built-up area ke liye lagbhag 0.4 bags cement aur 3.5 se 4 kg steel (sariya) lagta hai. Exact quantity structural engineer ke map (drawing) ke hisab se alag ho sakti hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #10b981;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.1rem; font-weight: 800; color: var(--amber); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.05rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    td:last-child, th:last-child { text-align: right; font-weight: 700; }
+    th { background: #f8fafc; font-weight: 700; }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>House Construction Cost Calculator India</h1>
+    <p class="subtitle">Built-up area (Sq Ft), Floors aur Quality choose karke ghar banane ka estimate kharch aur material breakdown (Cement, Steel, Bricks, Labour) turant jaanein.</p>
+
+    <div class="grid">
+      <div>
+        <label for="area">Built-up Area per Floor (Sq Ft)</label>
+        <input type="number" id="area" min="100" value="1000" oninput="calcCost()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setArea(800)">800</button>
+          <button type="button" class="preset-btn" onclick="setArea(1000)">1000</button>
+          <button type="button" class="preset-btn" onclick="setArea(1500)">1500</button>
+          <button type="button" class="preset-btn" onclick="setArea(2000)">2000</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="floors">Number of Floors</label>
+        <select id="floors" onchange="calcCost()">
+          <option value="1" selected>Ground Floor (1)</option>
+          <option value="2">G + 1 (2 Floors)</option>
+          <option value="3">G + 2 (3 Floors)</option>
+          <option value="4">G + 3 (4 Floors)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="quality">Construction Rate (₹ / Sq Ft)</label>
+        <select id="quality" onchange="calcCost()">
+          <option value="1450">Basic / Budget (~₹1,450/sq ft)</option>
+          <option value="1750" selected>Standard Quality (~₹1,750/sq ft)</option>
+          <option value="2250">Premium / Luxury (~₹2,250/sq ft)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcCost()">Calculate Construction Cost</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Estimated Total Construction Cost (<span id="totSqftLbl">1,000</span> sq ft)</small>
+        <div class="total-val" id="totalOut">₹17,50,000</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="cementOut">400 Bags</span><small>Approx. Cement (50kg)</small></div>
+        <div class="stat-item"><span id="steelOut">3,500 kg</span><small>Approx. Steel (Sariya)</small></div>
+        <div class="stat-item"><span id="brickOut">8,000 Pcs</span><small>Approx. Red Bricks</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cost Breakdown Category</th>
+              <th>Share</th>
+              <th>Est. Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Ghar Banane ke Kharch ka Estimate Kaise Samjhein?</h2>
+    <p>Yeh calculator India ke standard <strong>Thumb Rules</strong> par aadharit hai jisse aapko shuruati budget planning mein madad milti hai:</p>
+    <ul>
+      <li><strong>City & Material Variation:</strong> Metro cities mein labour aur material rate tier-2/3 cities ke mukable zyada ho sakte hain.</li>
+      <li><strong>Extra Costs Not Included:</strong> Plot ki keemat, govt map approval fees, boundary wall aur furniture / modular kitchen ka kharch ismein shamil nahi hota.</li>
+    </ul>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="land-area-converter.html">Land Area Converter</a>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI</a>
+      <a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setArea(v) {
+    document.getElementById('area').value = v;
+    calcCost();
+  }
+
+  function fmt(num) {
+    return '₹' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calcCost() {
+    const areaPerFloor = Math.max(0, parseFloat(document.getElementById('area').value) || 0);
+    const floors = parseInt(document.getElementById('floors').value, 10) || 1;
+    const rate = parseFloat(document.getElementById('quality').value) || 1750;
+
+    const totalSqFt = areaPerFloor * floors;
+    const totalCost = totalSqFt * rate;
+
+    const cementBags = Math.round(totalSqFt * 0.4);
+    const steelKg = Math.round(totalSqFt * 3.5);
+    const bricks = Math.round(totalSqFt * 8);
+
+    document.getElementById('totSqftLbl').innerText = totalSqFt.toLocaleString('en-IN');
+    document.getElementById('totalOut').innerText = fmt(totalCost);
+    document.getElementById('cementOut').innerText = cementBags.toLocaleString('en-IN') + ' Bags';
+    document.getElementById('steelOut').innerText = steelKg.toLocaleString('en-IN') + ' kg';
+    document.getElementById('brickOut').innerText = bricks.toLocaleString('en-IN') + ' Pcs';
+
+    const items = [
+      ['Labour & Contractor Work', '25%', 0.25],
+      ['Cement & Concrete Material', '16%', 0.16],
+      ['Steel / Sariya (TMT Bars)', '15%', 0.15],
+      ['Bricks, Sand & Aggregate', '14%', 0.14],
+      ['Flooring, Tiles & Painting', '16%', 0.16],
+      ['Plumbing, Electrical & Doors', '14%', 0.14]
+    ];
+
+    document.getElementById('breakdownBody').innerHTML = items
+      .map(i => `<tr><td>${i[0]}</td><td>${i[1]}</td><td>${fmt(totalCost * i[2])}</td></tr>`)
+      .join('');
+  }
+
+  calcCost();
+</script>
+
+</body>
+</html>
 
