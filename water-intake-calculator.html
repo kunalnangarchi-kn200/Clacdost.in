@@ -1,1 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Water Intake Calculator 2026 (Kitna Paani Peena Chahiye) - CalcDost</title>
+  <meta name="description" content="Online Water Intake Calculator se apne wazan (weight), exercise aur mausam ke hisab se jaanein ki aapko roz kitne liter ya glass paani peena chahiye. Hindi & English guide." />
+  <meta name="keywords" content="water intake calculator, daily water requirement calculator, din me kitna pani pina chahiye, hydration calculator india, water calculator in hindi" />
+  <link rel="canonical" href="https://clacdost.in/water-intake-calculator.html" />
+
+  <!-- FAQ Schema for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wazan ke hisab se roz kitna paani peena chahiye?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ek general rule ke anusar har 1 kg body weight par lagbhag 33 ml paani peena sahi maana jaata hai. Jaise 70 kg wazan wale vyakti ko lagbhag 2.3 liter paani (exercise ya garmi hone par thoda zyada) chahiye hota hai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kya garmi ya exercise mein zyada paani peena zaroori hai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Haan, pasina aane ke karan sharir se paani aur electrolytes nikalte hain. Isliye garmi (summer) ya har 30 minute ki exercise par lagbhag 300–500 ml extra paani peene ki salah di jaati hai."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --cyan: #0891b2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav a.home-link { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset-btn { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .btn-calc { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-calc:hover { background: var(--primary-dark); }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; background: #f1f5f9; }
+    .total-highlight { text-align: center; background: #fff; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .total-highlight small { color: var(--muted); font-weight: 600; }
+    .total-val { font-size: 2.2rem; font-weight: 800; color: var(--cyan); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-item span { display: block; font-size: 1.08rem; font-weight: 700; }
+    .stat-item small { color: var(--muted); font-size: 0.76rem; }
+    .formula-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 18px 0 10px; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .related a { display: block; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Σ CalcDost</a>
+    <a href="index.html" class="home-link">← All Calculators</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>Daily Water Intake Calculator</h1>
+    <p class="subtitle">Apna Wazan (kg), roz ki Exercise aur Mausam daal kar jaanein ki aapko har roz kitna paani peena chahiye.</p>
+
+    <div class="grid">
+      <div>
+        <label for="weight">Body Weight / Wazan (kg)</label>
+        <input type="number" id="weight" min="20" max="250" value="70" oninput="calcWater()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setW(55)">55 kg</button>
+          <button type="button" class="preset-btn" onclick="setW(70)">70 kg</button>
+          <button type="button" class="preset-btn" onclick="setW(85)">85 kg</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="exercise">Daily Exercise (Minutes)</label>
+        <input type="number" id="exercise" min="0" max="300" value="30" oninput="calcWater()" />
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setEx(0)">0 min</button>
+          <button type="button" class="preset-btn" onclick="setEx(30)">30 min</button>
+          <button type="button" class="preset-btn" onclick="setEx(60)">60 min</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="climate">Weather / Climate</label>
+        <select id="climate" onchange="calcWater()">
+          <option value="0" selected>Normal / Moderate Weather</option>
+          <option value="500">Hot / Summer Climate (+500 ml)</option>
+          <option value="-200">Cold / Winter Climate (−200 ml)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcWater()">Calculate Daily Water Need</button>
+
+    <div class="result-box">
+      <div class="total-highlight">
+        <small>Recommended Daily Water Intake</small>
+        <div class="total-val" id="litersOut">2.66 Liters</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span id="mlOut">2,660 ml</span><small>Total in Milliliters</small></div>
+        <div class="stat-item"><span id="glassOut">11 Glasses</span><small>250 ml Standard Glass</small></div>
+        <div class="stat-item"><span id="bottleOut">2.7 Bottles</span><small>1-Liter Bottles</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Guide Section -->
+  <div class="card">
+    <h2>Daily Water Intake Kaise Calculate Hota Hai?</h2>
+    <div class="formula-box">
+      Base Water (ml) = Weight (kg) × 33<br>
+      Exercise Bonus = (Exercise Minutes ÷ 30) × 350 ml<br>
+      Total = Base Water + Exercise Bonus + Weather Adjustment
+    </div>
+    <p><em>Note:</em> Yeh ek general hydration guide hai. Agar aapko kidney, heart ya kisi medical condition ki samasya hai, toh daily fluid intake ke liye apne doctor ki salah lein.</p>
+
+    <h2>Related Calculators</h2>
+    <div class="related">
+      <a href="bmi-calculator.html">BMI Calculator</a>
+      <a href="bmr-calorie-calculator.html">BMR & Calorie Calculator</a>
+      <a href="ideal-weight-calculator.html">Ideal Weight Calculator</a>
+      <a href="age-calculator.html">Age Calculator</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 CalcDost (clacdost.in) — Free Online Calculators in Hindi & English
+</footer>
+
+<script>
+  function setW(v) { document.getElementById('weight').value = v; calcWater(); }
+  function setEx(v) { document.getElementById('exercise').value = v; calcWater(); }
+
+  function calcWater() {
+    const w = Math.max(10, parseFloat(document.getElementById('weight').value) || 0);
+    const ex = Math.max(0, parseFloat(document.getElementById('exercise').value) || 0);
+    const clim = parseFloat(document.getElementById('climate').value) || 0;
+
+    const baseMl = w * 33;
+    const exMl = (ex / 30) * 350;
+    const totalMl = Math.max(1000, baseMl + exMl + clim);
+    const liters = totalMl / 1000;
+    const glasses = Math.ceil(totalMl / 250);
+
+    document.getElementById('litersOut').innerText = liters.toFixed(2) + ' Liters';
+    document.getElementById('mlOut').innerText = Math.round(totalMl).toLocaleString('en-IN') + ' ml';
+    document.getElementById('glassOut').innerText = glasses + ' Glasses';
+    document.getElementById('bottleOut').innerText = liters.toFixed(1) + ' Bottles';
+  }
+
+  calcWater();
+</script>
+
+</body>
+</html>
 
